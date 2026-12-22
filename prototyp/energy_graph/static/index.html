@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EnergyGraph</title>
+  <link rel="stylesheet" href="styles.css?v=pilot-1">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PROTOTYP PRACY INŻYNIERSKIEJ</p>
+        <h1>EnergyGraph</h1>
+      </div>
+      <div class="tools">
+        <button class="status" id="dbStatus" type="button" title="Sprawdź połączenie ponownie" aria-live="polite">Neo4j · Sprawdzanie…</button>
+        <a class="status" href="/docs" target="_blank" rel="noopener">Dokumentacja API</a>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Widok aplikacji">
+      <button id="newTab" aria-pressed="true" aria-controls="analysis">Ekstrakcja</button>
+      <button id="historyTab" aria-pressed="false" aria-controls="historyPanel">Baza grafów</button>
+      <button id="queryTab" aria-pressed="false" aria-controls="queryPanel">Analiza grafu</button>
+      <button id="expTab" aria-pressed="false" aria-controls="expPanel">Eksperymenty</button>
+    </nav>
+    <div id="analysis">
+    <section class="workspace">
+      <article class="panel input-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="step">KROK 1</p>
+            <h2>Opis infrastruktury</h2>
+          </div>
+          <button id="exampleButton" class="secondary" type="button">Wstaw przykład</button>
+        </div>
+        <label for="method">Metoda ekstrakcji</label>
+        <select id="method">
+          <option value="regex">Regex · parser regułowy</option>
+          <option value="qwen">Qwen3 8B · lokalna Ollama</option>
+        </select>
+        <label for="description">Tekst źródłowy</label>
+        <textarea id="description" spellcheck="false" placeholder="Szyna B1 ma napięcie 110 kV..."></textarea>
+        <p class="hint" id="hint"></p>
+        <button id="parseButton" class="primary" type="button">Przetwórz opis</button>
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+      </article>
+
+      <article class="panel result-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="step">KROK 2</p>
+            <h2>Podgląd grafu</h2>
+          </div>
+          <div class="counters">
+            <span><strong id="nodeCount">0</strong> węzłów</span>
+            <span><strong id="relationCount">0</strong> relacji</span>
+          </div>
+        </div>
+        <div id="graph" class="graph empty">
+          <div class="empty-state">
+            <div class="empty-icon">◎</div>
+            <p>Wprowadź opis i uruchom przetwarzanie.</p>
+          </div>
+          <svg id="graphSvg" viewBox="0 0 720 390" role="img" aria-label="Podgląd wygenerowanego grafu"></svg>
+        </div>
+        <div class="legend" aria-label="Legenda">
+        </div>
+      </article>
+    </section>
+
+    <section class="panel data-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="step">KROK 3</p>
+          <h2>Raport walidacji</h2>
+        </div>
+        <output id="elapsed" class="future">Czas analizy: —</output>
+      </div>
+      <p id="summary" role="status">Uruchom analizę, aby sprawdzić graf.</p>
+      <ul id="issues"></ul>
+      <details id="editor" hidden>
+        <summary>Edytuj graf roboczy (JSON)</summary>
+        <label for="draft">Popraw dane i sprawdź je ponownie bez uruchamiania modelu.</label>
+        <textarea id="draft" spellcheck="false"></textarea>
+        <button class="secondary" type="button" id="revalidate">Sprawdź ponownie</button>
+      </details>
+      <section id="savePanel" hidden>
+        <label for="documentName">Nazwa dokumentu</label>
+        <div class="saveRow">
+          <input id="documentName" type="text" maxlength="200" placeholder="np. Stacje Alfa i Beta">
+          <button class="primary" id="saveGraph" type="button" disabled>Zatwierdź i zapisz do Neo4j</button>
+        </div>
+        <label id="warningLabel" hidden><input type="checkbox" id="acceptWarnings"> Sprawdziłem ostrzeżenia i akceptuję zapis niepełnego grafu.</label>
+        <output id="saveInfo" aria-live="polite"></output>
+      </section>
+      <h2 class="relations">Węzły</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nazwa i ID</th><th>Typ</th><th>Atrybuty</th><th>Dowód tekstowy</th></tr></thead>
+          <tbody id="nodeRows"></tbody>
+        </table>
+      </div>
+      <h2 class="relations">Relacje</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Źródło</th><th>Relacja</th><th>Cel</th><th>Atrybuty</th><th>Dowód tekstowy</th></tr></thead>
+          <tbody id="relationRows"></tbody>
+        </table>
+      </div>
+    </section>
+    </div>
+    <section id="historyPanel" hidden>
+      <div class="workspace">
+        <article class="panel input-panel">
+          <div class="panel-heading">
+            <div><p class="step">NEO4J</p><h2>Zapisane grafy</h2></div>
+            <button id="reloadHistory" class="secondary">Odśwież</button>
+          </div>
+          <label for="searchHistory">Szukaj po nazwie dokumentu lub modelu</label>
+          <input type="search" id="searchHistory" placeholder="np. Alfa lub Qwen">
+          <p id="historyState" role="status"></p>
+          <div id="historyList"></div>
+        </article>
+        <article class="panel result-panel">
+          <p class="step">PODGLĄD ZAPISU</p>
+          <h2 id="savedTitle">Wybierz graf</h2>
+          <p id="savedMeta" role="status"></p>
+          <div id="savedView" hidden>
+            <div class="graph"><svg role="img" aria-label="Zapisany graf"></svg></div>
+            <div class="legend"></div>
+            <h3>Tekst źródłowy</h3>
+            <p id="savedSource"></p>
+          </div>
+        </article>
+      </div>
+      <article id="savedData" class="panel data-panel" hidden>
+        <p class="step">WYNIK W CHWILI ZAPISU</p>
+        <h2>Raport walidacji</h2>
+        <p id="savedStatus"></p>
+        <ul id="savedIssues"></ul>
+        <details><summary>Identyfikatory dokumentu i ekstrakcji</summary><p id="savedIds"></p></details>
+      </article>
+    </section>
+    <section id="queryPanel" class="workspace" hidden>
+      <article class="panel input-panel">
+        <p class="step">NEO4J</p>
+        <h2>Zapytania do grafu</h2>
+        <form id="queryForm">
+          <label for="queryGraph">Zapisany graf</label>
+          <select id="queryGraph" required></select>
+          <label for="question">Pytanie</label>
+          <select id="question" required></select>
+          <label id="parameterLabel" for="parameter">Element</label>
+          <select id="parameter" required></select>
+          <button class="primary" id="runQuery" disabled>Wykonaj zapytanie</button>
+        </form>
+        <p id="queryState" role="status"></p>
+        <div id="answers"></div>
+      </article>
+      <article class="panel result-panel">
+        <p class="step">PODGLĄD GRAFU</p>
+        <h2 id="queryTitle">Wybierz zapisany graf</h2>
+        <div id="queryView" hidden>
+          <div class="graph"><svg aria-label="Analizowany graf"></svg></div>
+          <div class="legend"></div>
+        </div>
+      </article>
+    </section>
+    <section id="expPanel" hidden>
+      <div class="workspace">
+        <article class="panel input-panel">
+          <p class="step">PILOTAŻ · ZBIÓR ROZWOJOWY</p>
+          <h2>LitPol Link</h2>
+          <blockquote id="expText"></blockquote>
+          <a id="expSource" target="_blank" rel="noopener">PSE · 3 lutego 2025 · fragment komunikatu</a>
+          <p class="hint">Fragment kończy się po wartości napięcia. Każdy model otrzymuje dokładnie ten sam tekst.</p>
+          <label for="expModel">Model w Ollamie</label>
+          <select id="expModel"></select>
+          <button id="expRun" class="primary" disabled>Uruchom eksperyment</button>
+          <p role="status" id="expState"></p>
+          <button class="secondary" id="expDownload" disabled>Pobierz wyniki JSON</button>
+        </article>
+        <article class="panel result-panel">
+          <p class="step">WZORZEC ROBOCZY · DO WERYFIKACJI AUTORA</p>
+          <h2>Jedna linia, dwie stacje</h2>
+          <p>LitPol Link łączy Ełk Bis i Alytus. Napięcie 400 kV dotyczy linii.</p>
+          <div class="graph"><svg aria-label="Graf wzorcowy"></svg></div>
+          <div class="legend"></div>
+        </article>
+      </div>
+      <section class="panel data-panel">
+        <h2>Porównanie ze wzorcem</h2>
+        <p>TP to poprawne wskazania, FP to nadmiarowe, a FN to pominięte. Kreska oznacza brak podstaw do obliczenia wskaźnika.</p>
+        <div class="table-wrap">
+          <table><thead><tr><th>Próba</th><th>Kategoria</th><th>TP</th><th>FP</th><th>FN</th><th>Precyzja</th><th>Czułość</th><th>F1</th></tr></thead>
+          <tbody id="expRows"></tbody></table>
+        </div>
+        <p class="hint">Oceniamy odpowiedź przed korektą. Dopasowanie wymaga zgodności typu i nazwy po ujednoliceniu wielkości liter i odstępów. Alytus, Olita i Alytus (Olita) oznaczają tę samą stację. Relacje wymagają zgodnego kierunku, typu i obu końców. Parametry obejmują wartości liczbowe węzłów z ustalonej listy, bez daty i liczby torów. Cytaty sprawdza osobno walidator.</p>
+        <div id="expDetails"></div>
+      </section>
+    </section>
+  </main>
+  <script src="graph.js?v=query-1"></script>
+  <script src="app.js?v=explore-1"></script>
+  <script src="queries.js?v=query-1"></script>
+  <script src="experiments.js?v=pilot-1"></script>
+  <script src="history.js?v=pilot-1"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Stacja elektroenergetyczna Alfa pracuje na napięciu 110 kV.
+W stacji Alfa znajduje się szyna B1 oraz transformator T1.
+Stacja Alfa jest zasilana ze źródła Z1.
+Stacja Beta pracuje na napięciu 110 kV.
+Linia L1 łączy stację Alfa ze stacją Beta.

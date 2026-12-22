@@ -6,8 +6,14 @@ build-backend = "setuptools.build_meta"
 name = "energy-graph-prototype"
 version = "0.1.0"
 description = "Pierwszy etap prototypu: opis sieci -> walidowany graf JSON"
-requires-python = ">=3.10"
-dependencies = ["pydantic>=2,<3"]
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.12,<3", "fastapi>=0.115,<1", "uvicorn>=0.30,<1",
+    "ollama>=0.6.3,<1", "httpx>=0.28,<1", "neo4j>=6,<7", "python-dotenv>=1,<2",
+]
 
 [tool.setuptools]
 packages = ["energy_graph"]
+
+[tool.setuptools.package-data]
+energy_graph = ["static/*", "pilot_result.json"]

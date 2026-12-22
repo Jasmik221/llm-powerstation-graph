@@ -1,0 +1,1 @@
+Na terenie obiektu pracują dwie szyny oznaczone jako B1 oraz B2. Obie funkcjonują na poziomie napięcia 110 kV. Połączenie pomiędzy nimi zapewnia linia L1, której długość wynosi 10 kilometrów. Do drugiej z wymienionych szyn przyłączono odbiór O1 pobierający 20 MW mocy czynnej.

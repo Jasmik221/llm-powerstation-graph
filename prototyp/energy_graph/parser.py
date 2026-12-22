@@ -22,7 +22,7 @@ PATTERNS = {
 }
 
 
-def parse_description(text: str) -> NetworkGraph:
+def parse_records(text: str) -> dict:
     """Odczytuje trzy jawnie zdefiniowane wzorce zdań; nie interpretuje swobodnego tekstu."""
     sentences = [part.strip().rstrip(".!?").strip() for part in re.split(r"(?<=[.!?])\s+|\n+", text.strip())]
     sentences = [part for part in sentences if part]
@@ -35,10 +35,14 @@ def parse_description(text: str) -> NetworkGraph:
         for kind, pattern in PATTERNS.items():
             match = pattern.fullmatch(sentence)
             if match:
-                record = {key: value.replace(",", ".") if key in {"vn_kv", "length_km", "p_mw"} and value else value
+                record = {key: float(value.replace(",", ".")) if key in {"vn_kv", "length_km", "p_mw"} and value else value
                           for key, value in match.groupdict().items() if value is not None}
                 data[destinations[kind]].append(record)
                 break
         else:
             raise ValueError(f"Nie rozpoznano zdania: {sentence}")
-    return NetworkGraph.model_validate(data)
+    return data
+
+
+def parse_description(text: str) -> NetworkGraph:
+    return NetworkGraph.model_validate(parse_records(text))

@@ -1,6 +1,6 @@
 # Prototyp grafu infrastruktury energetycznej
 
-Pierwszy etap: kontrolowany opis tekstowy -> parser -> walidacja Pydantic -> graf JSON. Nie wymaga jeszcze LLM ani Neo4j. Przykład jest syntetyczny i nie przedstawia fragmentu pandapower case14.
+EnergyGraph wymaga Pythona 3.11 lub nowszego. Aplikacja obsługuje parser regułowy i lokalny model Qwen3 8B. Przykłady są syntetyczne.
 
 ## Uruchomienie
 
@@ -13,7 +13,21 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Obsługiwane zdania:
+## Interfejs webowy
+
+Po instalacji pakietu uruchom lokalny widok:
+
+```powershell
+.\.venv\Scripts\python.exe -m energy_graph.web
+```
+
+Otwórz `http://127.0.0.1:8000`, wybierz metodę i kliknij „Wstaw przykład”, a następnie „Przetwórz opis”. Jeśli środowisko jest poziom wyżej, użyj `..\.venv\Scripts\python.exe -m energy_graph.web`.
+
+Tryb Qwen korzysta z Ollamy na 127.0.0.1:11434. Uruchom aplikację Ollama lub polecenie `ollama serve`. Model można pobrać przez `ollama pull qwen3:8b`. Cytaty dotyczą trybu Qwen. Czas obejmuje ekstrakcję i walidację po stronie serwera.
+
+Dokumentacja FastAPI jest dostępna pod adresem `http://127.0.0.1:8000/docs`. Endpoint POST /api/parse przyjmuje pola `description` i `method` (domyślnie `regex` lub `qwen`).
+
+Obsługiwane zdania parsera Regex:
 
 ```text
 Szyna B1 ma napięcie 110 kV.
@@ -25,4 +39,4 @@ Szyny muszą być zdefiniowane osobnymi zdaniami. Parser odrzuca nieznane zdania
 
 ## Kolejny etap
 
-Podłączyć Neo4j: zapisywać zweryfikowane węzły i relacje z `as_property_graph()` za pomocą parametryzowanych zapytań Cypher. Następnie dodać małe API i formularz. Docelowy moduł LLM zastąpi parser, zachowując ten sam schemat grafu.
+Dodać ręczną korektę, zatwierdzanie i zapis grafów w Neo4j.
