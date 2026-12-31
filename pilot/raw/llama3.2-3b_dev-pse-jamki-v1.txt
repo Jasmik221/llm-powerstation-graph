@@ -1,0 +1,51 @@
+{
+  "entities": [
+    {
+      "id": "AT3",
+      "type": "Generator",
+      "name": "AT3",
+      "evidence": {
+        "quote": "Instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki."
+      }
+    },
+    {
+      "id": "SE_Jamki",
+      "type": "Station",
+      "name": "SE Jamki",
+      "evidence": {
+        "quote": "Instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki."
+      }
+    },
+    {
+      "id": "AT3_275_MVA",
+      "type": "Line",
+      "name": "AT3_275_MVA",
+      "evidence": {
+        "quote": "Instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki."
+      },
+      "attributes": {
+        "length_km": 10.0,
+        "voltage_kv": 110.0,
+        "power_mw": 275.0
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "SUPPLIES",
+      "source": "AT3_275_MVA",
+      "target": "SE_Jamki",
+      "evidence": {
+        "quote": "Instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki."
+      }
+    },
+    {
+      "type": "CONNECTS",
+      "source": "AT3_275_MVA",
+      "target": "SE_Jamki",
+      "evidence": {
+        "quote": "Instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki."
+      }
+    }
+  ]
+}

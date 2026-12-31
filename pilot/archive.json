@@ -1,0 +1,1631 @@
+{
+  "llama_setup": {
+    "model": "llama3.2:3b",
+    "digest_prefix": "a80c4f17acd5",
+    "num_predict": 2048,
+    "first_attempt_timeout_s": 300,
+    "timeout_case": "dev-pse-litpol-v1",
+    "generated_tokens": {
+      "dev-pse-litpol-v1": 2048,
+      "dev-pse-swepol-v1": 323,
+      "dev-pse-dobrzen-v1": 764,
+      "dev-pse-lomza-v1": 467,
+      "dev-pse-polaniec-v1": 874,
+      "dev-pse-jamki-v1": 418
+    }
+  },
+  "full_scores": [
+    [
+      "llama3.2:3b",
+      "Obiekty",
+      4,
+      11,
+      8,
+      "26,67%",
+      "33,33%",
+      "29,63%"
+    ],
+    [
+      "llama3.2:3b",
+      "Relacje",
+      2,
+      16,
+      3,
+      "11,11%",
+      "40,00%",
+      "17,39%"
+    ],
+    [
+      "llama3.2:3b",
+      "Parametry",
+      0,
+      6,
+      6,
+      "0,00%",
+      "0,00%",
+      "0,00%"
+    ],
+    [
+      "qwen3:4b",
+      "Obiekty",
+      8,
+      3,
+      4,
+      "72,73%",
+      "66,67%",
+      "69,57%"
+    ],
+    [
+      "qwen3:4b",
+      "Relacje",
+      4,
+      5,
+      1,
+      "44,44%",
+      "80,00%",
+      "57,14%"
+    ],
+    [
+      "qwen3:4b",
+      "Parametry",
+      1,
+      1,
+      5,
+      "50,00%",
+      "16,67%",
+      "25,00%"
+    ],
+    [
+      "qwen3:8b",
+      "Obiekty",
+      6,
+      8,
+      6,
+      "42,86%",
+      "50,00%",
+      "46,15%"
+    ],
+    [
+      "qwen3:8b",
+      "Relacje",
+      2,
+      4,
+      3,
+      "33,33%",
+      "40,00%",
+      "36,36%"
+    ],
+    [
+      "qwen3:8b",
+      "Parametry",
+      2,
+      4,
+      4,
+      "33,33%",
+      "33,33%",
+      "33,33%"
+    ]
+  ],
+  "paired_scores": [
+    [
+      "llama3.2:3b",
+      "Obiekty",
+      4,
+      11,
+      5,
+      "26,67%",
+      "44,44%",
+      "33,33%"
+    ],
+    [
+      "llama3.2:3b",
+      "Relacje",
+      2,
+      16,
+      1,
+      "11,11%",
+      "66,67%",
+      "19,05%"
+    ],
+    [
+      "llama3.2:3b",
+      "Parametry",
+      0,
+      6,
+      5,
+      "0,00%",
+      "0,00%",
+      "0,00%"
+    ],
+    [
+      "qwen3:4b",
+      "Obiekty",
+      5,
+      3,
+      4,
+      "62,50%",
+      "55,56%",
+      "58,82%"
+    ],
+    [
+      "qwen3:4b",
+      "Relacje",
+      2,
+      5,
+      1,
+      "28,57%",
+      "66,67%",
+      "40,00%"
+    ],
+    [
+      "qwen3:4b",
+      "Parametry",
+      1,
+      1,
+      4,
+      "50,00%",
+      "20,00%",
+      "28,57%"
+    ],
+    [
+      "qwen3:8b",
+      "Obiekty",
+      3,
+      8,
+      6,
+      "27,27%",
+      "33,33%",
+      "30,00%"
+    ],
+    [
+      "qwen3:8b",
+      "Relacje",
+      0,
+      4,
+      3,
+      "0,00%",
+      "0,00%",
+      "0,00%"
+    ],
+    [
+      "qwen3:8b",
+      "Parametry",
+      1,
+      4,
+      4,
+      "20,00%",
+      "20,00%",
+      "20,00%"
+    ]
+  ],
+  "score_columns": [
+    "model",
+    "category",
+    "tp",
+    "fp",
+    "fn",
+    "precision",
+    "recall",
+    "f1"
+  ],
+  "cases": {
+    "dev-pse-litpol-v1": {
+      "id": "dev-pse-litpol-v1",
+      "title": "LitPol Link",
+      "text": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV",
+      "source": "https://www.pse.pl/-/wzmocniona-ochrona-polaczenia-polska-litwa",
+      "gold": {
+        "entities": [
+          {
+            "id": "line",
+            "type": "Line",
+            "name": "LitPol Link",
+            "attributes": {
+              "voltage_kv": 400
+            },
+            "evidence": {
+              "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV"
+            }
+          },
+          {
+            "id": "elk",
+            "type": "Station",
+            "name": "Ełk Bis",
+            "evidence": {
+              "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie."
+            }
+          },
+          {
+            "id": "alytus",
+            "type": "Station",
+            "name": "Alytus",
+            "evidence": {
+              "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie."
+            }
+          }
+        ],
+        "relationships": [
+          {
+            "source": "line",
+            "type": "CONNECTS",
+            "target": "elk",
+            "evidence": {
+              "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie."
+            }
+          },
+          {
+            "source": "line",
+            "type": "CONNECTS",
+            "target": "alytus",
+            "evidence": {
+              "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie."
+            }
+          }
+        ]
+      },
+      "note": "400 kV dotyczy linii. Alytus i Olita to nazwy tej samej stacji."
+    },
+    "dev-pse-swepol-v1": {
+      "id": "dev-pse-swepol-v1",
+      "title": "SwePol Link",
+      "source": "https://www.pse.pl/-/wzmocniona-ochrona-polaczenia-polska-szwecja",
+      "text": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.",
+      "note": "Zachowano pisownię PSE. Karlshamm to lokalizacja, a 600 MW to moc połączenia.",
+      "gold": {
+        "entities": [
+          {
+            "id": "line",
+            "type": "Line",
+            "name": "SwePol Link",
+            "attributes": {
+              "power_mw": 600
+            },
+            "evidence": {
+              "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+            }
+          },
+          {
+            "id": "slupsk",
+            "type": "Station",
+            "name": "Słupsk",
+            "attributes": {},
+            "evidence": {
+              "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+            }
+          },
+          {
+            "id": "starno",
+            "type": "Station",
+            "name": "Stärno",
+            "attributes": {},
+            "evidence": {
+              "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+            }
+          }
+        ],
+        "relationships": [
+          {
+            "source": "line",
+            "type": "CONNECTS",
+            "target": "slupsk",
+            "evidence": {
+              "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+            }
+          },
+          {
+            "source": "line",
+            "type": "CONNECTS",
+            "target": "starno",
+            "evidence": {
+              "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+            }
+          }
+        ]
+      }
+    },
+    "dev-pse-dobrzen-v1": {
+      "id": "dev-pse-dobrzen-v1",
+      "title": "Dobrzeń – Pasikurowice (Ostrów)",
+      "source": "https://inwestycje.pse.pl/linia-elektroenergetyczna-dobrzen-pasikurowice-z-decyzja-lokalizacyjna/",
+      "text": "25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów).",
+      "note": "Planowana linia. Sama nazwa trasy nie potwierdza typu końców. Oczekiwane ostrzeżenie T02.",
+      "gold": {
+        "entities": [
+          {
+            "id": "line",
+            "type": "Line",
+            "name": "Dobrzeń – Pasikurowice (Ostrów)",
+            "attributes": {
+              "voltage_kv": 400
+            },
+            "evidence": {
+              "quote": "25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów)."
+            }
+          }
+        ],
+        "relationships": []
+      }
+    },
+    "dev-pse-lomza-v1": {
+      "id": "dev-pse-lomza-v1",
+      "title": "Łomża i Ołtarzew",
+      "source": "https://www.pse.pl/-/kolejne-zakonczone-inwestycje-w-strategicznym-projekcie-budowy-polaczenia-elektroenergetycznego-polska-8211-litwa",
+      "text": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony",
+      "note": "400 kV dotyczy Łomży. Kolejność uruchomienia nie dowodzi połączenia obu stacji.",
+      "gold": {
+        "entities": [
+          {
+            "id": "lomza",
+            "type": "Station",
+            "name": "Łomża",
+            "attributes": {
+              "voltage_kv": 400
+            },
+            "evidence": {
+              "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony"
+            }
+          },
+          {
+            "id": "oltarzew",
+            "type": "Station",
+            "name": "Ołtarzew",
+            "attributes": {},
+            "evidence": {
+              "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony"
+            }
+          }
+        ],
+        "relationships": []
+      }
+    },
+    "dev-pse-polaniec-v1": {
+      "id": "dev-pse-polaniec-v1",
+      "title": "Połaniec · AT3",
+      "source": "https://inwestycje.pse.pl/modernizacja-stacji-elektroenergetycznej-polaniec-zakonczono-pierwszy-etap-prac/",
+      "text": "instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA,",
+      "note": "Fragment listy prac. Oceniana jest moc znamionowa. Para napięć pozostaje w cytacie poza zakresem metryk. Nazwa stacji występuje poza fragmentem.",
+      "gold": {
+        "entities": [
+          {
+            "id": "at3",
+            "type": "Transformer",
+            "name": "AT3",
+            "attributes": {
+              "rated_power_mva": 330
+            },
+            "evidence": {
+              "quote": "instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA,"
+            }
+          }
+        ],
+        "relationships": []
+      }
+    },
+    "dev-pse-jamki-v1": {
+      "id": "dev-pse-jamki-v1",
+      "title": "Jamki · planowana instalacja",
+      "source": "https://inwestycje.pse.pl/",
+      "text": "Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki",
+      "note": "Planowany stan stacji. Relacja opisuje projekt, bez potwierdzenia uruchomienia. Źródło PSE, sekcja wymiany transformatora w Jamkach.",
+      "gold": {
+        "entities": [
+          {
+            "id": "jamki",
+            "type": "Station",
+            "name": "Jamki",
+            "attributes": {},
+            "evidence": {
+              "quote": "Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki"
+            }
+          },
+          {
+            "id": "at3",
+            "type": "Transformer",
+            "name": "AT3",
+            "attributes": {
+              "rated_power_mva": 275
+            },
+            "evidence": {
+              "quote": "Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki"
+            }
+          }
+        ],
+        "relationships": [
+          {
+            "source": "jamki",
+            "type": "CONTAINS",
+            "target": "at3",
+            "evidence": {
+              "quote": "Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "results": {
+    "llama3.2:3b": [
+      {
+        "id": 12,
+        "created": "2026-12-22 18:53:33",
+        "case_id": "dev-pse-litpol-v1",
+        "model": "llama3.2:3b",
+        "elapsed_ms": 29445.53,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"Ełk Bis\",\n      \"type\": \"Station\",\n      \"name\": \"Ełk Bis\",\n      \"evidence\": {\n        \"quote\": \"LitPol Link działa od 2015 r. i \\u00dclo\\u00f6\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4\\u00f4",
+        "metrics": null,
+        "error": "Nie można jednoznacznie odczytać grafu. Wynik bez oceny."
+      },
+      {
+        "id": 13,
+        "created": "2026-12-22 18:53:39",
+        "case_id": "dev-pse-swepol-v1",
+        "model": "llama3.2:3b",
+        "elapsed_ms": 4916.78,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"SwePol_Link\",\n      \"type\": \"Line\",\n      \"name\": \"SwePol Link\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\"\n      }\n    },\n    {\n      \"id\": \"Słupsk\",\n      \"type\": \"Station\",\n      \"name\": \"Słupsk\",\n      \"evidence\": {\n        \"quote\": \"Słupsk\"\n      }\n    },\n    {\n      \"id\": \"Stärno\",\n      \"type\": \"Station\",\n      \"name\": \"Stärno\",\n      \"evidence\": {\n        \"quote\": \"Stärno\"\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"SwePol_Link\",\n      \"target\": \"Słupsk\",\n      \"evidence\": {\n        \"quote\": \"łączy stacje Słupsk i Stärno\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"SwePol_Link\",\n      \"target\": \"Stärno\",\n      \"evidence\": {\n        \"quote\": \"łączy stacje Słupsk i Stärno\"\n      }\n    }\n  ]\n}",
+        "metrics": {
+          "entities": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "extra": [],
+            "missed": [],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "extra": [],
+            "missed": [],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "attributes": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "extra": [],
+            "missed": [
+              "Line · swepol link · power_mw · 600"
+            ],
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "report": {
+          "issues": [],
+          "status": "VALID"
+        },
+        "source_mismatches": 0
+      },
+      {
+        "id": 14,
+        "created": "2026-12-22 18:53:50",
+        "case_id": "dev-pse-dobrzen-v1",
+        "model": "llama3.2:3b",
+        "elapsed_ms": 10857.94,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"line_400_kV_Dobrzeń_Pasikurowice_Ostrów\",\n      \"type\": \"Line\",\n      \"name\": \"linia 400 kV Dobrzeń – Pasikurowice (Ostrów)\",\n      \"evidence\": {\n        \"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów).\"\n      }\n    },\n    {\n      \"id\": \"station_Dobrzeń\",\n      \"type\": \"Station\",\n      \"name\": \"Dobrzeń\",\n      \"evidence\": {\n        \"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów).\"\n      }\n    },\n    {\n      \"id\": \"station_Pasikurowice\",\n      \"type\": \"Station\",\n      \"name\": \"Pasikurowice\",\n      \"evidence\": {\n        \"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów).\"\n      }\n    },\n    {\n      \"id\": \"station_Ostrów\",\n      \"type\": \"Station\",\n      \"name\": \"Ostrów\",\n      \"evidence\": {\n        \"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów).\"\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_400_kV_Dobrzeń_Pasikurowice_Ostrów\",\n      \"target\": \"station_Dobrzeń\",\n      \"evidence\": {\n        \"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów).\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_400_kV_Dobrzeń_Pasikurowice_Ostrów\",\n      \"target\": \"station_Pasikurowice\",\n      \"evidence\": {\n        \"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów).\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_400_kV_Dobrzeń_Pasikurowice_Ostrów\",\n      \"target\": \"station_Ostrów\",\n      \"evidence\": {\n        \"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów).\"\n      }\n    }\n  ]\n}",
+        "metrics": {
+          "entities": {
+            "tp": 0,
+            "fp": 4,
+            "fn": 1,
+            "extra": [
+              "Line · linia 400 kv dobrzeń – pasikurowice (ostrów)",
+              "Station · dobrzeń",
+              "Station · pasikurowice",
+              "Station · ostrów"
+            ],
+            "missed": [
+              "Line · dobrzeń – pasikurowice (ostrów)"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "extra": [
+              "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) · CONNECTS · Station · dobrzeń",
+              "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) · CONNECTS · Station · pasikurowice",
+              "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) · CONNECTS · Station · ostrów"
+            ],
+            "missed": [],
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "attributes": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "extra": [],
+            "missed": [
+              "Line · dobrzeń – pasikurowice (ostrów) · voltage_kv · 400"
+            ],
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "report": {
+          "issues": [],
+          "status": "VALID"
+        },
+        "source_mismatches": 0
+      },
+      {
+        "id": 15,
+        "created": "2026-12-22 18:53:57",
+        "case_id": "dev-pse-lomza-v1",
+        "model": "llama3.2:3b",
+        "elapsed_ms": 6767.55,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"station_alfa\",\n      \"type\": \"Station\",\n      \"name\": \"Stacja elektroenergetyczna (SE) 400 kV Łomża\",\n      \"evidence\": {\n        \"quote\": \"Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony\"\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"station_alfa\",\n      \"target\": \"bus_1\",\n      \"evidence\": {\n        \"quote\": \"Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony\"\n      }\n    },\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"station_alfa\",\n      \"target\": \"transformator_1\",\n      \"evidence\": {\n        \"quote\": \"Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony\"\n      }\n    },\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"station_alfa\",\n      \"target\": \"load_1\",\n      \"evidence\": {\n        \"quote\": \"Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony\"\n      }\n    },\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"station_alfa\",\n      \"target\": \"generator_1\",\n      \"evidence\": {\n        \"quote\": \"Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony\"\n      }\n    }\n  ]\n}",
+        "metrics": {
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "extra": [
+              "Station · stacja elektroenergetyczna (se) 400 kv łomża"
+            ],
+            "missed": [
+              "Station · łomża",
+              "Station · ołtarzew"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": 4,
+            "fn": 0,
+            "extra": [
+              "Station · stacja elektroenergetyczna (se) 400 kv łomża · CONTAINS · ? · bus_1",
+              "Station · stacja elektroenergetyczna (se) 400 kv łomża · CONTAINS · ? · transformator_1",
+              "Station · stacja elektroenergetyczna (se) 400 kv łomża · CONTAINS · ? · load_1",
+              "Station · stacja elektroenergetyczna (se) 400 kv łomża · CONTAINS · ? · generator_1"
+            ],
+            "missed": [],
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "attributes": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "extra": [],
+            "missed": [
+              "Station · łomża · voltage_kv · 400"
+            ],
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "report": {
+          "issues": [
+            {
+              "code": "T01",
+              "severity": "error",
+              "path": "relationships[0]",
+              "message": "Brak poprawnego węzła: bus_1"
+            },
+            {
+              "code": "T01",
+              "severity": "error",
+              "path": "relationships[1]",
+              "message": "Brak poprawnego węzła: transformator_1"
+            },
+            {
+              "code": "T01",
+              "severity": "error",
+              "path": "relationships[2]",
+              "message": "Brak poprawnego węzła: load_1"
+            },
+            {
+              "code": "T01",
+              "severity": "error",
+              "path": "relationships[3]",
+              "message": "Brak poprawnego węzła: generator_1"
+            }
+          ],
+          "status": "INVALID"
+        },
+        "source_mismatches": 0
+      },
+      {
+        "id": 16,
+        "created": "2026-12-22 18:54:10",
+        "case_id": "dev-pse-polaniec-v1",
+        "model": "llama3.2:3b",
+        "elapsed_ms": 12337.79,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"AT3\",\n      \"type\": \"Transformer\",\n      \"name\": \"AT3\",\n      \"evidence\": {\n        \"quote\": \"Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.\"\n      }\n    },\n    {\n      \"id\": \"AT3_400\",\n      \"type\": \"Bus\",\n      \"name\": \"AT3_400\",\n      \"evidence\": {\n        \"quote\": \"Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.\"\n      }\n    },\n    {\n      \"id\": \"AT3_110\",\n      \"type\": \"Bus\",\n      \"name\": \"AT3_110\",\n      \"evidence\": {\n        \"quote\": \"Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.\"\n      }\n    },\n    {\n      \"id\": \"AT3_400-AT3_110\",\n      \"type\": \"Line\",\n      \"name\": \"AT3_400-AT3_110\",\n      \"evidence\": {\n        \"quote\": \"Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.\"\n      },\n      \"attributes\": {\n        \"length_km\": 10.0,\n        \"voltage_kv\": 400.0,\n        \"power_mw\": 330.0\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"AT3\",\n      \"target\": \"AT3_400-AT3_110\",\n      \"evidence\": {\n        \"quote\": \"Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.\"\n      }\n    },\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"AT3\",\n      \"target\": \"AT3_110\",\n      \"evidence\": {\n        \"quote\": \"Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.\"\n      }\n    },\n    {\n      \"type\": \"SUPPLIES\",\n      \"source\": \"AT3_400-AT3_110\",\n      \"target\": \"AT3\",\n      \"evidence\": {\n        \"quote\": \"Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.\"\n      }\n    },\n    {\n      \"type\": \"SUPPLIES\",\n      \"source\": \"AT3_400-AT3_110\",\n      \"target\": \"AT3_110\",\n      \"evidence\": {\n        \"quote\": \"Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"AT3_400-AT3_110\",\n      \"target\": \"AT3_400\",\n      \"evidence\": {\n        \"quote\": \"Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"AT3_400-AT3_110\",\n      \"target\": \"AT3_110\",\n      \"evidence\": {\n        \"quote\": \"Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"AT3_110\",\n      \"target\": \"AT3_110\",\n      \"evidence\": {\n        \"quote\": \"Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.\"\n      }\n    }\n  ]\n}",
+        "metrics": {
+          "entities": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 0,
+            "extra": [
+              "Bus · at3_400",
+              "Bus · at3_110",
+              "Line · at3_400-at3_110"
+            ],
+            "missed": [],
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": 7,
+            "fn": 0,
+            "extra": [
+              "Transformer · at3 · CONTAINS · Line · at3_400-at3_110",
+              "Transformer · at3 · CONTAINS · Bus · at3_110",
+              "Line · at3_400-at3_110 · SUPPLIES · Transformer · at3",
+              "Line · at3_400-at3_110 · SUPPLIES · Bus · at3_110",
+              "Line · at3_400-at3_110 · CONNECTS · Bus · at3_400",
+              "Line · at3_400-at3_110 · CONNECTS · Bus · at3_110",
+              "Bus · at3_110 · CONNECTS · Bus · at3_110"
+            ],
+            "missed": [],
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "attributes": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 1,
+            "extra": [
+              "Line · at3_400-at3_110 · voltage_kv · 400.0",
+              "Line · at3_400-at3_110 · length_km · 10.0",
+              "Line · at3_400-at3_110 · power_mw · 330.0"
+            ],
+            "missed": [
+              "Transformer · at3 · rated_power_mva · 330"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "report": {
+          "issues": [
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "entities[0].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.'"
+            },
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "entities[1].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.'"
+            },
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "entities[2].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.'"
+            },
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "entities[3].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.'"
+            },
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "relationships[0].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.'"
+            },
+            {
+              "code": "T03",
+              "severity": "error",
+              "path": "relationships[0]",
+              "message": "Niedozwolony wzorzec relacji: Transformer / CONTAINS / Line"
+            },
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "relationships[1].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.'"
+            },
+            {
+              "code": "T03",
+              "severity": "error",
+              "path": "relationships[1]",
+              "message": "Niedozwolony wzorzec relacji: Transformer / CONTAINS / Bus"
+            },
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "relationships[2].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.'"
+            },
+            {
+              "code": "T03",
+              "severity": "error",
+              "path": "relationships[2]",
+              "message": "Niedozwolony wzorzec relacji: Line / SUPPLIES / Transformer"
+            },
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "relationships[3].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.'"
+            },
+            {
+              "code": "T03",
+              "severity": "error",
+              "path": "relationships[3]",
+              "message": "Niedozwolony wzorzec relacji: Line / SUPPLIES / Bus"
+            },
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "relationships[4].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.'"
+            },
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "relationships[5].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.'"
+            },
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "relationships[6].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA.'"
+            },
+            {
+              "code": "T04",
+              "severity": "error",
+              "path": "relationships[6]",
+              "message": "Powtórzona relacja lub pętla własna."
+            }
+          ],
+          "status": "INVALID"
+        },
+        "source_mismatches": 0
+      },
+      {
+        "id": 17,
+        "created": "2026-12-22 18:54:16",
+        "case_id": "dev-pse-jamki-v1",
+        "model": "llama3.2:3b",
+        "elapsed_ms": 6222.51,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"AT3\",\n      \"type\": \"Generator\",\n      \"name\": \"AT3\",\n      \"evidence\": {\n        \"quote\": \"Instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki.\"\n      }\n    },\n    {\n      \"id\": \"SE_Jamki\",\n      \"type\": \"Station\",\n      \"name\": \"SE Jamki\",\n      \"evidence\": {\n        \"quote\": \"Instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki.\"\n      }\n    },\n    {\n      \"id\": \"AT3_275_MVA\",\n      \"type\": \"Line\",\n      \"name\": \"AT3_275_MVA\",\n      \"evidence\": {\n        \"quote\": \"Instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki.\"\n      },\n      \"attributes\": {\n        \"length_km\": 10.0,\n        \"voltage_kv\": 110.0,\n        \"power_mw\": 275.0\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"SUPPLIES\",\n      \"source\": \"AT3_275_MVA\",\n      \"target\": \"SE_Jamki\",\n      \"evidence\": {\n        \"quote\": \"Instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki.\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"AT3_275_MVA\",\n      \"target\": \"SE_Jamki\",\n      \"evidence\": {\n        \"quote\": \"Instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki.\"\n      }\n    }\n  ]\n}",
+        "metrics": {
+          "entities": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 2,
+            "extra": [
+              "Generator · at3",
+              "Station · se jamki",
+              "Line · at3_275_mva"
+            ],
+            "missed": [
+              "Station · jamki",
+              "Transformer · at3"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "extra": [
+              "Line · at3_275_mva · SUPPLIES · Station · se jamki",
+              "Line · at3_275_mva · CONNECTS · Station · se jamki"
+            ],
+            "missed": [
+              "Station · jamki · CONTAINS · Transformer · at3"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "attributes": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 1,
+            "extra": [
+              "Line · at3_275_mva · voltage_kv · 110.0",
+              "Line · at3_275_mva · length_km · 10.0",
+              "Line · at3_275_mva · power_mw · 275.0"
+            ],
+            "missed": [
+              "Transformer · at3 · rated_power_mva · 275"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "report": {
+          "issues": [
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "entities[0].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki.'"
+            },
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "entities[1].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki.'"
+            },
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "entities[2].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki.'"
+            },
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "relationships[0].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki.'"
+            },
+            {
+              "code": "T03",
+              "severity": "error",
+              "path": "relationships[0]",
+              "message": "Niedozwolony wzorzec relacji: Line / SUPPLIES / Station"
+            },
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "relationships[1].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki.'"
+            },
+            {
+              "code": "T02",
+              "severity": "warning",
+              "path": "entities[2]",
+              "message": "Linia AT3_275_MVA ma mniej niż dwa znane końce."
+            }
+          ],
+          "status": "INVALID"
+        },
+        "source_mismatches": 0
+      }
+    ],
+    "qwen3:4b": [
+      {
+        "id": 6,
+        "created": "2026-12-22 17:23:36",
+        "case_id": "dev-pse-litpol-v1",
+        "model": "qwen3:4b",
+        "elapsed_ms": 16560.41,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"line_1\",\n      \"type\": \"Line\",\n      \"name\": \"LitPol Link\",\n      \"evidence\": {\n        \"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.\",\n        \"source_id\": \"line_1\"\n      }\n    },\n    {\n      \"id\": \"station_1\",\n      \"type\": \"Station\",\n      \"name\": \"Ełk Bis\",\n      \"evidence\": {\n        \"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.\",\n        \"source_id\": \"station_1\"\n      }\n    },\n    {\n      \"id\": \"station_2\",\n      \"type\": \"Station\",\n      \"name\": \"Alytus (Olita)\",\n      \"evidence\": {\n        \"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.\",\n        \"source_id\": \"station_2\"\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_1\",\n      \"target\": \"station_1\",\n      \"evidence\": {\n        \"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.\",\n        \"source_id\": \"line_1_station_1\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_1\",\n      \"target\": \"station_2\",\n      \"evidence\": {\n        \"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.\",\n        \"source_id\": \"line_1_station_2\"\n      }\n    }\n  ]\n}",
+        "metrics": {
+          "entities": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "extra": [],
+            "missed": [],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "extra": [],
+            "missed": [],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "attributes": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "extra": [],
+            "missed": [
+              "Line · litpol link · voltage_kv · 400"
+            ],
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "report": {
+          "issues": [],
+          "status": "VALID"
+        },
+        "source_mismatches": 5
+      },
+      {
+        "id": 7,
+        "created": "2026-12-22 17:23:46",
+        "case_id": "dev-pse-swepol-v1",
+        "model": "qwen3:4b",
+        "elapsed_ms": 9098.63,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"line_swe_pol_link\",\n      \"type\": \"Line\",\n      \"name\": \"SwePol Link\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\"\n      }\n    },\n    {\n      \"id\": \"station_slupek\",\n      \"type\": \"Station\",\n      \"name\": \"Słupsk\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\"\n      }\n    },\n    {\n      \"id\": \"station_starno\",\n      \"type\": \"Station\",\n      \"name\": \"Stärno\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\"\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_swe_pol_link\",\n      \"target\": \"station_slupek\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_swe_pol_link\",\n      \"target\": \"station_starno\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\"\n      }\n    }\n  ]\n}",
+        "metrics": {
+          "entities": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "extra": [],
+            "missed": [],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "extra": [],
+            "missed": [],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "attributes": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "extra": [],
+            "missed": [
+              "Line · swepol link · power_mw · 600"
+            ],
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "report": {
+          "issues": [],
+          "status": "VALID"
+        },
+        "source_mismatches": 0
+      },
+      {
+        "id": 8,
+        "created": "2026-12-22 17:23:52",
+        "case_id": "dev-pse-dobrzen-v1",
+        "model": "qwen3:4b",
+        "elapsed_ms": 6293.55,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"line_1\",\n      \"type\": \"Line\",\n      \"name\": \"400 kV Dobrzeń – Pasikurowice (Ostrów)\",\n      \"evidence\": {\n        \"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów).\"\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_1\",\n      \"target\": \"station_1\",\n      \"evidence\": {\n        \"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów).\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_1\",\n      \"target\": \"station_2\",\n      \"evidence\": {\n        \"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów).\"\n      }\n    }\n  ]\n}",
+        "metrics": {
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "extra": [
+              "Line · 400 kv dobrzeń – pasikurowice (ostrów)"
+            ],
+            "missed": [
+              "Line · dobrzeń – pasikurowice (ostrów)"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "extra": [
+              "Line · 400 kv dobrzeń – pasikurowice (ostrów) · CONNECTS · ? · station_1",
+              "Line · 400 kv dobrzeń – pasikurowice (ostrów) · CONNECTS · ? · station_2"
+            ],
+            "missed": [],
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "attributes": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "extra": [],
+            "missed": [
+              "Line · dobrzeń – pasikurowice (ostrów) · voltage_kv · 400"
+            ],
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "report": {
+          "issues": [
+            {
+              "code": "T01",
+              "severity": "error",
+              "path": "relationships[0]",
+              "message": "Brak poprawnego węzła: station_1"
+            },
+            {
+              "code": "T01",
+              "severity": "error",
+              "path": "relationships[1]",
+              "message": "Brak poprawnego węzła: station_2"
+            },
+            {
+              "code": "T02",
+              "severity": "warning",
+              "path": "entities[0]",
+              "message": "Linia 400 kV Dobrzeń – Pasikurowice (Ostrów) ma mniej niż dwa znane końce."
+            }
+          ],
+          "status": "INVALID"
+        },
+        "source_mismatches": 0
+      },
+      {
+        "id": 9,
+        "created": "2026-12-22 17:23:57",
+        "case_id": "dev-pse-lomza-v1",
+        "model": "qwen3:4b",
+        "elapsed_ms": 4571.15,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"station_400kV_łomża\",\n      \"type\": \"Station\",\n      \"name\": \"Stacja elektroenergetyczna (SE) 400 kV Łomża\",\n      \"evidence\": {\n        \"quote\": \"Stacja elekt: Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony\"\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"station_400kV_łomża\",\n      \"target\": \"station_400kV_łomża\",\n      \"evidence\": {\n        \"quote\": \"Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony\"\n      }\n    }\n  ]\n}",
+        "metrics": {
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "extra": [
+              "Station · stacja elektroenergetyczna (se) 400 kv łomża"
+            ],
+            "missed": [
+              "Station · łomża",
+              "Station · ołtarzew"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "extra": [
+              "Station · stacja elektroenergetyczna (se) 400 kv łomża · CONTAINS · Station · stacja elektroenergetyczna (se) 400 kv łomża"
+            ],
+            "missed": [],
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "attributes": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "extra": [],
+            "missed": [
+              "Station · łomża · voltage_kv · 400"
+            ],
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "report": {
+          "issues": [
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "entities[0].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Stacja elekt: Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony'"
+            },
+            {
+              "code": "T04",
+              "severity": "error",
+              "path": "relationships[0]",
+              "message": "Powtórzona relacja lub pętla własna."
+            }
+          ],
+          "status": "INVALID"
+        },
+        "source_mismatches": 0
+      },
+      {
+        "id": 10,
+        "created": "2026-12-22 17:24:02",
+        "case_id": "dev-pse-polaniec-v1",
+        "model": "qwen3:4b",
+        "elapsed_ms": 4393.19,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"transformer_3\",\n      \"type\": \"Transformer\",\n      \"name\": \"AT3\",\n      \"evidence\": {\n        \"quote\": \"instalację nowego autotransformatora AT3 40:00/110 kV o mocy 330 MVA\",\n        \"source_id\": \"0\"\n      },\n      \"attributes\": {\n        \"voltage_kv\": 400.0,\n        \"rated_power_mva\": 330.0\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"transformer_3\",\n      \"target\": \"station_1\",\n      \"evidence\": {\n        \"quote\": \"instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA\",\n        \"source_id\": \"0\"\n      }\n    }\n  ]\n}",
+        "metrics": {
+          "entities": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "extra": [],
+            "missed": [],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "extra": [
+              "Transformer · at3 · CONTAINS · ? · station_1"
+            ],
+            "missed": [],
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "attributes": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "extra": [
+              "Transformer · at3 · voltage_kv · 400.0"
+            ],
+            "missed": [],
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          }
+        },
+        "report": {
+          "issues": [
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "entities[0].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'instalację nowego autotransformatora AT3 40:00/110 kV o mocy 330 MVA'"
+            },
+            {
+              "code": "T01",
+              "severity": "error",
+              "path": "relationships[0]",
+              "message": "Brak poprawnego węzła: station_1"
+            }
+          ],
+          "status": "INVALID"
+        },
+        "source_mismatches": 2
+      },
+      {
+        "id": 11,
+        "created": "2026-12-22 17:24:07",
+        "case_id": "dev-pse-jamki-v1",
+        "model": "qwen3:4b",
+        "elapsed_ms": 5411.41,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"transformer_at3\",\n      \"type\": \"Transformer\",\n      \"name\": \"AT3\",\n      \"evidence\": {\n        \"quote\": \"Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\",\n        \"source_id\": \"transformer_at3\"\n      }\n    },\n    {\n      \"id\": \"power_source\",\n      \"type\": \"PowerSource\",\n      \"name\": \"SE Jamki\",\n      \"evidence\": {\n        \"quote\": \"Celem inwestycji jest instalacja nowej jednostki autotransform: AT3 mocy 275 MVA w SE Jamki\",\n        \"source_id\": \"power_source\"\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"transformer_at3\",\n      \"target\": \"power_source\",\n      \"evidence\": {\n        \"quote\": \"Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\",\n        \"source_id\": \"relation_1\"\n      }\n    }\n  ]\n}",
+        "metrics": {
+          "entities": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "extra": [
+              "PowerSource · se jamki"
+            ],
+            "missed": [
+              "Station · jamki"
+            ],
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "extra": [
+              "Transformer · at3 · CONTAINS · PowerSource · se jamki"
+            ],
+            "missed": [
+              "Station · jamki · CONTAINS · Transformer · at3"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "attributes": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "extra": [],
+            "missed": [
+              "Transformer · at3 · rated_power_mva · 275"
+            ],
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "report": {
+          "issues": [
+            {
+              "code": "E01",
+              "severity": "error",
+              "path": "entities[1].evidence.quote",
+              "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Celem inwestycji jest instalacja nowej jednostki autotransform: AT3 mocy 275 MVA w SE Jamki'"
+            },
+            {
+              "code": "T03",
+              "severity": "error",
+              "path": "relationships[0]",
+              "message": "Niedozwolony wzorzec relacji: Transformer / CONTAINS / PowerSource"
+            }
+          ],
+          "status": "INVALID"
+        },
+        "source_mismatches": 3
+      }
+    ],
+    "qwen3:8b": [
+      {
+        "case_id": "dev-pse-litpol-v1",
+        "model": "qwen3:8b",
+        "elapsed_ms": 61684.94,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"line_alfa\",\n      \"type\": \"Line\",\n      \"name\": \"LitPol Link\",\n      \"evidence\": {\n        \"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV\",\n        \"source_id\": \"line_alfa\"\n      },\n      \"attributes\": {\n        \"voltage_kv\": 400.0\n      }\n    },\n    {\n      \"id\": \"station_alfa\",\n      \"type\": \"Station\",\n      \"name\": \"Ełk Bis\",\n      \"evidence\": {\n        \"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.\",\n        \"source_id\": \"station_alfa\"\n      }\n    },\n    {\n      \"id\": \"station_beta\",\n      \"type\": \"Station\",\n      \"name\": \"Alytus (Olita)\",\n      \"evidence\": {\n        \"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.\",\n        \"source_id\": \"station_beta\"\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_alfa\",\n      \"target\": \"station_alfa\",\n      \"evidence\": {\n        \"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.\",\n        \"source_id\": \"line_alfa\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_alfa\",\n      \"target\": \"station_beta\",\n      \"evidence\": {\n        \"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.\",\n        \"source_id\": \"line_alfa\"\n      }\n    }\n  ]\n}",
+        "metrics": {
+          "entities": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "extra": [],
+            "missed": [],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "extra": [],
+            "missed": [],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "attributes": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "extra": [],
+            "missed": [],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "report": {
+          "issues": [],
+          "status": "VALID"
+        },
+        "source_mismatches": 5
+      },
+      {
+        "id": 5,
+        "created": "2026-12-22 16:58:38",
+        "case_id": "dev-pse-swepol-v1",
+        "model": "qwen3:8b",
+        "elapsed_ms": 58900.39,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"line_sweplink\",\n      \"type\": \"Line\",\n      \"name\": \"Połaczenie SwePol Link\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\",\n        \"source_id\": \"line_sweplink\"\n      },\n      \"attributes\": {\n        \"power_mw\": 600.0\n      }\n    },\n    {\n      \"id\": \"station_słupsk\",\n      \"type\": \"Station\",\n      \"name\": \"Słupsk\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\",\n        \"source_id\": \"line_sweplink\"\n      }\n    },\n    {\n      \"id\": \"station_stärno\",\n      \"type\": \"Station\",\n      \"name\": \"Stärno\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\",\n        \"source_id\": \"line_sweplink\"\n      }\n    },\n    {\n      \"id\": \"line_sweplink_connects_station_słupsk\",\n      \"type\": \"Line\",\n      \"name\": \"Połaczenie SwePol Link\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\",\n        \"source_id\": \"line_sweplink\"\n      },\n      \"attributes\": {\n        \"power_mw\": 600.0\n      }\n    },\n    {\n      \"id\": \"line_sweplink_connects_station_stärno\",\n      \"type\": \"Line\",\n      \"name\": \"Połaczenie SwePol Link\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\",\n        \"source_id\": \"line_sweplink\"\n      },\n      \"attributes\": {\n        \"power_mw\": 600.0\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_sweplink\",\n      \"target\": \"station_słupsk\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\",\n        \"source_id\": \"line_sweplink\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_sweplink\",\n      \"target\": \"station_stärno\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\",\n        \"source_id\": \"line_sweplink\"\n      }\n    }\n  ]\n}",
+        "metrics": {
+          "entities": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 1,
+            "extra": [
+              "Line · połaczenie swepol link",
+              "Line · połaczenie swepol link",
+              "Line · połaczenie swepol link"
+            ],
+            "missed": [
+              "Line · swepol link"
+            ],
+            "precision": 0.4,
+            "recall": 0.6666666666666666,
+            "f1": 0.5
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 2,
+            "extra": [
+              "Line · połaczenie swepol link · CONNECTS · Station · słupsk",
+              "Line · połaczenie swepol link · CONNECTS · Station · stärno"
+            ],
+            "missed": [
+              "Line · swepol link · CONNECTS · Station · słupsk",
+              "Line · swepol link · CONNECTS · Station · stärno"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "attributes": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 1,
+            "extra": [
+              "Line · połaczenie swepol link · power_mw · 600.0",
+              "Line · połaczenie swepol link · power_mw · 600.0",
+              "Line · połaczenie swepol link · power_mw · 600.0"
+            ],
+            "missed": [
+              "Line · swepol link · power_mw · 600"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "report": {
+          "issues": [
+            {
+              "code": "T02",
+              "severity": "warning",
+              "path": "entities[3]",
+              "message": "Linia Połaczenie SwePol Link ma mniej niż dwa znane końce."
+            },
+            {
+              "code": "T02",
+              "severity": "warning",
+              "path": "entities[4]",
+              "message": "Linia Połaczenie SwePol Link ma mniej niż dwa znane końce."
+            }
+          ],
+          "status": "INCOMPLETE"
+        },
+        "source_mismatches": 7
+      },
+      {
+        "id": 1,
+        "created": "2026-12-22 16:56:47",
+        "case_id": "dev-pse-dobrzen-v1",
+        "model": "qwen3:8b",
+        "elapsed_ms": 10900.0,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"line_1\",\n      \"type\": \"Line\",\n      \"name\": \"linia 400 kV Dobrzeń – Pasikurowice (Ostrów)\",\n      \"evidence\": {\n        \"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów).\"\n      }\n    }\n  ],\n  \"relationships\": []\n}",
+        "metrics": {
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "extra": [
+              "Line · linia 400 kv dobrzeń – pasikurowice (ostrów)"
+            ],
+            "missed": [
+              "Line · dobrzeń – pasikurowice (ostrów)"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "extra": [],
+            "missed": [],
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "attributes": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "extra": [],
+            "missed": [
+              "Line · dobrzeń – pasikurowice (ostrów) · voltage_kv · 400"
+            ],
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "report": {
+          "issues": [
+            {
+              "code": "T02",
+              "severity": "warning",
+              "path": "entities[0]",
+              "message": "Linia linia 400 kV Dobrzeń – Pasikurowice (Ostrów) ma mniej niż dwa znane końce."
+            }
+          ],
+          "status": "INCOMPLETE"
+        },
+        "source_mismatches": 0
+      },
+      {
+        "id": 2,
+        "created": "2026-12-22 16:57:09",
+        "case_id": "dev-pse-lomza-v1",
+        "model": "qwen3:8b",
+        "elapsed_ms": 21559.7,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"station_łomża\",\n      \"type\": \"Station\",\n      \"name\": \"Stacja elektroenergetyczna (SE) 400 kV Łomża\",\n      \"evidence\": {\n        \"quote\": \"Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony\"\n      }\n    },\n    {\n      \"id\": \"station_oltarzew\",\n      \"type\": \"Station\",\n      \"name\": \"stacja Ołtarzew\",\n      \"evidence\": {\n        \"quote\": \"Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony\"\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"station_łomża\",\n      \"target\": \"station_łomża\",\n      \"evidence\": {\n        \"quote\": \"Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony\"\n      }\n    }\n  ]\n}",
+        "metrics": {
+          "entities": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 2,
+            "extra": [
+              "Station · stacja elektroenergetyczna (se) 400 kv łomża",
+              "Station · stacja ołtarzew"
+            ],
+            "missed": [
+              "Station · łomża",
+              "Station · ołtarzew"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "extra": [
+              "Station · stacja elektroenergetyczna (se) 400 kv łomża · CONTAINS · Station · stacja elektroenergetyczna (se) 400 kv łomża"
+            ],
+            "missed": [],
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "attributes": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "extra": [],
+            "missed": [
+              "Station · łomża · voltage_kv · 400"
+            ],
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "report": {
+          "issues": [
+            {
+              "code": "T04",
+              "severity": "error",
+              "path": "relationships[0]",
+              "message": "Powtórzona relacja lub pętla własna."
+            }
+          ],
+          "status": "INVALID"
+        },
+        "source_mismatches": 0
+      },
+      {
+        "id": 3,
+        "created": "2026-12-22 16:57:19",
+        "case_id": "dev-pse-polaniec-v1",
+        "model": "qwen3:8b",
+        "elapsed_ms": 9062.7,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"transformer_at3\",\n      \"type\": \"Transformer\",\n      \"name\": \"AT3\",\n      \"evidence\": {\n        \"quote\": \"instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA\"\n      },\n      \"attributes\": {\n        \"voltage_kv\": 400.0,\n        \"rated_power_mva\": 330.0\n      }\n    }\n  ],\n  \"relationships\": []\n}",
+        "metrics": {
+          "entities": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "extra": [],
+            "missed": [],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "extra": [],
+            "missed": [],
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "attributes": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "extra": [
+              "Transformer · at3 · voltage_kv · 400.0"
+            ],
+            "missed": [],
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          }
+        },
+        "report": {
+          "issues": [],
+          "status": "VALID"
+        },
+        "source_mismatches": 0
+      },
+      {
+        "id": 4,
+        "created": "2026-12-22 16:57:39",
+        "case_id": "dev-pse-jamki-v1",
+        "model": "qwen3:8b",
+        "elapsed_ms": 19488.37,
+        "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"station_jamki\",\n      \"type\": \"Station\",\n      \"name\": \"SE Jamki\",\n      \"evidence\": {\n        \"quote\": \"Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\"\n      }\n    },\n    {\n      \"id\": \"transformer_at3\",\n      \"type\": \"Transformer\",\n      \"name\": \"autotransformator AT3\",\n      \"evidence\": {\n        \"quote\": \"Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\"\n      },\n      \"attributes\": {\n        \"power_mva\": 275.0\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"station_jamki\",\n      \"target\": \"transformer_at3\",\n      \"evidence\": {\n        \"quote\": \"Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\"\n      }\n    }\n  ]\n}",
+        "metrics": {
+          "entities": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 2,
+            "extra": [
+              "Station · se jamki",
+              "Transformer · autotransformator at3"
+            ],
+            "missed": [
+              "Station · jamki",
+              "Transformer · at3"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "extra": [
+              "Station · se jamki · CONTAINS · Transformer · autotransformator at3"
+            ],
+            "missed": [
+              "Station · jamki · CONTAINS · Transformer · at3"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "attributes": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "extra": [],
+            "missed": [
+              "Transformer · at3 · rated_power_mva · 275"
+            ],
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "report": {
+          "issues": [],
+          "status": "VALID"
+        },
+        "source_mismatches": 0
+      }
+    ]
+  },
+  "parameters": [
+    "voltage_kv",
+    "length_km",
+    "power_mw",
+    "reactive_power_mvar",
+    "rated_power_mva"
+  ]
+}

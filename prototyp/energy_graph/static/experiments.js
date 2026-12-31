@@ -11,9 +11,8 @@ const loadExperiment = (() => {
     parent.append(child);
     return child;
   }
-  function display(result) {
-    results.push(result);
-    const label = results.length + ' · ' + result.model;
+  function display(result,index) {
+    const label = index + ' · ' + result.model + (result.created ? ' · ' + result.created + ' UTC' : ' · pilotaż');
     const box = add(el('expDetails'),'article','');
     add(box,'h3',label + ' · ' + (result.elapsed_ms/1000).toFixed(2) + ' s');
     if (!result.metrics) add(box,'p',result.error || 'Brak oceny z powodu błędu struktury.');
@@ -44,51 +43,106 @@ const loadExperiment = (() => {
     if (!response.ok) throw new Error(value.detail || 'Błąd eksperymentu.');
     return value;
   }
-  run.onclick = async () => {
-    busy = run.disabled = model.disabled = true;
-    const start = Date.now();
-    const update = () => state.textContent = 'Analiza w Ollamie · ' + Math.floor((Date.now()-start)/1000) + ' s';
-    update();
-    const timer = setInterval(update,1000);
-    try {
-      display(await request({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:model.value})}));
-      state.textContent = 'Dodano wynik. Przed odświeżeniem strony pobierz JSON z próbami.';
-    } catch (error) {
-      state.textContent = error.message;
-    } finally {
-      clearInterval(timer);
-      busy = run.disabled = model.disabled = false;
+  const choice = el('expCase'), batch = el('expBatch'), stop = el('expStop');
+  let stopping = false;
+  function showCase() {
+    const item = fixture.cases.find(c=>c.id === choice.value);
+    el('expText').textContent = item.text;
+    el('expSource').href = item.source;
+    el('expNote').textContent = item.note;
+    el('expTitle').textContent = item.title;
+    renderGraph(item.reference,el('expPanel').querySelector('.graph'),'reference-arrow');
+    el('expRows').replaceChildren();
+    el('expDetails').replaceChildren();
+    const matches = results.filter(r=>r.case_id === item.id);
+    matches.forEach((result,index)=>display(result,index+1));
+    el('expCount').textContent = 'Zapisane próby dla tego fragmentu: ' + matches.length;
+    el('expDownload').disabled = !results.length;
+    const table = el('expSummary');
+    table.replaceChildren();
+    for (const name of new Set(results.map(r=>r.model))) {
+      const latest = new Map(results.filter(r=>r.model === name).map(r=>[r.case_id,r]));
+      for (const [k,title] of Object.entries(categories)) {
+        const metrics = [...latest.values()].filter(r=>r.metrics).map(r=>r.metrics[k]);
+        const sum = field => metrics.reduce((s,m)=>s+m[field],0);
+        const tp=sum('tp'), fp=sum('fp'), fn=sum('fn');
+        const ratio=(n,d)=>d?percent(n/d):'—';
+        const row=table.insertRow();
+        for (const value of [name,title,metrics.length+' / '+fixture.cases.length,
+          latest.size-metrics.length,tp,fp,fn,ratio(tp,tp+fp),ratio(tp,tp+fn),ratio(2*tp,2*tp+fp+fn)]) {
+          row.insertCell().textContent=value;
+        }
+      }
     }
-  };
+  }
+  choice.onchange=showCase;
+  function lock(value) {
+    busy=value;
+    run.disabled=batch.disabled=value || !model.value;
+    choice.disabled=model.disabled=value;
+  }
+  async function execute(cases) {
+    if (busy) return;
+    lock(true);
+    stopping=false;
+    const errors=[];
+    let finished=0;
+    stop.hidden = cases.length===1;
+    stop.disabled=false;
+    for (const c of cases) {
+      if (stopping) break;
+      choice.value=c.id;
+      showCase();
+      const start = Date.now();
+      const update = () => state.textContent = (finished+1)+' / '+cases.length+' · '+c.title+' · '+
+        Math.floor((Date.now()-start)/1000)+' s'+(stopping?' · Zatrzymanie po tej próbie':'');
+      update();
+      const timer=setInterval(update,1000);
+      try {
+        const result=await request({method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({model:model.value,case_id:c.id})});
+        results.push(result);
+      } catch (error) {
+        errors.push(c.title+' · '+error.message);
+      } finally {
+        clearInterval(timer);
+      }
+      finished++;
+      showCase();
+    }
+    state.textContent='Zapisane próby: '+(finished-errors.length)+' / '+cases.length+'. '+errors.join(' ');
+    stop.hidden=true;
+    lock(false);
+  }
+  stop.onclick=()=>{stopping=true;stop.disabled=true;};
+  run.onclick=()=>execute(fixture.cases.filter(c=>c.id===choice.value));
+  batch.onclick=()=>execute(fixture.cases);
   el('expDownload').onclick = () => {
-    const {baseline,models,...data} = fixture;
-    const blob = new Blob([JSON.stringify({...data,results},null,2)],{type:'application/json'});
+    const {cases,parameters}=fixture;
+    const blob = new Blob([JSON.stringify({cases,parameters,results},null,2)],{type:'application/json'});
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = fixture.id + '.json';
+    link.download = 'energygraph-rozwojowe.json';
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),3000);
   };
   return async () => {
     if (busy) return;
-    busy = run.disabled = true;
-    state.textContent = 'Wczytywanie danych…';
+    lock(true);
+    state.textContent='Wczytywanie danych…';
     try {
-      const data = await request();
-      if (!fixture) {
-        fixture = data;
-        el('expText').textContent = data.text;
-        el('expSource').href = data.source;
-        const graph = el('expPanel').querySelector('.graph');
-        renderGraph(data.reference,graph,'reference-arrow');
-        if (data.baseline) display(data.baseline);
-      }
-      model.replaceChildren(...data.models.map(name=>new Option(name,name)));
-      run.disabled = !model.value;
-      state.textContent = model.value ? 'Pierwsza próba jest zapisana w projekcie. Kolejne wyniki pozostają w tej karcie do odświeżenia.' :
-        'Brak modeli. Uruchom Ollamę i otwórz zakładkę ponownie.';
+      fixture=await request();
+      const prev=choice.value, lastModel=model.value;
+      results.splice(0,results.length,...fixture.results);
+      choice.replaceChildren(...fixture.cases.map(c=>new Option(c.title,c.id)));
+      if (fixture.cases.some(c=>c.id===prev)) choice.value=prev;
+      model.replaceChildren(...fixture.models.map(name=>new Option(name,name)));
+      if (fixture.models.includes(lastModel)) model.value=lastModel;
+      showCase();
+      state.textContent=model.value?'Próby zapisują się lokalnie. Podczas serii pozostaw kartę otwartą.':'Uruchom Ollamę i otwórz zakładkę ponownie.';
     } catch (error) {
-      state.textContent = error.message;
-    } finally { busy = false; }
+      model.replaceChildren();
+      state.textContent=error.message;
+    } finally {lock(false);}
   };
 })();

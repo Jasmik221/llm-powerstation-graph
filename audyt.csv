@@ -1,0 +1,55 @@
+﻿model;opis;błąd grafu;wynik;reguła
+llama3.2:3b;dev-pse-swepol-v1;brak 600 MW;pominięty;
+llama3.2:3b;dev-pse-dobrzen-v1;brak pola 400 kV;pominięty;
+llama3.2:3b;dev-pse-dobrzen-v1;niepotwierdzona stacja Dobrzeń;pominięty;
+llama3.2:3b;dev-pse-dobrzen-v1;niepotwierdzona stacja Pasikurowice;pominięty;
+llama3.2:3b;dev-pse-dobrzen-v1;niepotwierdzona stacja Ostrów;pominięty;
+llama3.2:3b;dev-pse-dobrzen-v1;line_400_kV_Dobrzeń_Pasikurowice_Ostrów CONNECTS station_Dobrzeń;pominięty;
+llama3.2:3b;dev-pse-dobrzen-v1;line_400_kV_Dobrzeń_Pasikurowice_Ostrów CONNECTS station_Pasikurowice;pominięty;
+llama3.2:3b;dev-pse-dobrzen-v1;line_400_kV_Dobrzeń_Pasikurowice_Ostrów CONNECTS station_Ostrów;pominięty;
+llama3.2:3b;dev-pse-lomza-v1;brak stacji Ołtarzew;pominięty;
+llama3.2:3b;dev-pse-lomza-v1;brak pola 400 kV;pominięty;
+llama3.2:3b;dev-pse-lomza-v1;station_alfa CONTAINS bus_1;wykryty;T01
+llama3.2:3b;dev-pse-lomza-v1;station_alfa CONTAINS transformator_1;wykryty;T01
+llama3.2:3b;dev-pse-lomza-v1;station_alfa CONTAINS load_1;wykryty;T01
+llama3.2:3b;dev-pse-lomza-v1;station_alfa CONTAINS generator_1;wykryty;T01
+llama3.2:3b;dev-pse-polaniec-v1;brak 330 MVA;pominięty;
+llama3.2:3b;dev-pse-polaniec-v1;dodana szyna AT3_400;pominięty;
+llama3.2:3b;dev-pse-polaniec-v1;dodana szyna AT3_110;pominięty;
+llama3.2:3b;dev-pse-polaniec-v1;dodana linia;pominięty;
+llama3.2:3b;dev-pse-polaniec-v1;nieuzasadnione 10 km;pominięty;
+llama3.2:3b;dev-pse-polaniec-v1;400 kV przypisane linii;pominięty;
+llama3.2:3b;dev-pse-polaniec-v1;nieuzasadnione 330 MW;pominięty;
+llama3.2:3b;dev-pse-polaniec-v1;AT3 CONTAINS AT3_400-AT3_110;wykryty;T03
+llama3.2:3b;dev-pse-polaniec-v1;AT3 CONTAINS AT3_110;wykryty;T03
+llama3.2:3b;dev-pse-polaniec-v1;AT3_400-AT3_110 SUPPLIES AT3;wykryty;T03
+llama3.2:3b;dev-pse-polaniec-v1;AT3_400-AT3_110 SUPPLIES AT3_110;wykryty;T03
+llama3.2:3b;dev-pse-polaniec-v1;AT3_400-AT3_110 CONNECTS AT3_400;pominięty;
+llama3.2:3b;dev-pse-polaniec-v1;AT3_400-AT3_110 CONNECTS AT3_110;pominięty;
+llama3.2:3b;dev-pse-polaniec-v1;AT3_110 CONNECTS AT3_110;wykryty;T04
+llama3.2:3b;dev-pse-jamki-v1;AT3 oznaczony jako generator;pominięty;
+llama3.2:3b;dev-pse-jamki-v1;brak 275 MVA;pominięty;
+llama3.2:3b;dev-pse-jamki-v1;dodana linia;pominięty;
+llama3.2:3b;dev-pse-jamki-v1;nieuzasadnione 10 km;pominięty;
+llama3.2:3b;dev-pse-jamki-v1;nieuzasadnione 110 kV;pominięty;
+llama3.2:3b;dev-pse-jamki-v1;nieuzasadnione 275 MW;pominięty;
+llama3.2:3b;dev-pse-jamki-v1;brak relacji stacja zawiera AT3;pominięty;
+llama3.2:3b;dev-pse-jamki-v1;AT3_275_MVA SUPPLIES SE_Jamki;wykryty;T03
+llama3.2:3b;dev-pse-jamki-v1;AT3_275_MVA CONNECTS SE_Jamki;pominięty;
+qwen3:4b;dev-pse-litpol-v1;brak 400 kV;pominięty;
+qwen3:4b;dev-pse-swepol-v1;brak 600 MW;pominięty;
+qwen3:4b;dev-pse-dobrzen-v1;brak pola 400 kV;pominięty;
+qwen3:4b;dev-pse-dobrzen-v1;line_1 CONNECTS station_1;wykryty;T01
+qwen3:4b;dev-pse-dobrzen-v1;line_1 CONNECTS station_2;wykryty;T01
+qwen3:4b;dev-pse-lomza-v1;brak stacji Ołtarzew;pominięty;
+qwen3:4b;dev-pse-lomza-v1;brak pola 400 kV;pominięty;
+qwen3:4b;dev-pse-lomza-v1;station_400kV_łomża CONTAINS station_400kV_łomża;wykryty;T04
+qwen3:4b;dev-pse-polaniec-v1;transformer_3 CONTAINS station_1;wykryty;T01
+qwen3:4b;dev-pse-jamki-v1;stacja oznaczona jako źródło;pominięty;
+qwen3:4b;dev-pse-jamki-v1;brak 275 MVA;pominięty;
+qwen3:4b;dev-pse-jamki-v1;transformer_at3 CONTAINS power_source;wykryty;T03
+qwen3:8b;dev-pse-swepol-v1;duplikat linii nr 1;pominięty;
+qwen3:8b;dev-pse-swepol-v1;duplikat linii nr 2;pominięty;
+qwen3:8b;dev-pse-dobrzen-v1;brak pola 400 kV;pominięty;
+qwen3:8b;dev-pse-lomza-v1;brak pola 400 kV;pominięty;
+qwen3:8b;dev-pse-lomza-v1;station_łomża CONTAINS station_łomża;wykryty;T04

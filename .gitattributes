@@ -1,0 +1,3 @@
+pilot/raw/*.txt -text
+pilot/*.txt -text
+audyt.csv -text

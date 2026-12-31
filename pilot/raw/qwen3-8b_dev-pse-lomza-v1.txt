@@ -1,0 +1,30 @@
+{
+  "entities": [
+    {
+      "id": "station_łomża",
+      "type": "Station",
+      "name": "Stacja elektroenergetyczna (SE) 400 kV Łomża",
+      "evidence": {
+        "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony"
+      }
+    },
+    {
+      "id": "station_oltarzew",
+      "type": "Station",
+      "name": "stacja Ołtarzew",
+      "evidence": {
+        "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "CONTAINS",
+      "source": "station_łomża",
+      "target": "station_łomża",
+      "evidence": {
+        "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony"
+      }
+    }
+  ]
+}

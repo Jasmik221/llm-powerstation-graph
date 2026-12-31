@@ -1,0 +1,50 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><title>EnergyGraph | Przegląd pilotażu</title>
+<style>body{font:16px/1.5 system-ui;color:#18324b;max-width:880px;margin:auto;padding:4vw}h1,h2{line-height:1.2}h2{margin-top:1.4em}small,a,b{color:#006961}table{border-collapse:collapse;width:100%}td,th{padding:7px;text-align:left;border-bottom:1px solid #bdd}th{background:#173853;color:white}aside{background:#e5f4f1;padding:13px} @media print{body{padding:0;font-size:10pt}section{break-before:page}th{color:black}table{break-inside:avoid}}</style>
+<small>JAKUB SMĘTEK &nbsp; / &nbsp; PRACA INŻYNIERSKA &nbsp; / &nbsp; WERSJA ROBOCZA</small>
+<h1>Co przepuszcza walidator grafów energetycznych</h1>
+<p>Implementacja modeli LLM wspierających infrastrukturę energetyczną z wykorzystaniem baz grafowych</p>
+<aside><b>16 z 54 błędów treści grafów wykrytych (29,6%).</b> Wstępny audyt AI obejmuje 17 czytelnych odpowiedzi. Każda ocena wymaga potwierdzenia przez autora. Jeden niedokończony JSON Llamy policzono osobno jako awarię formatu. To pilotaż na sześciu fragmentach PSE.</aside>
+<h2>Wyniki audytu</h2>
+<table><tr><th>Model<th>Grafy ocenione<th>Wykryte<th>Przepuszczone<th>Wykrywalność
+<tr><td>Qwen3 4B<td>6<td>5<td>7<td>41,7%
+<tr><td>Qwen3 8B<td>6<td>1<td>4<td>20,0%
+<tr><td>Llama 3.2 3B<td>5<td>10<td>27<td>27,0%
+<tr><td>Łącznie<td>17<td>16<td>38<td>29,6%</table>
+<p>Porównano tekst, wzorzec, surową odpowiedź i ścieżkę zgłoszenia. Błąd oznacza jeden brak, nadmiar, błędny typ lub błędną wartość. Zastąpienie typu liczy się raz. Pominięto różnice prefiksów nazw, np. „SE Jamki” i „Jamki”. Duplikat obiektu z tymi samymi atrybutami liczono raz za każdą zbędną kopię. Parametry wymyślonej linii i jej relacje liczono oddzielnie. Napięcie wyłącznie w nazwie uznano za brak pola liczbowego.</p>
+<p>W Połańcu 400 kV uznano za podaną stronę transformatora, a 110 kV pozostaje poza jednowartościowym wzorcem v1. W Jamkach zaakceptowano semantycznie równoważne pole power_mva dla AT3. Są to założenia audytu, dlatego liczby nie wynikają wprost z automatycznej metryki F1. <a href="audyt.csv">Lista 54 decyzji</a>.</p>
+<h2>Dlaczego wcześniej było 35 zgłoszeń błędów</h2>
+<p>Za wykrycie uznano komunikat o właściwej wadzie pod właściwą ścieżką. 7 relacji wskazywało brakujące węzły, 6 naruszało schemat, a 3 były pętlami. Pozostałe 19 zgłoszeń dotyczyło cytatów. Pięć ostrzeżeń o niepełnych końcach linii nie dowodzi błędu modelu. Żadnej z tych dwóch ostatnich kategorii nie włączono do wskaźnika treści.</p>
+<p>Przykład: w opisie SwePol Link Qwen3 4B poprawnie przedstawił obie stacje i ich powiązania, ale pominął moc 600 MW. Walidator zaakceptował graf. Następnym krokiem jest porównanie liczb i jednostek w tekście z polami przypisanymi do obiektów.</p>
+<section><small>02 &nbsp; / &nbsp; DANE I SCHEMAT</small>
+<h1>Co wynika z opisu sieci</h1>
+<p>W pilotażu model widział jedynie wybrane zdania. Wzorce v1 zachowano, aby nie oceniać odpowiedzi na podstawie niewidocznej części dokumentu. Do kolejnej serii wybrano dłuższe fragmenty tych samych publikacji. Pozostaną w zbiorze rozwojowym.</p>
+<h2>Dwa przypadki wymagające rozszerzenia</h2>
+<p><a href="https://www.pse.pl/-/kolejne-zakonczone-inwestycje-w-strategicznym-projekcie-budowy-polaczenia-elektroenergetycznego-polska-8211-litwa">Łomża i Ołtarzew · komunikat PSE</a>. W krótkim fragmencie są dwie stacje i napięcie 400 kV dla Łomży. Kolejność uruchomienia nie dowodzi bezpośredniego połączenia. Do v2 wybrano też akapit z wykazem linii wprowadzonych do Łomży. Odcinki ze stacji Narew i Ostrołęka dają po dwie relacje do stacji. Połączenie z Ełk-Bis należy oznaczyć jako planowane w chwili publikacji. Nie należy dublować odcinków jako odrębnej linii zbiorczej.</p>
+<p><a href="https://inwestycje.pse.pl/linia-elektroenergetyczna-dobrzen-pasikurowice-z-decyzja-lokalizacyjna/">Dobrzeń – Pasikurowice (Ostrów) · komunikat PSE</a>. Pierwsze zdanie wymienia planowaną linię 400 kV. Dodatkowy akapit o Goszczu wskazuje planowane wpięcie do istniejącej linii Pasikurowice – Ostrów 400 kV. Wzorzec v2 powinien łączyć dwie linie, bez tworzenia trzech stacji na podstawie samej nazwy. Długość około 40 km wymaga oznaczenia przybliżenia.</p>
+<h2>Pełny schemat grafu dokumentacyjnego</h2>
+<table><tr><th>Źródło<th>Relacja<th>Cel
+<tr><td>Station<td>CONTAINS<td>Bus, Transformer, Load, Generator
+<tr><td>PowerSource, Generator<td>SUPPLIES<td>Station, Bus
+<tr><td>Line<td>CONNECTS<td>Station, Bus
+<tr><td>Load<td>CONNECTED_TO<td>Bus, Station
+<tr><td>Transformer<td>CONNECTED_TO<td>Bus
+<tr><td>Line<td>CONNECTS (v2)<td>Line</table>
+<p>Każda kombinacja źródła i celu w wierszu jest dopuszczalna. Ostatni wiersz działa w skrypcie badawczym. Kierunek prowadzi od linii przyłączanej do docelowej i nie określa przepływu mocy. Pętle są zabronione. Plan oznacza się przez planned=true w atrybutach.</p>
+<p>Węzeł ma id, type, name, attributes i evidence. Relacja ma source, target, type, attributes i evidence. Dowód zawiera source_id, quote, status EXPLICIT albo INFERRED oraz reason wymagane przy wnioskowaniu. Słownik attributes dopuszcza wartości proste i null. Pola liczbowe to voltage_kv, length_km, power_mw, reactive_power_mvar i rated_power_mva. MW oznacza moc czynną, MVA moc pozorną. Brak danych nie oznacza zera.</p>
+</section>
+<section><small>03 &nbsp; / &nbsp; PLAN DO UZGODNIENIA</small>
+<h1>Jak sprawdzić jakość systemu</h1>
+<h2>Pytania badawcze</h2>
+<ol><li>Jak zmienia się mikro-F1 obiektów, relacji i parametrów między parserem regułowym a poszczególnymi modelami na tych samych opisach?</li><li>Czy dodanie dwóch przykładów wejście–wynik poprawia F1 relacji i ogranicza liczbę nieczytelnych odpowiedzi przy jednakowym limicie generacji?</li><li>Jaki odsetek błędów treści wykrywa walidacja i jak często generuje fałszywe alarmy na poprawnych grafach?</li></ol>
+<h2>Porównanie metod</h2>
+<p>Parser regułowy w badanie.py odtworzył 10 z 12 obiektów, 5 z 5 relacji i 4 z 6 parametrów bez nadmiarowych wskazań. Reguły powstały na tych sześciu opisach. Wynik pokazuje działanie kodu, a o uogólnieniu rozstrzygnie dopiero zamknięty test.</p>
+<p>Plan obejmuje Qwen3 4B, Qwen3 8B, Llama 3.2 3B i większy Qwen3 14B. Dla każdego modelu przewidziano instrukcję bazową oraz wariant few-shot z dwoma syntetycznymi przykładami. Te warianty i model 14B czekają na pomiar. Skrypt ustawia lokalne wykonanie, temperaturę 0, ziarno 42, kontekst 8192 i limit 2048 tokenów wyjścia.</p>
+<h2>Proponowany harmonogram i kryteria ukończenia</h2>
+<table><tr><th>Termin w 2027 r.<th>Wynik do sprawdzenia
+<tr><td>8 stycznia<td>Przegląd 18 odpowiedzi przez autora, zatwierdzenie decyzji audytu, schematu oraz dostępu do repozytorium.
+<tr><td>22 stycznia<td>20 opisów rozwojowych z ręcznymi wzorcami, test pamięci 14B, ustalenie aliasów i instrukcji. Co najmniej 10 opisów z minimum 4 relacjami każdy.
+<tr><td>12 lutego<td>60 osobnych opisów testowych z cytatami i źródłami, bez wspólnych inwestycji z częścią rozwojową. Zamrożenie konfiguracji i wzorców.
+<tr><td>26 lutego<td>540 udokumentowanych prób (60 × 9 wariantów) z zachowaniem błędów, czasu, odpowiedzi i metryk. Test 30 kontrolowanych uszkodzeń oraz 30 poprawnych grafów.
+<tr><td>12 marca<td>Raport z precyzją, czułością, F1, wykrywalnością i fałszywymi alarmami. Demonstracja od opisu przez korektę do odczytu grafu z Neo4j.</table>
+<h2>Ryzyka i zabezpieczenia</h2>
+<p>Mała liczba relacji i powtarzalność tekstów wymagają kontroli rozkładu oraz podziału według inwestycji. Niejednoznaczne przykłady otrzymają notatkę z decyzją. Błędy formatu i przekroczenia czasu zostaną policzone osobno oraz jako pusty wynik w ocenie całości. W razie braku pamięci model 14B wymaga innego lokalnego stanowiska. Dane niepubliczne pozostają poza zewnętrznymi API.</p></section></html>

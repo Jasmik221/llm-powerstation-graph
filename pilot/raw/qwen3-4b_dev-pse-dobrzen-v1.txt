@@ -1,0 +1,30 @@
+{
+  "entities": [
+    {
+      "id": "line_1",
+      "type": "Line",
+      "name": "400 kV Dobrzeń – Pasikurowice (Ostrów)",
+      "evidence": {
+        "quote": "25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów)."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "CONNECTS",
+      "source": "line_1",
+      "target": "station_1",
+      "evidence": {
+        "quote": "25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów)."
+      }
+    },
+    {
+      "type": "CONNECTS",
+      "source": "line_1",
+      "target": "station_2",
+      "evidence": {
+        "quote": "25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów)."
+      }
+    }
+  ]
+}

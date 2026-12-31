@@ -1,4 +1,6 @@
 """One development example. Score raw, structurally readable predictions before edits."""
+from contextlib import closing, contextmanager
+import sqlite3
 from collections import Counter
 import json
 from pathlib import Path
@@ -10,7 +12,8 @@ import ollama
 from pydantic import BaseModel
 
 from .documentary_extractor import extract_documentary_json
-from .pilot import ALIASES, CASE_ID, GOLD, SOURCE, TEXT
+from .pilot import ALIASES, CASE_ID
+from .cases import CASES
 from .validation import validate_draft
 
 router = APIRouter(prefix="/api/experiments")
@@ -56,7 +59,8 @@ def evaluate(run):
     result = {**run, "metrics": None}
     try:
         draft = json.loads(run["draft"])
-        report, _ = validate_draft(draft, TEXT, "qwen")
+        case = CASES[run.get("case_id", CASE_ID)]
+        report, _ = validate_draft(draft, case["text"], "qwen")
         result["report"] = report.model_dump()
         if any(i.code in ("S01", "S02") for i in report.issues):
             return result
@@ -65,7 +69,7 @@ def evaluate(run):
             item.get("evidence", {}).get("source_id", "input") != "input"
             for item in draft["entities"] + draft["relationships"]
         )
-        result["metrics"] = {k: score(v, predicted[k]) for k, v in facts(GOLD).items()}
+        result["metrics"] = {k: score(v, predicted[k]) for k, v in facts(case["gold"]).items()}
     except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
         result["error"] = "Nie można jednoznacznie odczytać grafu. Wynik bez oceny."
     return result
@@ -79,27 +83,65 @@ def models():
         return []
 
 
+DB = Path(__file__).resolve().parents[1] / "experiments.sqlite3"
+
+
+@contextmanager
+def archive():
+    with closing(sqlite3.connect(DB, timeout=10)) as db, db:
+        db.execute("""CREATE TABLE IF NOT EXISTS runs (
+            id INTEGER PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP,
+            case_id TEXT NOT NULL, model TEXT NOT NULL, elapsed_ms REAL NOT NULL, draft TEXT NOT NULL
+        )""")
+        yield db
+
+
+def history():
+    path = Path(__file__).with_name("pilot_result.json")
+    results = []
+    if path.exists():
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        if saved["case_id"] == CASE_ID:
+            results.append(evaluate(saved))
+    with archive() as db:
+        db.row_factory = sqlite3.Row
+        for row in db.execute("SELECT * FROM runs ORDER BY id"):
+            if row["case_id"] in CASES:
+                results.append(evaluate(dict(row)))
+    return results
+
+
 @router.get("")
 def pilot():
-    path = Path(__file__).with_name("pilot_result.json")
-    saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-    _, reference = validate_draft(GOLD, TEXT, "qwen")
-    return dict(id=CASE_ID, text=TEXT, source=SOURCE, gold=GOLD, models=models(), reference=reference,
-                parameters=PARAMETERS, baseline=evaluate(saved) if saved and saved["case_id"] == CASE_ID else None)
+    cases = []
+    for case in CASES.values():
+        _, reference = validate_draft(case["gold"], case["text"], "qwen")
+        cases.append({**case, "reference": reference})
+    results = history()
+    return {**cases[0], "cases": cases, "results": results, "models": models(),
+            "parameters": PARAMETERS, "baseline": results[0] if results and "id" not in results[0] else None}
 
 
 class RunRequest(BaseModel):
     model: str
+    case_id: str = CASE_ID
 
 
 @router.post("")
 def run_experiment(request: RunRequest):
+    if request.case_id not in CASES:
+        raise HTTPException(404, "Brak przykładu.")
     if request.model not in models():
         raise HTTPException(422, "Sprawdź, czy model jest dostępny w lokalnej Ollamie.")
     start = perf_counter()
     try:
-        raw = extract_documentary_json(TEXT, request.model)
+        raw = extract_documentary_json(CASES[request.case_id]["text"], request.model)
     except (ConnectionError, httpx.HTTPError, ollama.ResponseError, ValueError):
         raise HTTPException(503, "Ekstrakcja nie powiodła się. Sprawdź model i Ollamę.") from None
-    return evaluate(dict(case_id=CASE_ID, model=request.model, draft=raw,
-                         elapsed_ms=round((perf_counter()-start)*1000, 2)))
+    ms = round((perf_counter()-start)*1000, 2)
+    with archive() as db:
+        db.row_factory = sqlite3.Row
+        row = db.execute("""INSERT INTO runs (case_id, model, elapsed_ms, draft)
+                            VALUES (?, ?, ?, ?) RETURNING *""",
+                         (request.case_id, request.model, ms, raw)).fetchone()
+    return evaluate(dict(row))

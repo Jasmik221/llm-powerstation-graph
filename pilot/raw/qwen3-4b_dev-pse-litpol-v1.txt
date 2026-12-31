@@ -1,0 +1,51 @@
+{
+  "entities": [
+    {
+      "id": "line_1",
+      "type": "Line",
+      "name": "LitPol Link",
+      "evidence": {
+        "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.",
+        "source_id": "line_1"
+      }
+    },
+    {
+      "id": "station_1",
+      "type": "Station",
+      "name": "Ełk Bis",
+      "evidence": {
+        "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.",
+        "source_id": "station_1"
+      }
+    },
+    {
+      "id": "station_2",
+      "type": "Station",
+      "name": "Alytus (Olita)",
+      "evidence": {
+        "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.",
+        "source_id": "station_2"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "CONNECTS",
+      "source": "line_1",
+      "target": "station_1",
+      "evidence": {
+        "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.",
+        "source_id": "line_1_station_1"
+      }
+    },
+    {
+      "type": "CONNECTS",
+      "source": "line_1",
+      "target": "station_2",
+      "evidence": {
+        "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.",
+        "source_id": "line_1_station_2"
+      }
+    }
+  ]
+}
