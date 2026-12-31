@@ -172,26 +172,39 @@
       <div class="workspace">
         <article class="panel input-panel">
           <p class="step">PILOTAŻ · ZBIÓR ROZWOJOWY</p>
-          <h2>LitPol Link</h2>
+          <h2>Opisy infrastruktury</h2>
+          <label for="expCase" style="margin-top:16px">Fragment PSE</label>
+          <select id="expCase"></select>
           <blockquote id="expText"></blockquote>
-          <a id="expSource" target="_blank" rel="noopener">PSE · 3 lutego 2025 · fragment komunikatu</a>
-          <p class="hint">Fragment kończy się po wartości napięcia. Każdy model otrzymuje dokładnie ten sam tekst.</p>
+          <a id="expSource" target="_blank" rel="noopener">Otwórz źródło PSE ↗</a>
+          <p class="hint">Model otrzymuje wyłącznie powyższy fragment i instrukcję ekstrakcji.</p>
           <label for="expModel">Model w Ollamie</label>
           <select id="expModel"></select>
-          <button id="expRun" class="primary" disabled>Uruchom eksperyment</button>
+          <button id="expRun" class="primary" disabled>Przetwórz wybrany fragment</button>
+          <div class="tools" style="margin-top:12px">
+            <button id="expBatch" class="secondary" disabled>Uruchom całą serię</button>
+            <button id="expStop" class="secondary" hidden>Zatrzymaj po tej próbie</button>
+          </div>
           <p role="status" id="expState"></p>
           <button class="secondary" id="expDownload" disabled>Pobierz wyniki JSON</button>
         </article>
         <article class="panel result-panel">
           <p class="step">WZORZEC ROBOCZY · DO WERYFIKACJI AUTORA</p>
-          <h2>Jedna linia, dwie stacje</h2>
-          <p>LitPol Link łączy Ełk Bis i Alytus. Napięcie 400 kV dotyczy linii.</p>
+          <h2 id="expTitle">Graf wzorcowy</h2>
+          <p id="expNote"></p>
           <div class="graph"><svg aria-label="Graf wzorcowy"></svg></div>
           <div class="legend"></div>
         </article>
       </div>
       <section class="panel data-panel">
-        <h2>Porównanie ze wzorcem</h2>
+        <h2>Wyniki zbiorcze modeli</h2>
+        <p class="hint">Ostatnia zapisana próba każdego modelu dla każdego fragmentu. Wskaźniki mikro obliczamy z sum TP, FP i FN dla ocenionych prób. Brak oceny oznacza nieczytelną strukturę. Błędy połączenia nie tworzą próby. Przed porównaniem modeli sprawdź, czy oceniono te same fragmenty.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Model</th><th>Kategoria</th><th>Oceniono</th><th>Bez oceny</th><th>TP</th><th>FP</th><th>FN</th><th>Precyzja</th><th>Czułość</th><th>F1</th></tr></thead>
+          <tbody id="expSummary"></tbody>
+        </table></div>
+        <h2 class="relations">Porównanie wybranego fragmentu ze wzorcem</h2>
+        <p id="expCount"></p>
         <p>TP to poprawne wskazania, FP to nadmiarowe, a FN to pominięte. Kreska oznacza brak podstaw do obliczenia wskaźnika.</p>
         <div class="table-wrap">
           <table><thead><tr><th>Próba</th><th>Kategoria</th><th>TP</th><th>FP</th><th>FN</th><th>Precyzja</th><th>Czułość</th><th>F1</th></tr></thead>
@@ -205,7 +218,7 @@
   <script src="graph.js?v=query-1"></script>
   <script src="app.js?v=explore-1"></script>
   <script src="queries.js?v=query-1"></script>
-  <script src="experiments.js?v=pilot-1"></script>
+  <script src="experiments.js?v=series-1"></script>
   <script src="history.js?v=pilot-1"></script>
 </body>
 </html>

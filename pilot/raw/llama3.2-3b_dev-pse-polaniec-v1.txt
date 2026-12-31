@@ -1,0 +1,99 @@
+{
+  "entities": [
+    {
+      "id": "AT3",
+      "type": "Transformer",
+      "name": "AT3",
+      "evidence": {
+        "quote": "Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA."
+      }
+    },
+    {
+      "id": "AT3_400",
+      "type": "Bus",
+      "name": "AT3_400",
+      "evidence": {
+        "quote": "Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA."
+      }
+    },
+    {
+      "id": "AT3_110",
+      "type": "Bus",
+      "name": "AT3_110",
+      "evidence": {
+        "quote": "Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA."
+      }
+    },
+    {
+      "id": "AT3_400-AT3_110",
+      "type": "Line",
+      "name": "AT3_400-AT3_110",
+      "evidence": {
+        "quote": "Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA."
+      },
+      "attributes": {
+        "length_km": 10.0,
+        "voltage_kv": 400.0,
+        "power_mw": 330.0
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "CONTAINS",
+      "source": "AT3",
+      "target": "AT3_400-AT3_110",
+      "evidence": {
+        "quote": "Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA."
+      }
+    },
+    {
+      "type": "CONTAINS",
+      "source": "AT3",
+      "target": "AT3_110",
+      "evidence": {
+        "quote": "Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA."
+      }
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "AT3_400-AT3_110",
+      "target": "AT3",
+      "evidence": {
+        "quote": "Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA."
+      }
+    },
+    {
+      "type": "SUPPLIES",
+      "source": "AT3_400-AT3_110",
+      "target": "AT3_110",
+      "evidence": {
+        "quote": "Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA."
+      }
+    },
+    {
+      "type": "CONNECTS",
+      "source": "AT3_400-AT3_110",
+      "target": "AT3_400",
+      "evidence": {
+        "quote": "Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA."
+      }
+    },
+    {
+      "type": "CONNECTS",
+      "source": "AT3_400-AT3_110",
+      "target": "AT3_110",
+      "evidence": {
+        "quote": "Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA."
+      }
+    },
+    {
+      "type": "CONNECTS",
+      "source": "AT3_110",
+      "target": "AT3_110",
+      "evidence": {
+        "quote": "Instalacja nowego autotransformatora AT3 400/110 kV o mocy 330 MVA."
+      }
+    }
+  ]
+}

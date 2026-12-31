@@ -1,0 +1,49 @@
+{
+  "entities": [
+    {
+      "id": "line",
+      "type": "Line",
+      "name": "LitPol Link",
+      "attributes": {
+        "voltage_kv": 400
+      },
+      "evidence": {
+        "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV"
+      }
+    },
+    {
+      "id": "elk",
+      "type": "Station",
+      "name": "Ełk Bis",
+      "evidence": {
+        "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie."
+      }
+    },
+    {
+      "id": "alytus",
+      "type": "Station",
+      "name": "Alytus",
+      "evidence": {
+        "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "source": "line",
+      "type": "CONNECTS",
+      "target": "elk",
+      "evidence": {
+        "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie."
+      }
+    },
+    {
+      "source": "line",
+      "type": "CONNECTS",
+      "target": "alytus",
+      "evidence": {
+        "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie."
+      }
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+[
+  {
+    "case_id": "dev-pse-litpol-v1",
+    "model": "rules",
+    "draft": "{\"entities\": [{\"type\": \"Line\", \"id\": \"Line_LitPol_Link\", \"name\": \"LitPol Link\", \"attributes\": {\"voltage_kv\": 400}, \"evidence\": {\"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV\"}}, {\"type\": \"Station\", \"id\": \"Station_Ełk_Bis\", \"name\": \"Ełk Bis\", \"attributes\": {}, \"evidence\": {\"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV\"}}, {\"type\": \"Station\", \"id\": \"Station_Alytus\", \"name\": \"Alytus\", \"attributes\": {}, \"evidence\": {\"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV\"}}], \"relationships\": [{\"type\": \"CONNECTS\", \"source\": \"Line_LitPol_Link\", \"target\": \"Station_Ełk_Bis\", \"evidence\": {\"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_LitPol_Link\", \"target\": \"Station_Alytus\", \"evidence\": {\"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV\"}}]}",
+    "elapsed_ms": 0.2243999915663153,
+    "metrics": {
+      "entities": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "extra": [],
+        "missed": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "relationships": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "extra": [],
+        "missed": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "attributes": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "extra": [],
+        "missed": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "report": {
+      "issues": [],
+      "status": "VALID"
+    },
+    "source_mismatches": 0
+  },
+  {
+    "case_id": "dev-pse-swepol-v1",
+    "model": "rules",
+    "draft": "{\"entities\": [{\"type\": \"Line\", \"id\": \"Line_SwePol_Link\", \"name\": \"SwePol Link\", \"attributes\": {\"power_mw\": 600}, \"evidence\": {\"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\"}}, {\"type\": \"Station\", \"id\": \"Station_Słupsk\", \"name\": \"Słupsk\", \"attributes\": {}, \"evidence\": {\"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\"}}, {\"type\": \"Station\", \"id\": \"Station_Stärno\", \"name\": \"Stärno\", \"attributes\": {}, \"evidence\": {\"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\"}}], \"relationships\": [{\"type\": \"CONNECTS\", \"source\": \"Line_SwePol_Link\", \"target\": \"Station_Słupsk\", \"evidence\": {\"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_SwePol_Link\", \"target\": \"Station_Stärno\", \"evidence\": {\"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\"}}]}",
+    "elapsed_ms": 0.182100004167296,
+    "metrics": {
+      "entities": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "extra": [],
+        "missed": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "relationships": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "extra": [],
+        "missed": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "attributes": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "extra": [],
+        "missed": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "report": {
+      "issues": [],
+      "status": "VALID"
+    },
+    "source_mismatches": 0
+  },
+  {
+    "case_id": "dev-pse-dobrzen-v1",
+    "model": "rules",
+    "draft": "{\"entities\": [], \"relationships\": []}",
+    "elapsed_ms": 0.0973999995039776,
+    "metrics": {
+      "entities": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "extra": [],
+        "missed": [
+          "Line · dobrzeń – pasikurowice (ostrów)"
+        ],
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relationships": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "extra": [],
+        "missed": [],
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "attributes": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "extra": [],
+        "missed": [
+          "Line · dobrzeń – pasikurowice (ostrów) · voltage_kv · 400"
+        ],
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "report": {
+      "issues": [
+        {
+          "code": "S03",
+          "severity": "warning",
+          "path": "entities",
+          "message": "Graf jest pusty. Sprawdź opis."
+        }
+      ],
+      "status": "INCOMPLETE"
+    },
+    "source_mismatches": 0
+  },
+  {
+    "case_id": "dev-pse-lomza-v1",
+    "model": "rules",
+    "draft": "{\"entities\": [{\"type\": \"Station\", \"id\": \"Station_Ołtarzew\", \"name\": \"Ołtarzew\", \"attributes\": {}, \"evidence\": {\"quote\": \"Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony\"}}], \"relationships\": []}",
+    "elapsed_ms": 0.08929999603424221,
+    "metrics": {
+      "entities": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "extra": [],
+        "missed": [
+          "Station · łomża"
+        ],
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "relationships": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "extra": [],
+        "missed": [],
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "attributes": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "extra": [],
+        "missed": [
+          "Station · łomża · voltage_kv · 400"
+        ],
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "report": {
+      "issues": [],
+      "status": "VALID"
+    },
+    "source_mismatches": 0
+  },
+  {
+    "case_id": "dev-pse-polaniec-v1",
+    "model": "rules",
+    "draft": "{\"entities\": [{\"type\": \"Transformer\", \"id\": \"Transformer_AT3\", \"name\": \"AT3\", \"attributes\": {\"rated_power_mva\": 330}, \"evidence\": {\"quote\": \"instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA,\"}}], \"relationships\": []}",
+    "elapsed_ms": 0.09000000136438757,
+    "metrics": {
+      "entities": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "extra": [],
+        "missed": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "relationships": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "extra": [],
+        "missed": [],
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "attributes": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "extra": [],
+        "missed": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "report": {
+      "issues": [],
+      "status": "VALID"
+    },
+    "source_mismatches": 0
+  },
+  {
+    "case_id": "dev-pse-jamki-v1",
+    "model": "rules",
+    "draft": "{\"entities\": [{\"type\": \"Station\", \"id\": \"Station_Jamki\", \"name\": \"Jamki\", \"attributes\": {}, \"evidence\": {\"quote\": \"Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\"}}, {\"type\": \"Transformer\", \"id\": \"Transformer_AT3\", \"name\": \"AT3\", \"attributes\": {\"rated_power_mva\": 275}, \"evidence\": {\"quote\": \"Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\"}}], \"relationships\": [{\"type\": \"CONTAINS\", \"source\": \"Station_Jamki\", \"target\": \"Transformer_AT3\", \"evidence\": {\"quote\": \"Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\"}}]}",
+    "elapsed_ms": 0.10580000525806099,
+    "metrics": {
+      "entities": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "extra": [],
+        "missed": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "relationships": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "extra": [],
+        "missed": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "attributes": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "extra": [],
+        "missed": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "report": {
+      "issues": [],
+      "status": "VALID"
+    },
+    "source_mismatches": 0
+  }
+]

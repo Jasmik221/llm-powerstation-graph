@@ -1,0 +1,28 @@
+{
+  "entities": [
+    {
+      "id": "transformer_3",
+      "type": "Transformer",
+      "name": "AT3",
+      "evidence": {
+        "quote": "instalację nowego autotransformatora AT3 40:00/110 kV o mocy 330 MVA",
+        "source_id": "0"
+      },
+      "attributes": {
+        "voltage_kv": 400.0,
+        "rated_power_mva": 330.0
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "CONTAINS",
+      "source": "transformer_3",
+      "target": "station_1",
+      "evidence": {
+        "quote": "instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA",
+        "source_id": "0"
+      }
+    }
+  ]
+}

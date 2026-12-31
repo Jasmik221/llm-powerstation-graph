@@ -1,0 +1,33 @@
+{
+  "entities": [
+    {
+      "id": "station_jamki",
+      "type": "Station",
+      "name": "SE Jamki",
+      "evidence": {
+        "quote": "Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki"
+      }
+    },
+    {
+      "id": "transformer_at3",
+      "type": "Transformer",
+      "name": "autotransformator AT3",
+      "evidence": {
+        "quote": "Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki"
+      },
+      "attributes": {
+        "power_mva": 275.0
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "CONTAINS",
+      "source": "station_jamki",
+      "target": "transformer_at3",
+      "evidence": {
+        "quote": "Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki"
+      }
+    }
+  ]
+}

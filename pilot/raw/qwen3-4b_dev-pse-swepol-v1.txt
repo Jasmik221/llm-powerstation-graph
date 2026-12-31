@@ -1,0 +1,46 @@
+{
+  "entities": [
+    {
+      "id": "line_swe_pol_link",
+      "type": "Line",
+      "name": "SwePol Link",
+      "evidence": {
+        "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+      }
+    },
+    {
+      "id": "station_slupek",
+      "type": "Station",
+      "name": "Słupsk",
+      "evidence": {
+        "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+      }
+    },
+    {
+      "id": "station_starno",
+      "type": "Station",
+      "name": "Stärno",
+      "evidence": {
+        "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "CONNECTS",
+      "source": "line_swe_pol_link",
+      "target": "station_slupek",
+      "evidence": {
+        "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+      }
+    },
+    {
+      "type": "CONNECTS",
+      "source": "line_swe_pol_link",
+      "target": "station_starno",
+      "evidence": {
+        "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+      }
+    }
+  ]
+}
