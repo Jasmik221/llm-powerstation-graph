@@ -1,0 +1,61 @@
+{
+  "id": "dev-pse-litpol-v2",
+  "title": "LitPol Link",
+  "text": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV zostanie wykorzystana do synchronizacji systemów elektroenergetycznych Państw Bałtyckich z systemem Europy kontynentalnej.",
+  "source": "https://www.pse.pl/-/wzmocniona-ochrona-polaczenia-polska-litwa",
+  "gold": {
+    "entities": [
+      {
+        "id": "line",
+        "type": "Line",
+        "name": "LitPol Link",
+        "attributes": {
+          "voltage_kv": 400,
+          "circuits": 2
+        },
+        "evidence": {
+          "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV zostanie wykorzystana do synchronizacji systemów elektroenergetycznych Państw Bałtyckich z systemem Europy kontynentalnej."
+        }
+      },
+      {
+        "id": "elk",
+        "type": "Station",
+        "name": "Ełk Bis",
+        "evidence": {
+          "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie."
+        }
+      },
+      {
+        "id": "alytus",
+        "type": "Station",
+        "name": "Alytus",
+        "evidence": {
+          "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie."
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "source": "line",
+        "type": "CONNECTS",
+        "target": "elk",
+        "evidence": {
+          "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie."
+        }
+      },
+      {
+        "source": "line",
+        "type": "CONNECTS",
+        "target": "alytus",
+        "evidence": {
+          "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie."
+        }
+      }
+    ]
+  },
+  "note": "Dwa tory jednej linii. Alytus i Olita oznaczają tę samą stację.",
+  "validation": {
+    "issues": [],
+    "status": "VALID"
+  }
+}

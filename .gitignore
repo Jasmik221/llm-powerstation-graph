@@ -4,3 +4,4 @@ __pycache__/
 *.sqlite3*
 prototyp/base_*.json
 prototyp/few_*.json
+prototyp/v2_*.json

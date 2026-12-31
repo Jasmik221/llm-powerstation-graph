@@ -1,0 +1,52 @@
+{
+  "id": "dev-pse-jamki-v2",
+  "title": "Jamki · planowany AT3",
+  "text": "Wymiana transformatora wraz z dostosowaniem infrastruktury w stacji 220/110 kV Jamki (w budowie)\nCelem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki",
+  "source": "https://inwestycje.pse.pl/",
+  "note": "220/110 kV dotyczy stacji. Instalacja AT3 jest celem inwestycji.",
+  "gold": {
+    "entities": [
+      {
+        "id": "jamki",
+        "type": "Station",
+        "name": "Jamki",
+        "attributes": {
+          "hv_kv": 220,
+          "lv_kv": 110
+        },
+        "evidence": {
+          "quote": "Wymiana transformatora wraz z dostosowaniem infrastruktury w stacji 220/110 kV Jamki (w budowie)"
+        }
+      },
+      {
+        "id": "at3",
+        "type": "Transformer",
+        "name": "AT3",
+        "attributes": {
+          "rated_power_mva": 275,
+          "planned": true
+        },
+        "evidence": {
+          "quote": "Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "source": "jamki",
+        "type": "CONTAINS",
+        "target": "at3",
+        "attributes": {
+          "planned": true
+        },
+        "evidence": {
+          "quote": "Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki"
+        }
+      }
+    ]
+  },
+  "validation": {
+    "issues": [],
+    "status": "VALID"
+  }
+}

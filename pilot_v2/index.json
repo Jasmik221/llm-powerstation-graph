@@ -1,0 +1,50 @@
+[
+  {
+    "id": "dev-pse-litpol-v2",
+    "title": "LitPol Link",
+    "source": "https://www.pse.pl/-/wzmocniona-ochrona-polaczenia-polska-litwa",
+    "entities": 3,
+    "relationships": 2,
+    "status": "VALID"
+  },
+  {
+    "id": "dev-pse-swepol-v2",
+    "title": "SwePol Link",
+    "source": "https://www.pse.pl/-/wzmocniona-ochrona-polaczenia-polska-szwecja",
+    "entities": 3,
+    "relationships": 2,
+    "status": "VALID"
+  },
+  {
+    "id": "dev-pse-dobrzen-v2",
+    "title": "Dobrzeń · planowane wpięcie koło Goszczu",
+    "source": "https://inwestycje.pse.pl/linia-elektroenergetyczna-dobrzen-pasikurowice-z-decyzja-lokalizacyjna/",
+    "entities": 2,
+    "relationships": 1,
+    "status": "INCOMPLETE"
+  },
+  {
+    "id": "dev-pse-lomza-v2",
+    "title": "Łomża · dwie wprowadzone linie",
+    "source": "https://www.pse.pl/-/kolejne-zakonczone-inwestycje-w-strategicznym-projekcie-budowy-polaczenia-elektroenergetycznego-polska-8211-litwa",
+    "entities": 6,
+    "relationships": 4,
+    "status": "VALID"
+  },
+  {
+    "id": "dev-pse-polaniec-v2",
+    "title": "Połaniec · AT3, kabel i rozdzielnia",
+    "source": "https://inwestycje.pse.pl/modernizacja-stacji-elektroenergetycznej-polaniec-zakonczono-pierwszy-etap-prac/",
+    "entities": 4,
+    "relationships": 3,
+    "status": "VALID"
+  },
+  {
+    "id": "dev-pse-jamki-v2",
+    "title": "Jamki · planowany AT3",
+    "source": "https://inwestycje.pse.pl/",
+    "entities": 2,
+    "relationships": 1,
+    "status": "VALID"
+  }
+]

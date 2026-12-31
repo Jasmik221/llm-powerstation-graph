@@ -50,7 +50,8 @@ def _properties(item):
     # Keep arbitrary model keys separate from IDs and provenance.
     props = {"attributes_json": json.dumps(attrs, ensure_ascii=False)}
     for key in ("vn_kv", "voltage_kv", "length_km", "rated_power_mva",
-                "power_mw", "p_mw", "reactive_power_mvar"):
+                "power_mw", "p_mw", "reactive_power_mvar", "planned", "circuits",
+                "length_qualifier", "hv_kv", "lv_kv"):
         if key in attrs:
             props[key] = attrs[key]
     return {**props, **item.get("evidence", {})}
@@ -178,8 +179,8 @@ def read_graph(uid):
 _PATTERNS = {
     "contains": "MATCH (a:Station {local_id:$target})-[r:CONTAINS]->(n)",
     "supplies": "MATCH (a:Station {local_id:$target})<-[r:SUPPLIES]-(n:PowerSource)",
-    "ends": "MATCH (a:Line {local_id:$target})-[r:CONNECTS|FROM_BUS|TO_BUS]->(n)",
-    "voltage": "MATCH (n:Station {voltage_kv:$voltage}) WITH e, n, null AS a, null AS r",
+    "ends": "MATCH (a:Line {local_id:$target})-[r:CONNECTS|FROM_BUS|TO_BUS]-(n)",
+    "voltage": "MATCH (n:Station) WHERE $voltage IN [n.voltage_kv,n.hv_kv,n.lv_kv] WITH e, n, null AS a, null AS r",
     "bus_voltage": "MATCH (n:Bus) WHERE coalesce(n.vn_kv,n.voltage_kv)=$voltage WITH e, n, null AS a, null AS r",
 }
 

@@ -1,0 +1,88 @@
+{
+  "id": "dev-pse-polaniec-v2",
+  "title": "Połaniec · AT3, kabel i rozdzielnia",
+  "text": "modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA, […] wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV.",
+  "source": "https://inwestycje.pse.pl/modernizacja-stacji-elektroenergetycznej-polaniec-zakonczono-pierwszy-etap-prac/",
+  "note": "400/110 kV to strony AT3. Wielopoziomowe napięcia stacji pozostają w cytacie. Rozdzielnia jest osobnym obiektem. Nie zakładamy dodatkowych szyn.",
+  "gold": {
+    "entities": [
+      {
+        "id": "station",
+        "type": "Station",
+        "name": "Połaniec",
+        "attributes": {},
+        "evidence": {
+          "quote": "modernizacji stacji 400/220/110/15 kV Połaniec"
+        }
+      },
+      {
+        "id": "at3",
+        "type": "Transformer",
+        "name": "AT3",
+        "attributes": {
+          "hv_kv": 400,
+          "lv_kv": 110,
+          "rated_power_mva": 330
+        },
+        "evidence": {
+          "quote": "instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA,"
+        }
+      },
+      {
+        "id": "line",
+        "type": "Line",
+        "name": "linia kablowa 110 kV",
+        "attributes": {
+          "voltage_kv": 110
+        },
+        "evidence": {
+          "quote": "wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV."
+        }
+      },
+      {
+        "id": "switch",
+        "type": "Switchgear",
+        "name": "rozdzielnia 110 kV",
+        "attributes": {
+          "voltage_kv": 110
+        },
+        "evidence": {
+          "quote": "wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV."
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "source": "station",
+        "type": "CONTAINS",
+        "target": "at3",
+        "attributes": {},
+        "evidence": {
+          "quote": "modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA, […] wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV."
+        }
+      },
+      {
+        "source": "line",
+        "type": "CONNECTS",
+        "target": "at3",
+        "attributes": {},
+        "evidence": {
+          "quote": "wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV."
+        }
+      },
+      {
+        "source": "line",
+        "type": "CONNECTS",
+        "target": "switch",
+        "attributes": {},
+        "evidence": {
+          "quote": "wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV."
+        }
+      }
+    ]
+  },
+  "validation": {
+    "issues": [],
+    "status": "VALID"
+  }
+}

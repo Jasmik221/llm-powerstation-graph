@@ -45,6 +45,7 @@ Stacja Alfa jest zasilana ze źródła Z1.
 Stacja Beta pracuje na napięciu 110 kV.
 Linia L1 łączy stację Alfa ze stacją Beta.`;
 const types = {
+  Switchgear: ['Rozdzielnia', '#5a687c'],
   Bus: ['Szyna', '#2479c5'], Line: ['Linia', '#087f88'], Load: ['Odbiór', '#ba5d14'],
   Station: ['Stacja', '#324b73'], PowerSource: ['Źródło', '#24824a'],
   Transformer: ['Transformator', '#814bad'], Generator: ['Generator', '#aa4465']

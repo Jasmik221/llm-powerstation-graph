@@ -1,0 +1,66 @@
+{
+  "id": "dev-pse-dobrzen-v2",
+  "title": "Dobrzeń · planowane wpięcie koło Goszczu",
+  "text": "25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów). […] W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów. Łączna długość wyniesie około 40 km.",
+  "source": "https://inwestycje.pse.pl/linia-elektroenergetyczna-dobrzen-pasikurowice-z-decyzja-lokalizacyjna/",
+  "note": "Nowa linia → istniejąca linia. Brak pozostałych końców w opisie uzasadnia ostrzeżenia T02.",
+  "gold": {
+    "entities": [
+      {
+        "id": "new",
+        "type": "Line",
+        "name": "Dobrzeń – Pasikurowice (Ostrów)",
+        "attributes": {
+          "voltage_kv": 400,
+          "planned": true,
+          "length_km": 40,
+          "length_qualifier": "approx"
+        },
+        "evidence": {
+          "quote": "25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów). […] W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów. Łączna długość wyniesie około 40 km."
+        }
+      },
+      {
+        "id": "existing",
+        "type": "Line",
+        "name": "Pasikurowice – Ostrów",
+        "attributes": {
+          "voltage_kv": 400
+        },
+        "evidence": {
+          "quote": "W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów."
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "source": "new",
+        "type": "CONNECTS",
+        "target": "existing",
+        "attributes": {
+          "planned": true
+        },
+        "evidence": {
+          "quote": "W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów."
+        }
+      }
+    ]
+  },
+  "validation": {
+    "issues": [
+      {
+        "code": "T02",
+        "severity": "warning",
+        "path": "entities[0]",
+        "message": "Linia Dobrzeń – Pasikurowice (Ostrów) ma mniej niż dwa znane końce."
+      },
+      {
+        "code": "T02",
+        "severity": "warning",
+        "path": "entities[1]",
+        "message": "Linia Pasikurowice – Ostrów ma mniej niż dwa znane końce."
+      }
+    ],
+    "status": "INCOMPLETE"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "dev-pse-lomza-v2",
+  "title": "Łomża · dwie wprowadzone linie",
+  "text": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony […] Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe:\njednotorowa linia 400 kV ze stacji Narew,\ndwutorowa linia 400 kV ze stacji Ostrołęka,",
+  "source": "https://www.pse.pl/-/kolejne-zakonczone-inwestycje-w-strategicznym-projekcie-budowy-polaczenia-elektroenergetycznego-polska-8211-litwa",
+  "note": "Nazwy linii utworzono z końców. Ołtarzew to porównanie chronologiczne. Zakres obejmuje dwie wprowadzone linie, bez późniejszego planu Ełk-Bis.",
+  "gold": {
+    "entities": [
+      {
+        "id": "lomza",
+        "type": "Station",
+        "name": "Łomża",
+        "attributes": {
+          "voltage_kv": 400
+        },
+        "evidence": {
+          "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony"
+        }
+      },
+      {
+        "id": "oltarzew",
+        "type": "Station",
+        "name": "Ołtarzew",
+        "attributes": {},
+        "evidence": {
+          "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony"
+        }
+      },
+      {
+        "id": "narew",
+        "type": "Station",
+        "name": "Narew",
+        "attributes": {},
+        "evidence": {
+          "quote": "jednotorowa linia 400 kV ze stacji Narew,"
+        }
+      },
+      {
+        "id": "line_narew",
+        "type": "Line",
+        "name": "Narew – Łomża",
+        "attributes": {
+          "voltage_kv": 400,
+          "circuits": 1
+        },
+        "evidence": {
+          "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony […] Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe:\njednotorowa linia 400 kV ze stacji Narew,\ndwutorowa linia 400 kV ze stacji Ostrołęka,"
+        }
+      },
+      {
+        "id": "ostroleka",
+        "type": "Station",
+        "name": "Ostrołęka",
+        "attributes": {},
+        "evidence": {
+          "quote": "dwutorowa linia 400 kV ze stacji Ostrołęka,"
+        }
+      },
+      {
+        "id": "line_ostroleka",
+        "type": "Line",
+        "name": "Ostrołęka – Łomża",
+        "attributes": {
+          "voltage_kv": 400,
+          "circuits": 2
+        },
+        "evidence": {
+          "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony […] Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe:\njednotorowa linia 400 kV ze stacji Narew,\ndwutorowa linia 400 kV ze stacji Ostrołęka,"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "source": "line_narew",
+        "type": "CONNECTS",
+        "target": "narew",
+        "attributes": {},
+        "evidence": {
+          "quote": "jednotorowa linia 400 kV ze stacji Narew,"
+        }
+      },
+      {
+        "source": "line_narew",
+        "type": "CONNECTS",
+        "target": "lomza",
+        "attributes": {},
+        "evidence": {
+          "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony […] Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe:\njednotorowa linia 400 kV ze stacji Narew,\ndwutorowa linia 400 kV ze stacji Ostrołęka,"
+        }
+      },
+      {
+        "source": "line_ostroleka",
+        "type": "CONNECTS",
+        "target": "ostroleka",
+        "attributes": {},
+        "evidence": {
+          "quote": "dwutorowa linia 400 kV ze stacji Ostrołęka,"
+        }
+      },
+      {
+        "source": "line_ostroleka",
+        "type": "CONNECTS",
+        "target": "lomza",
+        "attributes": {},
+        "evidence": {
+          "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony […] Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe:\njednotorowa linia 400 kV ze stacji Narew,\ndwutorowa linia 400 kV ze stacji Ostrołęka,"
+        }
+      }
+    ]
+  },
+  "validation": {
+    "issues": [],
+    "status": "VALID"
+  }
+}

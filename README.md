@@ -1,4 +1,6 @@
 # EnergyGraph — przegląd pilotażu
+
+**[Rozszerzony zbiór V2](pilot_v2/README.md)** obejmuje 6 fragmentów, 20 obiektów i 13 relacji. Interfejs rozdziela wersje. Skrypt badanie.py używa V2 w trybach rules, base i few. Tryb verify, raport HTML i audyt CSV dotyczą oryginalnego V1.
 Pilotaż obejmuje 6 fragmentów publikacji PSE i 18 odpowiedzi trzech modeli. To zbiór rozwojowy. Oceny w audycie przygotowała AI i wymagają sprawdzenia przez autora.
 
 | Materiał | Gdzie zajrzeć |
@@ -39,5 +41,5 @@ Do zapisu grafu uruchom lokalną instancję Neo4j i utwórz plik prototyp/.env z
     .\.venv\Scripts\python.exe badanie.py base --model qwen3:4b
     .\.venv\Scripts\python.exe badanie.py few --model qwen3:4b
 
-Funkcja setup() dodaje do obu wariantów połączenie Line → Line. W few dodaje także dwie syntetyczne pary wejście–wynik. Wariant base zachowuje krótkie przykłady składni z instrukcji. Nie jest to ścisły zero-shot. Skrypt korzysta z 6 przypadków rozwojowych. Nie zawiera przyszłego zbioru testowego. Do odtworzenia parsera dokumentacyjnego służy rules, a nie parser szyn w interfejsie aplikacji.
+Schemat V2 dopuszcza połączenie Line → Line. W few funkcja setup() dodaje dwie syntetyczne pary wejście–wynik. Wariant base zachowuje krótkie przykłady składni z instrukcji. Skrypt korzysta z 6 przypadków rozwojowych. Do odtworzenia parsera dokumentacyjnego służy rules. Interfejs aplikacji zawiera też prosty parser szyn.
 

@@ -10,6 +10,7 @@ from pydantic import (
 )
 
 class EntityType(StrEnum):
+    SWITCHGEAR = "Switchgear"
     STATION = "Station"
     POWER_SOURCE = "PowerSource"
     BUS = "Bus"
@@ -49,6 +50,7 @@ class Evidence(BaseModel):
 AttributeValue = str | int | float | bool | None
 
 NUMERIC_ATTRIBUTES = {
+    "hv_kv", "lv_kv", "circuits",
     "voltage_kv",
     "length_km",
     "power_mw",
@@ -73,6 +75,13 @@ def validate_attribute_values(
                 f"a otrzymano {value!r}."
             )
 
+    if "planned" in attributes and not isinstance(attributes["planned"], bool):
+        raise ValueError("planned wymaga true lub false.")
+    if "length_qualifier" in attributes and (
+        attributes["length_qualifier"] not in ("approx", "gt")
+        or attributes.get("length_km") is None
+    ):
+        raise ValueError("Podaj length_km oraz kwalifikator approx lub gt.")
     return attributes
 
 
@@ -109,7 +118,7 @@ class ExtractedRelationship(BaseModel):
         return validate_attribute_values(attributes)
 
 
-ALLOWED_PATTERNS = {
+V1_PATTERNS = {
     (
         EntityType.STATION,
         RelationshipType.CONTAINS,
@@ -175,6 +184,14 @@ ALLOWED_PATTERNS = {
         RelationshipType.CONNECTED_TO,
         EntityType.BUS,
     ),
+}
+
+
+ALLOWED_PATTERNS = V1_PATTERNS | {
+    (EntityType.LINE, RelationshipType.CONNECTS, EntityType.LINE),
+    (EntityType.LINE, RelationshipType.CONNECTS, EntityType.TRANSFORMER),
+    (EntityType.LINE, RelationshipType.CONNECTS, EntityType.SWITCHGEAR),
+    (EntityType.STATION, RelationshipType.CONTAINS, EntityType.SWITCHGEAR),
 }
 
 

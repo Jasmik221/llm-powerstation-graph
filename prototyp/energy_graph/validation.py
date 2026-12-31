@@ -5,7 +5,7 @@ from pydantic import ValidationError
 
 from .documentary_extractor import _validate_evidence
 from .extraction_models import (
-    ALLOWED_PATTERNS, ExtractedEntity, ExtractedRelationship,
+    ALLOWED_PATTERNS, V1_PATTERNS, ExtractedEntity, ExtractedRelationship,
 )
 from .models import Bus, Line, Load, NetworkGraph
 from .validation_models import ValidationReport
@@ -42,11 +42,17 @@ def check_record(item, path, text, report):
     for key, value in item.attributes.items():
         if isinstance(value, float) and not isfinite(value):
             report.add("D02", path + ".attributes." + key, "Wartość musi być skończona.")
-        elif key in {"voltage_kv", "length_km", "rated_power_mva"} and value is not None and value <= 0:
+        elif key in {"voltage_kv", "length_km", "rated_power_mva", "hv_kv", "lv_kv", "circuits"} and value is not None and value <= 0:
             report.add("D01", path + ".attributes." + key, "Wartość musi być dodatnia.")
 
+        elif key == "circuits" and value is not None and not isinstance(value, int):
+            report.add("D03", path + ".attributes.circuits", "Liczba torów musi być całkowita.")
+    hv, lv = item.attributes.get("hv_kv"), item.attributes.get("lv_kv")
+    if hv is not None and lv is not None and hv <= lv:
+        report.add("D04", path + ".attributes.hv_kv", "Napięcie górne musi przekraczać dolne.")
 
-def validate_document(draft, text, report):
+
+def validate_document(draft, text, report, patterns=ALLOWED_PATTERNS):
     nodes = {}
     paths = {}
     edges = []
@@ -85,7 +91,7 @@ def validate_document(draft, text, report):
                 continue
             seen.add(key)
             pattern = (nodes[source].type, item.type, nodes[target].type)
-            if pattern not in ALLOWED_PATTERNS:
+            if pattern not in patterns:
                 report.add("T03", path, "Niedozwolony wzorzec relacji: " + " / ".join(pattern))
             elif item.type == "CONNECTS":
                 ends[source].add(target)
@@ -152,7 +158,7 @@ def validate_network(draft, report):
     return NetworkGraph(**records).as_property_graph()
 
 
-def validate_draft(draft, text, method):
+def validate_draft(draft, text, method, *, legacy=False):
     report = ValidationReport()
     if not text.strip():
         report.add("S02", "description", "Opis jest pusty.")
@@ -162,5 +168,7 @@ def validate_draft(draft, text, method):
     fields = {"buses", "lines", "loads"} if method == "regex" else {"entities", "relationships"}
     for field in draft.keys() - fields:
         report.add("S02", field, "Nieznane pole w schemacie.")
-    preview = validate_network(draft, report) if method == "regex" else validate_document(draft, text, report)
+    preview = validate_network(draft, report) if method == "regex" else validate_document(
+        draft, text, report, V1_PATTERNS if legacy else ALLOWED_PATTERNS
+    )
     return report, preview

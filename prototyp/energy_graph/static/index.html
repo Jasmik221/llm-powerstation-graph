@@ -173,9 +173,14 @@
         <article class="panel input-panel">
           <p class="step">PILOTAŻ · ZBIÓR ROZWOJOWY</p>
           <h2>Opisy infrastruktury</h2>
+          <label for="expVersion">Zbiór rozwojowy</label>
+          <select id="expVersion">
+            <option value="v2">V2 · rozszerzone opisy</option>
+            <option value="v1">V1 · pilotaż</option>
+          </select>
           <label for="expCase" style="margin-top:16px">Fragment PSE</label>
           <select id="expCase"></select>
-          <blockquote id="expText"></blockquote>
+            <blockquote id="expText" style="white-space:pre-line"></blockquote>
           <a id="expSource" target="_blank" rel="noopener">Otwórz źródło PSE ↗</a>
           <p class="hint">Model otrzymuje wyłącznie powyższy fragment i instrukcję ekstrakcji.</p>
           <label for="expModel">Model w Ollamie</label>
@@ -191,7 +196,7 @@
         <article class="panel result-panel">
           <p class="step">WZORZEC ROBOCZY · DO WERYFIKACJI AUTORA</p>
           <h2 id="expTitle">Graf wzorcowy</h2>
-          <p id="expNote"></p>
+          <p id="expStats"></p><p id="expNote"></p>
           <div class="graph"><svg aria-label="Graf wzorcowy"></svg></div>
           <div class="legend"></div>
         </article>
@@ -210,15 +215,15 @@
           <table><thead><tr><th>Próba</th><th>Kategoria</th><th>TP</th><th>FP</th><th>FN</th><th>Precyzja</th><th>Czułość</th><th>F1</th></tr></thead>
           <tbody id="expRows"></tbody></table>
         </div>
-        <p class="hint">Oceniamy odpowiedź przed korektą. Dopasowanie wymaga zgodności typu i nazwy po ujednoliceniu wielkości liter i odstępów. Alytus, Olita i Alytus (Olita) oznaczają tę samą stację. Relacje wymagają zgodnego kierunku, typu i obu końców. Parametry obejmują wartości liczbowe węzłów z ustalonej listy, bez daty i liczby torów. Cytaty sprawdza osobno walidator.</p>
+        <p class="hint">Oceniamy odpowiedź przed korektą. Dopasowanie wymaga zgodności typu i nazwy po ujednoliceniu wielkości liter i odstępów. Alytus, Olita i Alytus (Olita) oznaczają tę samą stację. Relacje wymagają zgodnego kierunku, typu i obu końców. V2 uwzględnia też liczbę torów, poziomy napięcia, kwalifikatory długości i plany inwestycji. V1 zachowuje zakres pilotażu. Cytaty sprawdza osobno walidator.</p>
         <div id="expDetails"></div>
       </section>
     </section>
   </main>
   <script src="graph.js?v=query-1"></script>
-  <script src="app.js?v=explore-1"></script>
-  <script src="queries.js?v=query-1"></script>
-  <script src="experiments.js?v=series-1"></script>
+  <script src="app.js?v=pse-2"></script>
+  <script src="queries.js?v=pse-2"></script>
+  <script src="experiments.js?v=pse-2"></script>
   <script src="history.js?v=pilot-1"></script>
 </body>
 </html>

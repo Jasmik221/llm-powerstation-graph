@@ -1,8 +1,9 @@
 """Eksperyment v2. Nie zmienia danych zapisanych w aplikacji."""
 import re, json, argparse
 from pathlib import Path
-from energy_graph.experiments import CASES, evaluate
-from energy_graph.extraction_models import ALLOWED_PATTERNS, EntityType, RelationshipType, DocumentaryGraph
+from energy_graph.experiments import evaluate
+from energy_graph.cases_v2 import CASES_V2 as CASES
+from energy_graph.extraction_models import DocumentaryGraph
 from energy_graph.documentary_extractor import SYSTEM_PROMPT
 from ollama import Client
 from time import perf_counter
@@ -38,13 +39,12 @@ def rules(text):
         if station:edge(node('Station',station[1]),t,'CONTAINS')
     return dict(entities=list(nodes.values()),relationships=edges)
 def setup():
-    ALLOWED_PATTERNS.add((EntityType.LINE,RelationshipType.CONNECTS,EntityType.LINE))
-    prompt=SYSTEM_PROMPT.replace('- Line -[CONNECTS]-> Bus','- Line -[CONNECTS]-> Bus\n- Line -[CONNECTS]-> Line').replace('Station albo Bus.', 'Station, Bus albo Line.')
-    prompt+='\nPrzy jawnym wpięciu jednej linii do drugiej kierunek prowadzi od przyłączanej do docelowej. Plan oznacz attributes.planned=true. Moc w MW zapisuj jako power_mw, moc w MVA jako rated_power_mva.'
+    prompt=SYSTEM_PROMPT
     shots=[]
     for t in ['Delta Link ma moc 80 MW i łączy stacje Brzeg i Most.', 'Zaplanowano instalację autotransformatora T9 o mocy 25 MVA w SE Las.']:
         g=rules(t)
         if 'Zaplanowano' in t:
+            g['entities'][1]['attributes']['planned']=True
             g['relationships'][0]['attributes']={'planned':True}
         DocumentaryGraph.model_validate(g)
         shots.extend([dict(role='user',content=t),dict(role='assistant',content=json.dumps(g,ensure_ascii=False))])
@@ -73,7 +73,7 @@ if __name__=='__main__':
             messages=[dict(role='system',content=prompt)]+(shots if args.mode=='few' else [])+[dict(role='user',content=c['text'])]
             raw=Client(host='http://127.0.0.1:11434',timeout=300,trust_env=False).chat(model=model,messages=messages,format=DocumentaryGraph.model_json_schema(),think=False,options={'seed':42,'temperature':0,'num_predict':2048,'num_ctx':8192}).message.content
         output.append(evaluate(dict(case_id=uid,model=model,draft=raw,elapsed_ms=(perf_counter()-start)*1000)))
-    (ROOT/f"{args.mode}_{model.replace(':','-')}.json").write_text(json.dumps(output,indent=2,ensure_ascii=False),encoding='utf8')
+    (ROOT/f"v2_{args.mode}_{model.replace(':','-')}.json").write_text(json.dumps(output,indent=2,ensure_ascii=False),encoding='utf8')
     for key in ['entities','relationships','attributes']:
         print(key, [sum(r['metrics'][key][k] for r in output if r['metrics']) for k in ['tp','fp','fn']])
     print('Ocenione',sum(bool(r['metrics']) for r in output))

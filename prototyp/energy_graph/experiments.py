@@ -1,4 +1,4 @@
-"""One development example. Score raw, structurally readable predictions before edits."""
+"""Versioned development cases. Score raw, readable predictions before edits."""
 from contextlib import closing, contextmanager
 import sqlite3
 from collections import Counter
@@ -14,13 +14,20 @@ from pydantic import BaseModel
 from .documentary_extractor import extract_documentary_json
 from .pilot import ALIASES, CASE_ID
 from .cases import CASES
+from .cases_v2 import CASES_V2
+
 from .validation import validate_draft
+
+ALL_CASES = CASES | CASES_V2
 
 router = APIRouter(prefix="/api/experiments")
 PARAMETERS = ("voltage_kv", "length_km", "power_mw", "reactive_power_mvar", "rated_power_mva")
 
 
-def facts(draft):
+V2_PARAMETERS = PARAMETERS + ("hv_kv", "lv_kv", "circuits", "length_qualifier", "planned")
+
+
+def facts(draft, parameters=PARAMETERS):
     names = {}
     groups = {k: Counter() for k in ("entities", "relationships", "attributes")}
     for entity in draft["entities"]:
@@ -32,14 +39,17 @@ def facts(draft):
             raise ValueError("Powtórzone ID")
         names[entity["id"]] = key
         groups["entities"][key] += 1
-        for field in PARAMETERS:
+        for field in parameters:
             value = entity.get("attributes", {}).get(field)
             if value is not None:
                 groups["attributes"][(*key, field, repr(value) if isinstance(value, bool) else value)] += 1
     for edge in draft["relationships"]:
         start = names.get(edge["source"], ("?", edge["source"]))
         end = names.get(edge["target"], ("?", edge["target"]))
-        groups["relationships"][(*start, edge["type"], *end)] += 1
+        key = (*start, edge["type"], *end)
+        groups["relationships"][key] += 1
+        if "planned" in parameters and edge.get("attributes", {}).get("planned") is not None:
+            groups["attributes"][(*key, "planned", repr(edge["attributes"]["planned"]))] += 1
     return groups
 
 
@@ -59,17 +69,19 @@ def evaluate(run):
     result = {**run, "metrics": None}
     try:
         draft = json.loads(run["draft"])
-        case = CASES[run.get("case_id", CASE_ID)]
-        report, _ = validate_draft(draft, case["text"], "qwen")
+        case = ALL_CASES[run.get("case_id", CASE_ID)]
+        legacy = case["id"] in CASES
+        params = PARAMETERS if legacy else V2_PARAMETERS
+        report, _ = validate_draft(draft, case["text"], "qwen", legacy=legacy)
         result["report"] = report.model_dump()
         if any(i.code in ("S01", "S02") for i in report.issues):
             return result
-        predicted = facts(draft)
+        predicted = facts(draft, params)
         result["source_mismatches"] = sum(
             item.get("evidence", {}).get("source_id", "input") != "input"
             for item in draft["entities"] + draft["relationships"]
         )
-        result["metrics"] = {k: score(v, predicted[k]) for k, v in facts(case["gold"]).items()}
+        result["metrics"] = {k: score(v, predicted[k]) for k, v in facts(case["gold"], params).items()}
     except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
         result["error"] = "Nie można jednoznacznie odczytać grafu. Wynik bez oceny."
     return result
@@ -106,20 +118,24 @@ def history():
     with archive() as db:
         db.row_factory = sqlite3.Row
         for row in db.execute("SELECT * FROM runs ORDER BY id"):
-            if row["case_id"] in CASES:
+            if row["case_id"] in ALL_CASES:
                 results.append(evaluate(dict(row)))
     return results
 
 
 @router.get("")
-def pilot():
+def pilot(version: str = "v1"):
+    if version not in ("v1", "v2"):
+        raise HTTPException(422, "Nieznana wersja.")
+    legacy = version == "v1"
+    dataset = CASES if legacy else CASES_V2
     cases = []
-    for case in CASES.values():
-        _, reference = validate_draft(case["gold"], case["text"], "qwen")
+    for case in dataset.values():
+        _, reference = validate_draft(case["gold"], case["text"], "qwen", legacy=legacy)
         cases.append({**case, "reference": reference})
-    results = history()
+    results = [r for r in history() if r["case_id"] in dataset]
     return {**cases[0], "cases": cases, "results": results, "models": models(),
-            "parameters": PARAMETERS, "baseline": results[0] if results and "id" not in results[0] else None}
+            "version": version, "parameters": PARAMETERS if legacy else V2_PARAMETERS, "baseline": results[0] if results and "id" not in results[0] else None}
 
 
 class RunRequest(BaseModel):
@@ -129,13 +145,14 @@ class RunRequest(BaseModel):
 
 @router.post("")
 def run_experiment(request: RunRequest):
-    if request.case_id not in CASES:
+    if request.case_id not in ALL_CASES:
         raise HTTPException(404, "Brak przykładu.")
     if request.model not in models():
         raise HTTPException(422, "Sprawdź, czy model jest dostępny w lokalnej Ollamie.")
     start = perf_counter()
     try:
-        raw = extract_documentary_json(CASES[request.case_id]["text"], request.model)
+        raw = extract_documentary_json(ALL_CASES[request.case_id]["text"], request.model,
+                                       legacy=request.case_id in CASES)
     except (ConnectionError, httpx.HTTPError, ollama.ResponseError, ValueError):
         raise HTTPException(503, "Ekstrakcja nie powiodła się. Sprawdź model i Ollamę.") from None
     ms = round((perf_counter()-start)*1000, 2)

@@ -10,7 +10,7 @@ const loadQueries = (() => {
     bus_voltage: ['Które szyny mają wybrane napięcie?', 'Bus', true]
   };
   let version = 0, get, chart, nodes;
-  const kv = n => n.properties.vn_kv ?? n.properties.voltage_kv;
+  const kv = ({properties:p}) => [p.vn_kv ?? p.voltage_kv, p.hv_kv, p.lv_kv].filter(Number.isFinite);
   function clear(message) {
     version++;
     state.textContent = message;
@@ -26,7 +26,7 @@ const loadQueries = (() => {
     const choices = nodes.filter(n => n.type === type);
     el('parameterLabel').textContent = byVoltage ? 'Napięcie znamionowe' : types[type][0];
     if (byVoltage) {
-      const values = new Set(choices.map(kv).filter(Number.isFinite));
+      const values = new Set(choices.flatMap(kv));
       for (const value of [...values].sort((a,b) => a-b)) param.add(new Option(value + ' kV',value));
     } else {
       for (const node of choices) param.add(new Option(node.name + ' · ' + node.id,node.id));
@@ -62,7 +62,7 @@ const loadQueries = (() => {
       el('queryTitle').textContent = item.name;
       view.hidden = false;
       for (const [key,[text,type,requiresKv]] of Object.entries(definitions)) {
-        if (nodes.some(n => n.type === type && (!requiresKv || Number.isFinite(kv(n))))) {
+        if (nodes.some(n => n.type === type && (!requiresKv || kv(n).length))) {
           question.add(new Option(text,key));
         }
       }
@@ -93,7 +93,7 @@ const loadQueries = (() => {
         const button = document.createElement('button');
         button.textContent = types[node.type][0] + ' · ' + node.name;
         const evidence = document.createElement('span');
-        evidence.textContent = item.quote || (item.relation ? item.relation : kv(node) + ' kV');
+        evidence.textContent = item.quote || (item.relation ? item.relation : kv(node).join('/') + ' kV');
         button.append(evidence);
         button.onclick = () => chart.inspect(item.id);
         answers.append(button);

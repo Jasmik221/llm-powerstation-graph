@@ -8,7 +8,7 @@ from .extraction_models import (
 )
 
 
-SYSTEM_PROMPT = """
+V1_PROMPT = """
 Jesteś ekstraktorem informacji o infrastrukturze elektroenergetycznej.
 
 Tworzysz graf dokumentacyjny, który ma przedstawiać wyłącznie informacje
@@ -80,6 +80,25 @@ Zasady:
 """
 
 
+SYSTEM_PROMPT = V1_PROMPT.replace("- Station\n", "- Station\n- Switchgear\n").replace(
+    "- Line -[CONNECTS]-> Bus",
+    "- Line -[CONNECTS]-> Bus\n- Line -[CONNECTS]-> Line\n"
+    "- Line -[CONNECTS]-> Transformer\n- Line -[CONNECTS]-> Switchgear\n"
+    "- Station -[CONTAINS]-> Switchgear"
+).replace("Station albo Bus.", "Station, Bus, Line, Transformer albo Switchgear.") + """
+24. Wpięcie prowadzi od przyłączanej linii do istniejącej. Nie twórz stacji z nazwy trasy.
+25. Rozdzielnia to Switchgear. Dla linii bez nazwy użyj nazwy „stacja źródłowa – stacja docelowa”
+    albo dosłownego opisu typu „linia kablowa 110 kV”. Zachowaj nazwy własne bez prefiksu SE.
+26. Dwa poziomy napięcia obiektu zapisuj jako hv_kv i lv_kv. Nie przenoś napięć na inne obiekty.
+    Liczba torów to circuits. Moc MW to power_mw, moc znamionowa MVA to rated_power_mva.
+27. Dla „około” i „ponad” podaj length_km oraz length_qualifier odpowiednio "approx" lub "gt".
+28. Przy planowanej instalacji oznacz nowe obiekty i planowane relacje przez attributes.planned=true.
+    Nie oznaczaj tak obiektu istniejącego. Nie łącz stacji na podstawie kolejności uruchomienia.
+29. Znak […] oznacza przerwę między fragmentami. Przy opisie w kilku zdaniach cytuj cały
+    niezmieniony fragment obejmujący dowody. Nie odtwarzaj pominiętych słów.
+"""
+
+
 def _normalize_text(value: str) -> str:
     return " ".join(value.casefold().split())
 
@@ -104,25 +123,29 @@ def _validate_evidence(
 def extract_documentary_json(
     text: str,
     model: str = "qwen3:8b",
+    *, legacy: bool = False,
 ) -> str:
     if not text.strip():
         raise ValueError("Opis jest pusty.")
 
     client = Client(host="http://127.0.0.1:11434", timeout=300, trust_env=False)
 
+    schema = DocumentaryGraph.model_json_schema()
+    if legacy:
+        schema["$defs"]["EntityType"]["enum"].remove("Switchgear")
     response = client.chat(
         model=model,
         messages=[
             {
                 "role": "system",
-                "content": SYSTEM_PROMPT,
+                "content": V1_PROMPT if legacy else SYSTEM_PROMPT,
             },
             {
                 "role": "user",
                 "content": text,
             },
         ],
-        format=DocumentaryGraph.model_json_schema(),
+        format=schema,
         options={
             "temperature": 0,
             "seed": 42,

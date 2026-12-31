@@ -1,0 +1,12 @@
+[
+  "voltage_kv",
+  "length_km",
+  "power_mw",
+  "reactive_power_mvar",
+  "rated_power_mva",
+  "hv_kv",
+  "lv_kv",
+  "circuits",
+  "length_qualifier",
+  "planned"
+]

@@ -1,0 +1,196 @@
+{
+  "$defs": {
+    "EntityType": {
+      "enum": [
+        "Switchgear",
+        "Station",
+        "PowerSource",
+        "Bus",
+        "Line",
+        "Transformer",
+        "Generator",
+        "Load"
+      ],
+      "title": "EntityType",
+      "type": "string"
+    },
+    "Evidence": {
+      "properties": {
+        "source_id": {
+          "default": "input",
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/EvidenceStatus",
+          "default": "EXPLICIT"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "quote"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "EvidenceStatus": {
+      "enum": [
+        "EXPLICIT",
+        "INFERRED"
+      ],
+      "title": "EvidenceStatus",
+      "type": "string"
+    },
+    "ExtractedEntity": {
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/EntityType"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "attributes": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Attributes",
+          "type": "object"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "name",
+        "evidence"
+      ],
+      "title": "ExtractedEntity",
+      "type": "object"
+    },
+    "ExtractedRelationship": {
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/RelationshipType"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        },
+        "attributes": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Attributes",
+          "type": "object"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "type",
+        "source",
+        "target",
+        "evidence"
+      ],
+      "title": "ExtractedRelationship",
+      "type": "object"
+    },
+    "RelationshipType": {
+      "enum": [
+        "CONTAINS",
+        "SUPPLIES",
+        "CONNECTS",
+        "CONNECTED_TO"
+      ],
+      "title": "RelationshipType",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "entities": {
+      "items": {
+        "$ref": "#/$defs/ExtractedEntity"
+      },
+      "title": "Entities",
+      "type": "array"
+    },
+    "relationships": {
+      "items": {
+        "$ref": "#/$defs/ExtractedRelationship"
+      },
+      "title": "Relationships",
+      "type": "array"
+    }
+  },
+  "required": [
+    "entities",
+    "relationships"
+  ],
+  "title": "DocumentaryGraph",
+  "type": "object"
+}

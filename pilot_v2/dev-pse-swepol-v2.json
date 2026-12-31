@@ -1,0 +1,64 @@
+{
+  "id": "dev-pse-swepol-v2",
+  "title": "SwePol Link",
+  "source": "https://www.pse.pl/-/wzmocniona-ochrona-polaczenia-polska-szwecja",
+  "text": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji. To kabel prądu stałego (HVDC) o łącznej długości ponad 250 km.",
+  "note": "600 MW to moc połączenia. 250 km jest dolną granicą, nie dokładną długością.",
+  "gold": {
+    "entities": [
+      {
+        "id": "line",
+        "type": "Line",
+        "name": "SwePol Link",
+        "attributes": {
+          "power_mw": 600,
+          "length_km": 250,
+          "length_qualifier": "gt"
+        },
+        "evidence": {
+          "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji. To kabel prądu stałego (HVDC) o łącznej długości ponad 250 km."
+        }
+      },
+      {
+        "id": "slupsk",
+        "type": "Station",
+        "name": "Słupsk",
+        "attributes": {},
+        "evidence": {
+          "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+        }
+      },
+      {
+        "id": "starno",
+        "type": "Station",
+        "name": "Stärno",
+        "attributes": {},
+        "evidence": {
+          "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "source": "line",
+        "type": "CONNECTS",
+        "target": "slupsk",
+        "evidence": {
+          "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+        }
+      },
+      {
+        "source": "line",
+        "type": "CONNECTS",
+        "target": "starno",
+        "evidence": {
+          "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+        }
+      }
+    ]
+  },
+  "validation": {
+    "issues": [],
+    "status": "VALID"
+  }
+}

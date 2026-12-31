@@ -63,7 +63,7 @@ class ExperimentTests(unittest.TestCase):
             for uid, code in (("bad",404),(case["id"],200)):
                 response = client.post("/api/experiments",json={"model":"demo","case_id":uid})
                 self.assertEqual(response.status_code,code)
-            extract.assert_called_once_with(case["text"],"demo")
+            extract.assert_called_once_with(case["text"],"demo",legacy=True)
             saved = client.get("/api/experiments").json()["results"][-1]
             self.assertEqual(saved, response.json())
             self.assertEqual(saved["metrics"]["relationships"]["tp"],1)

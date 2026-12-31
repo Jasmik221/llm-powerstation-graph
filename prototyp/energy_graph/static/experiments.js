@@ -2,6 +2,7 @@ const loadExperiment = (() => {
   const el = id => document.getElementById(id);
   const state = el('expState'), run = el('expRun'), model = el('expModel');
   const results = [];
+  const version = el('expVersion');
   let fixture, busy = false;
   const percent = n => n == null ? '—' : n.toLocaleString('pl-PL',{style:'percent',maximumFractionDigits:2});
   const categories = {entities:'Obiekty',relationships:'Relacje',attributes:'Parametry'};
@@ -38,7 +39,7 @@ const loadExperiment = (() => {
     el('expDownload').disabled = false;
   }
   async function request(options) {
-    const response = await fetch('/api/experiments',options);
+    const response = await fetch('/api/experiments' + (options ? '' : '?version='+version.value),options);
     const value = await response.json();
     if (!response.ok) throw new Error(value.detail || 'Błąd eksperymentu.');
     return value;
@@ -51,6 +52,9 @@ const loadExperiment = (() => {
     el('expSource').href = item.source;
     el('expNote').textContent = item.note;
     el('expTitle').textContent = item.title;
+    el('expStats').textContent = 'Obiekty: ' + item.gold.entities.length +
+      ' · Relacje: ' + item.gold.relationships.length + ' · Relacje w serii: ' +
+      fixture.cases.reduce((total,c)=>total+c.gold.relationships.length,0);
     renderGraph(item.reference,el('expPanel').querySelector('.graph'),'reference-arrow');
     el('expRows').replaceChildren();
     el('expDetails').replaceChildren();
@@ -79,7 +83,7 @@ const loadExperiment = (() => {
   function lock(value) {
     busy=value;
     run.disabled=batch.disabled=value || !model.value;
-    choice.disabled=model.disabled=value;
+    choice.disabled=model.disabled=version.disabled=value;
   }
   async function execute(cases) {
     if (busy) return;
@@ -122,16 +126,18 @@ const loadExperiment = (() => {
     const blob = new Blob([JSON.stringify({cases,parameters,results},null,2)],{type:'application/json'});
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = 'energygraph-rozwojowe.json';
+    link.download = 'energygraph-'+fixture.version+'.json';
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),3000);
   };
+  version.onchange=()=>loadExperiment();
   return async () => {
     if (busy) return;
     lock(true);
     state.textContent='Wczytywanie danych…';
     try {
       fixture=await request();
+      if (fixture.version !== version.value) throw new Error("Uruchom ponownie serwer API.");
       const prev=choice.value, lastModel=model.value;
       results.splice(0,results.length,...fixture.results);
       choice.replaceChildren(...fixture.cases.map(c=>new Option(c.title,c.id)));
@@ -141,6 +147,9 @@ const loadExperiment = (() => {
       showCase();
       state.textContent=model.value?'Próby zapisują się lokalnie. Podczas serii pozostaw kartę otwartą.':'Uruchom Ollamę i otwórz zakładkę ponownie.';
     } catch (error) {
+      results.length=0;
+      choice.replaceChildren();
+      el("expDownload").disabled=true;
       model.replaceChildren();
       state.textContent=error.message;
     } finally {lock(false);}
