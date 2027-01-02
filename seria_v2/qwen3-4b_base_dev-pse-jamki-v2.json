@@ -1,0 +1,64 @@
+{
+  "model": "qwen3:4b · base",
+  "case_id": "dev-pse-jamki-v2",
+  "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "created": "2027-01-01T00:44:52.063472+00:00",
+  "variant": "base",
+  "done_reason": "stop",
+  "generated": 329,
+  "prompt_count": 1360,
+  "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"station_220_110_kv_jamki\",\n      \"type\": \"Station\",\n      \"name\": \"stacja 220/110 kV Jamki\",\n      \"evidence\": {\n        \"quote\": \"Wymiana transformatora wraz z dostosowaniem infrastruktury w stacji 220/110 kV Jamki (w budowie)\",\n        \"source_id\": \"station_220_110_kv_jamki\"\n      }\n    },\n    {\n      \"id\": \"transformer_at3\",\n      \"type\": \"Transformer\",\n      \"name\": \"AT3\",\n      \"evidence\": {\n        \"quote\": \"Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\",\n        \"source_id\": \"transformer_at3\"\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"station_220_110_kv_jamki\",\n      \"target\": \"transformer_at3\",\n      \"evidence\": {\n        \"quote\": \"Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\",\n        \"source_id\": \"transformer_at3\"\n      }\n    }\n  ]\n}",
+  "elapsed_ms": 6153.74,
+  "metrics": {
+    "entities": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "extra": [
+        "Station · stacja 220/110 kv jamki"
+      ],
+      "missed": [
+        "Station · jamki"
+      ],
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5
+    },
+    "relationships": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "extra": [
+        "Station · stacja 220/110 kv jamki · CONTAINS · Transformer · at3"
+      ],
+      "missed": [
+        "Station · jamki · CONTAINS · Transformer · at3"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "attributes": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "extra": [],
+      "missed": [
+        "Station · jamki · hv_kv · 220",
+        "Station · jamki · lv_kv · 110",
+        "Transformer · at3 · rated_power_mva · 275",
+        "Transformer · at3 · planned · True",
+        "Station · jamki · CONTAINS · Transformer · at3 · planned · True"
+      ],
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "report": {
+    "issues": [],
+    "status": "VALID"
+  },
+  "source_mismatches": 3,
+  "id": 29
+}

@@ -1,0 +1,52 @@
+{
+  "model": "Regex · V2",
+  "case_id": "dev-pse-jamki-v2",
+  "digest": null,
+  "created": "2027-01-01T00:43:41.131271+00:00",
+  "variant": "rules",
+  "draft": "{\"entities\": [{\"type\": \"Station\", \"id\": \"Station_Jamki\", \"name\": \"Jamki\", \"attributes\": {}, \"evidence\": {\"quote\": \"Wymiana transformatora wraz z dostosowaniem infrastruktury w stacji 220/110 kV Jamki (w budowie)\\nCelem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\"}}, {\"type\": \"Transformer\", \"id\": \"Transformer_AT3\", \"name\": \"AT3\", \"attributes\": {\"rated_power_mva\": 275}, \"evidence\": {\"quote\": \"Wymiana transformatora wraz z dostosowaniem infrastruktury w stacji 220/110 kV Jamki (w budowie)\\nCelem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\"}}], \"relationships\": [{\"type\": \"CONTAINS\", \"source\": \"Station_Jamki\", \"target\": \"Transformer_AT3\", \"evidence\": {\"quote\": \"Wymiana transformatora wraz z dostosowaniem infrastruktury w stacji 220/110 kV Jamki (w budowie)\\nCelem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\"}}]}",
+  "elapsed_ms": 0.13,
+  "metrics": {
+    "entities": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "extra": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "relationships": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "extra": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "attributes": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "extra": [],
+      "missed": [
+        "Station · jamki · hv_kv · 220",
+        "Station · jamki · lv_kv · 110",
+        "Transformer · at3 · planned · True",
+        "Station · jamki · CONTAINS · Transformer · at3 · planned · True"
+      ],
+      "precision": 1.0,
+      "recall": 0.2,
+      "f1": 0.3333333333333333
+    }
+  },
+  "report": {
+    "issues": [],
+    "status": "VALID"
+  },
+  "source_mismatches": 0,
+  "id": 23
+}

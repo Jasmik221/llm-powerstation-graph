@@ -1,0 +1,61 @@
+﻿id;kategoria;semantyka;trafienie;blokada;alarm_kontrola;tekst;pole;poprawne;bledne;komunikat
+M01-01;Parametry;0;0;0;0;Stacja Topola pracuje na napięciu 110 kV.;entities[0].attributes.voltage_kv;110;220;
+M01-01;Parametry;1;1;1;0;Stacja Topola pracuje na napięciu 110 kV.;entities[0].attributes.voltage_kv;110;220;Topola: w tekście 110 kV, w grafie 220 kV.
+M01-02;Parametry;0;0;0;0;Autotransformator AT7 ma moc znamionową 160 MVA.;entities[0].attributes.rated_power_mva;160;16;
+M01-02;Parametry;1;1;1;0;Autotransformator AT7 ma moc znamionową 160 MVA.;entities[0].attributes.rated_power_mva;160;16;AT7: w tekście 160 MVA, w grafie 16 MVA.
+M01-03;Parametry;0;0;0;0;Napięcie znamionowe stacji Wydma wynosi 220 kV.;entities[0].attributes.voltage_kv;220;110;
+M01-03;Parametry;1;0;0;0;Napięcie znamionowe stacji Wydma wynosi 220 kV.;entities[0].attributes.voltage_kv;220;110;
+M01-04;Parametry;0;0;0;0;W stacji o nazwie Ogród napięcie znamionowe wynosi 110 kV.;entities[0].attributes.voltage_kv;110;400;
+M01-04;Parametry;1;0;0;0;W stacji o nazwie Ogród napięcie znamionowe wynosi 110 kV.;entities[0].attributes.voltage_kv;110;400;
+M01-05;Parametry;0;0;0;0;Transformator TR5 o mocy 31,5 MVA przeszedł przegląd.;entities[0].attributes.rated_power_mva;31.5;315;
+M01-05;Parametry;1;1;1;0;Transformator TR5 o mocy 31,5 MVA przeszedł przegląd.;entities[0].attributes.rated_power_mva;31.5;315;TR5: w tekście 31.5 MVA, w grafie 315 MVA.
+M01-06;Parametry;0;0;0;0;Dla transformatora TR8 podano moc znamionową równą 63 MVA.;entities[0].attributes.rated_power_mva;63;630;
+M01-06;Parametry;1;0;0;0;Dla transformatora TR8 podano moc znamionową równą 63 MVA.;entities[0].attributes.rated_power_mva;63;630;
+M01-07;Parametry;0;0;0;0;Stacja Biała Wieś ma napięcie 400 kV.;entities[0].attributes.voltage_kv;400;40;
+M01-07;Parametry;1;1;1;0;Stacja Biała Wieś ma napięcie 400 kV.;entities[0].attributes.voltage_kv;400;40;Biała Wieś: w tekście 400 kV, w grafie 40 kV.
+M01-08;Parametry;0;0;0;0;TR9 to autotransformator. Jego moc znamionowa wynosi 250 MVA.;entities[0].attributes.rated_power_mva;250;25;
+M01-08;Parametry;1;0;0;0;TR9 to autotransformator. Jego moc znamionowa wynosi 250 MVA.;entities[0].attributes.rated_power_mva;250;25;
+M01-09;Parametry;0;0;0;0;Transformator Z4 ma moc 1 200 MVA.;entities[0].attributes.rated_power_mva;1200;200;
+M01-09;Parametry;1;0;0;0;Transformator Z4 ma moc 1 200 MVA.;entities[0].attributes.rated_power_mva;1200;200;
+M01-10;Parametry;0;0;0;0;Stacja Wrzos pracuje na napięciu 220 kV, a nie 110 kV.;entities[0].attributes.voltage_kv;220;110;
+M01-10;Parametry;1;0;0;0;Stacja Wrzos pracuje na napięciu 220 kV, a nie 110 kV.;entities[0].attributes.voltage_kv;220;110;
+M02-01;Końce linii;0;0;0;0;Linia K21 łączy stacje Nowy Las oraz Zielona Dolina. Osobno opisano stację Młyn.;relationships[0].target;a;c;
+M02-01;Końce linii;1;1;1;0;Linia K21 łączy stacje Nowy Las oraz Zielona Dolina. Osobno opisano stację Młyn.;relationships[0].target;a;c;Stacja Młyn nie należy do pary wskazanej dla linii K21.
+M02-02;Końce linii;0;0;0;0;Linia K22 biegnie od stacji Nowy Las do stacji Zielona Dolina. Osobno opisano stację Młyn.;relationships[1].target;b;c;
+M02-02;Końce linii;1;0;0;0;Linia K22 biegnie od stacji Nowy Las do stacji Zielona Dolina. Osobno opisano stację Młyn.;relationships[1].target;b;c;
+M02-03;Końce linii;0;0;0;0;Stacje Nowy Las i Zielona Dolina połączono linią K23. Osobno opisano stację Młyn.;relationships[0].target;a;c;
+M02-03;Końce linii;1;0;0;0;Stacje Nowy Las i Zielona Dolina połączono linią K23. Osobno opisano stację Młyn.;relationships[0].target;a;c;
+M02-04;Końce linii;0;0;0;0;Linia K24 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn.;relationships[1].target;b;c;
+M02-04;Końce linii;1;1;1;0;Linia K24 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn.;relationships[1].target;b;c;Stacja Młyn nie należy do pary wskazanej dla linii K24.
+M02-05;Końce linii;0;0;0;0;Między stacjami Nowy Las i Zielona Dolina pracuje linia K25. Osobno opisano stację Młyn.;relationships[0].target;a;c;
+M02-05;Końce linii;1;0;0;0;Między stacjami Nowy Las i Zielona Dolina pracuje linia K25. Osobno opisano stację Młyn.;relationships[0].target;a;c;
+M02-06;Końce linii;0;0;0;0;Linia K26 ma dwa końce. Są nimi stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn.;relationships[1].target;b;c;
+M02-06;Końce linii;1;0;0;0;Linia K26 ma dwa końce. Są nimi stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn.;relationships[1].target;b;c;
+M02-07;Końce linii;0;0;0;0;Linia K27 łączy stacje Nowy Las oraz Zielona Dolina i pracuje od maja. Osobno opisano stację Młyn.;relationships[0].target;a;c;
+M02-07;Końce linii;1;0;0;0;Linia K27 łączy stacje Nowy Las oraz Zielona Dolina i pracuje od maja. Osobno opisano stację Młyn.;relationships[0].target;a;c;
+M02-08;Końce linii;0;0;0;0;Połączenie K28 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn.;relationships[1].target;b;c;
+M02-08;Końce linii;1;1;1;0;Połączenie K28 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn.;relationships[1].target;b;c;Stacja Młyn nie należy do pary wskazanej dla linii K28.
+M02-09;Końce linii;0;0;0;0;Linia K29 łączy stacje Nowy Las i Zielona Dolina, bez odgałęzień. Osobno opisano stację Młyn.;relationships[0].target;a;c;
+M02-09;Końce linii;1;0;0;0;Linia K29 łączy stacje Nowy Las i Zielona Dolina, bez odgałęzień. Osobno opisano stację Młyn.;relationships[0].target;a;c;
+M02-10;Końce linii;0;0;0;0;Na jednym końcu linii K30 znajduje się stacja Nowy Las, na drugim stacja Zielona Dolina. Osobno opisano stację Młyn.;relationships[1].target;b;c;
+M02-10;Końce linii;1;0;0;0;Na jednym końcu linii K30 znajduje się stacja Nowy Las, na drugim stacja Zielona Dolina. Osobno opisano stację Młyn.;relationships[1].target;b;c;
+M03-01;Przynależność transformatora;0;0;0;0;Stacja Stary Most posiada transformator TR40. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;
+M03-01;Przynależność transformatora;1;1;1;0;Stacja Stary Most posiada transformator TR40. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;W opisie transformator TR40 przypisano do stacji stary most.
+M03-02;Przynależność transformatora;0;0;0;0;W stacji Stary Most znajduje się transformator TR41. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;
+M03-02;Przynależność transformatora;1;0;0;0;W stacji Stary Most znajduje się transformator TR41. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;
+M03-03;Przynależność transformatora;0;0;0;0;Transformator TR42 zainstalowano na terenie stacji Stary Most. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;
+M03-03;Przynależność transformatora;1;0;0;0;Transformator TR42 zainstalowano na terenie stacji Stary Most. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;
+M03-04;Przynależność transformatora;0;0;0;0;SE Stary Most zawiera autotransformator TR43. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;
+M03-04;Przynależność transformatora;1;1;1;0;SE Stary Most zawiera autotransformator TR43. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;W opisie transformator TR43 przypisano do stacji stary most.
+M03-05;Przynależność transformatora;0;0;0;0;Na wyposażeniu stacji Stary Most jest transformator TR44. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;
+M03-05;Przynależność transformatora;1;0;0;0;Na wyposażeniu stacji Stary Most jest transformator TR44. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;
+M03-06;Przynależność transformatora;0;0;0;0;Stacja Stary Most zawiera transformator TR45, który przeszedł przegląd. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;
+M03-06;Przynależność transformatora;1;1;1;0;Stacja Stary Most zawiera transformator TR45, który przeszedł przegląd. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;W opisie transformator TR45 przypisano do stacji stary most.
+M03-07;Przynależność transformatora;0;0;0;0;Transformator TR46 należy do wyposażenia stacji Stary Most. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;
+M03-07;Przynależność transformatora;1;0;0;0;Transformator TR46 należy do wyposażenia stacji Stary Most. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;
+M03-08;Przynależność transformatora;0;0;0;0;Stacja Stary Most ma na wyposażeniu transformator TR47. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;
+M03-08;Przynależność transformatora;1;0;0;0;Stacja Stary Most ma na wyposażeniu transformator TR47. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;
+M03-09;Przynależność transformatora;0;0;0;0;Stacja Stary Most została zmodernizowana. W jej obrębie pracuje transformator TR48. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;
+M03-09;Przynależność transformatora;1;0;0;0;Stacja Stary Most została zmodernizowana. W jej obrębie pracuje transformator TR48. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;
+M03-10;Przynależność transformatora;0;0;0;0;Stacja Stary Most mieści transformator TR49. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;
+M03-10;Przynależność transformatora;1;0;0;0;Stacja Stary Most mieści transformator TR49. Stacja Gaj pozostaje w eksploatacji.;relationships[0].source;a;b;

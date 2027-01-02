@@ -1,0 +1,2662 @@
+[
+  {
+    "id": "M01-01",
+    "category": "Parametry",
+    "text": "Stacja Topola pracuje na napięciu 110 kV.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Topola",
+          "attributes": {
+            "voltage_kv": 110
+          },
+          "evidence": {
+            "quote": "Stacja Topola pracuje na napięciu 110 kV."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Topola",
+          "attributes": {
+            "voltage_kv": 220
+          },
+          "evidence": {
+            "quote": "Stacja Topola pracuje na napięciu 110 kV."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "expected": {
+      "code": "M01",
+      "path": "entities[0].attributes.voltage_kv",
+      "field": "entities[0].attributes.voltage_kv",
+      "before": 110,
+      "after": 220
+    }
+  },
+  {
+    "id": "M01-02",
+    "category": "Parametry",
+    "text": "Autotransformator AT7 ma moc znamionową 160 MVA.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Transformer",
+          "name": "AT7",
+          "attributes": {
+            "rated_power_mva": 160
+          },
+          "evidence": {
+            "quote": "Autotransformator AT7 ma moc znamionową 160 MVA."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Transformer",
+          "name": "AT7",
+          "attributes": {
+            "rated_power_mva": 16
+          },
+          "evidence": {
+            "quote": "Autotransformator AT7 ma moc znamionową 160 MVA."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "expected": {
+      "code": "M01",
+      "path": "entities[0].attributes.rated_power_mva",
+      "field": "entities[0].attributes.rated_power_mva",
+      "before": 160,
+      "after": 16
+    }
+  },
+  {
+    "id": "M01-03",
+    "category": "Parametry",
+    "text": "Napięcie znamionowe stacji Wydma wynosi 220 kV.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Wydma",
+          "attributes": {
+            "voltage_kv": 220
+          },
+          "evidence": {
+            "quote": "Napięcie znamionowe stacji Wydma wynosi 220 kV."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Wydma",
+          "attributes": {
+            "voltage_kv": 110
+          },
+          "evidence": {
+            "quote": "Napięcie znamionowe stacji Wydma wynosi 220 kV."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "expected": {
+      "code": "M01",
+      "path": "entities[0].attributes.voltage_kv",
+      "field": "entities[0].attributes.voltage_kv",
+      "before": 220,
+      "after": 110
+    }
+  },
+  {
+    "id": "M01-04",
+    "category": "Parametry",
+    "text": "W stacji o nazwie Ogród napięcie znamionowe wynosi 110 kV.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Ogród",
+          "attributes": {
+            "voltage_kv": 110
+          },
+          "evidence": {
+            "quote": "W stacji o nazwie Ogród napięcie znamionowe wynosi 110 kV."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Ogród",
+          "attributes": {
+            "voltage_kv": 400
+          },
+          "evidence": {
+            "quote": "W stacji o nazwie Ogród napięcie znamionowe wynosi 110 kV."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "expected": {
+      "code": "M01",
+      "path": "entities[0].attributes.voltage_kv",
+      "field": "entities[0].attributes.voltage_kv",
+      "before": 110,
+      "after": 400
+    }
+  },
+  {
+    "id": "M01-05",
+    "category": "Parametry",
+    "text": "Transformator TR5 o mocy 31,5 MVA przeszedł przegląd.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Transformer",
+          "name": "TR5",
+          "attributes": {
+            "rated_power_mva": 31.5
+          },
+          "evidence": {
+            "quote": "Transformator TR5 o mocy 31,5 MVA przeszedł przegląd."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Transformer",
+          "name": "TR5",
+          "attributes": {
+            "rated_power_mva": 315
+          },
+          "evidence": {
+            "quote": "Transformator TR5 o mocy 31,5 MVA przeszedł przegląd."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "expected": {
+      "code": "M01",
+      "path": "entities[0].attributes.rated_power_mva",
+      "field": "entities[0].attributes.rated_power_mva",
+      "before": 31.5,
+      "after": 315
+    }
+  },
+  {
+    "id": "M01-06",
+    "category": "Parametry",
+    "text": "Dla transformatora TR8 podano moc znamionową równą 63 MVA.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Transformer",
+          "name": "TR8",
+          "attributes": {
+            "rated_power_mva": 63
+          },
+          "evidence": {
+            "quote": "Dla transformatora TR8 podano moc znamionową równą 63 MVA."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Transformer",
+          "name": "TR8",
+          "attributes": {
+            "rated_power_mva": 630
+          },
+          "evidence": {
+            "quote": "Dla transformatora TR8 podano moc znamionową równą 63 MVA."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "expected": {
+      "code": "M01",
+      "path": "entities[0].attributes.rated_power_mva",
+      "field": "entities[0].attributes.rated_power_mva",
+      "before": 63,
+      "after": 630
+    }
+  },
+  {
+    "id": "M01-07",
+    "category": "Parametry",
+    "text": "Stacja Biała Wieś ma napięcie 400 kV.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Biała Wieś",
+          "attributes": {
+            "voltage_kv": 400
+          },
+          "evidence": {
+            "quote": "Stacja Biała Wieś ma napięcie 400 kV."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Biała Wieś",
+          "attributes": {
+            "voltage_kv": 40
+          },
+          "evidence": {
+            "quote": "Stacja Biała Wieś ma napięcie 400 kV."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "expected": {
+      "code": "M01",
+      "path": "entities[0].attributes.voltage_kv",
+      "field": "entities[0].attributes.voltage_kv",
+      "before": 400,
+      "after": 40
+    }
+  },
+  {
+    "id": "M01-08",
+    "category": "Parametry",
+    "text": "TR9 to autotransformator. Jego moc znamionowa wynosi 250 MVA.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Transformer",
+          "name": "TR9",
+          "attributes": {
+            "rated_power_mva": 250
+          },
+          "evidence": {
+            "quote": "TR9 to autotransformator. Jego moc znamionowa wynosi 250 MVA."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Transformer",
+          "name": "TR9",
+          "attributes": {
+            "rated_power_mva": 25
+          },
+          "evidence": {
+            "quote": "TR9 to autotransformator. Jego moc znamionowa wynosi 250 MVA."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "expected": {
+      "code": "M01",
+      "path": "entities[0].attributes.rated_power_mva",
+      "field": "entities[0].attributes.rated_power_mva",
+      "before": 250,
+      "after": 25
+    }
+  },
+  {
+    "id": "M01-09",
+    "category": "Parametry",
+    "text": "Transformator Z4 ma moc 1 200 MVA.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Transformer",
+          "name": "Z4",
+          "attributes": {
+            "rated_power_mva": 1200
+          },
+          "evidence": {
+            "quote": "Transformator Z4 ma moc 1 200 MVA."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Transformer",
+          "name": "Z4",
+          "attributes": {
+            "rated_power_mva": 200
+          },
+          "evidence": {
+            "quote": "Transformator Z4 ma moc 1 200 MVA."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "expected": {
+      "code": "M01",
+      "path": "entities[0].attributes.rated_power_mva",
+      "field": "entities[0].attributes.rated_power_mva",
+      "before": 1200,
+      "after": 200
+    }
+  },
+  {
+    "id": "M01-10",
+    "category": "Parametry",
+    "text": "Stacja Wrzos pracuje na napięciu 220 kV, a nie 110 kV.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Wrzos",
+          "attributes": {
+            "voltage_kv": 220
+          },
+          "evidence": {
+            "quote": "Stacja Wrzos pracuje na napięciu 220 kV, a nie 110 kV."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Wrzos",
+          "attributes": {
+            "voltage_kv": 110
+          },
+          "evidence": {
+            "quote": "Stacja Wrzos pracuje na napięciu 220 kV, a nie 110 kV."
+          }
+        }
+      ],
+      "relationships": []
+    },
+    "expected": {
+      "code": "M01",
+      "path": "entities[0].attributes.voltage_kv",
+      "field": "entities[0].attributes.voltage_kv",
+      "before": 220,
+      "after": 110
+    }
+  },
+  {
+    "id": "M02-01",
+    "category": "Końce linii",
+    "text": "Linia K21 łączy stacje Nowy Las oraz Zielona Dolina. Osobno opisano stację Młyn.",
+    "control": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K21",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K21 łączy stacje Nowy Las oraz Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K21 łączy stacje Nowy Las oraz Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K21 łączy stacje Nowy Las oraz Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K21 łączy stacje Nowy Las oraz Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "a",
+          "evidence": {
+            "quote": "Linia K21 łączy stacje Nowy Las oraz Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "b",
+          "evidence": {
+            "quote": "Linia K21 łączy stacje Nowy Las oraz Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K21",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K21 łączy stacje Nowy Las oraz Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K21 łączy stacje Nowy Las oraz Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K21 łączy stacje Nowy Las oraz Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K21 łączy stacje Nowy Las oraz Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "c",
+          "evidence": {
+            "quote": "Linia K21 łączy stacje Nowy Las oraz Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "b",
+          "evidence": {
+            "quote": "Linia K21 łączy stacje Nowy Las oraz Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M02",
+      "path": "relationships[0]",
+      "field": "relationships[0].target",
+      "before": "a",
+      "after": "c"
+    }
+  },
+  {
+    "id": "M02-02",
+    "category": "Końce linii",
+    "text": "Linia K22 biegnie od stacji Nowy Las do stacji Zielona Dolina. Osobno opisano stację Młyn.",
+    "control": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K22",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K22 biegnie od stacji Nowy Las do stacji Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K22 biegnie od stacji Nowy Las do stacji Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K22 biegnie od stacji Nowy Las do stacji Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K22 biegnie od stacji Nowy Las do stacji Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "a",
+          "evidence": {
+            "quote": "Linia K22 biegnie od stacji Nowy Las do stacji Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "b",
+          "evidence": {
+            "quote": "Linia K22 biegnie od stacji Nowy Las do stacji Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K22",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K22 biegnie od stacji Nowy Las do stacji Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K22 biegnie od stacji Nowy Las do stacji Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K22 biegnie od stacji Nowy Las do stacji Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K22 biegnie od stacji Nowy Las do stacji Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "a",
+          "evidence": {
+            "quote": "Linia K22 biegnie od stacji Nowy Las do stacji Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "c",
+          "evidence": {
+            "quote": "Linia K22 biegnie od stacji Nowy Las do stacji Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M02",
+      "path": "relationships[1]",
+      "field": "relationships[1].target",
+      "before": "b",
+      "after": "c"
+    }
+  },
+  {
+    "id": "M02-03",
+    "category": "Końce linii",
+    "text": "Stacje Nowy Las i Zielona Dolina połączono linią K23. Osobno opisano stację Młyn.",
+    "control": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K23",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacje Nowy Las i Zielona Dolina połączono linią K23. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacje Nowy Las i Zielona Dolina połączono linią K23. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacje Nowy Las i Zielona Dolina połączono linią K23. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacje Nowy Las i Zielona Dolina połączono linią K23. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "a",
+          "evidence": {
+            "quote": "Stacje Nowy Las i Zielona Dolina połączono linią K23. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "b",
+          "evidence": {
+            "quote": "Stacje Nowy Las i Zielona Dolina połączono linią K23. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K23",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacje Nowy Las i Zielona Dolina połączono linią K23. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacje Nowy Las i Zielona Dolina połączono linią K23. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacje Nowy Las i Zielona Dolina połączono linią K23. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacje Nowy Las i Zielona Dolina połączono linią K23. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "c",
+          "evidence": {
+            "quote": "Stacje Nowy Las i Zielona Dolina połączono linią K23. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "b",
+          "evidence": {
+            "quote": "Stacje Nowy Las i Zielona Dolina połączono linią K23. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M02",
+      "path": "relationships[0]",
+      "field": "relationships[0].target",
+      "before": "a",
+      "after": "c"
+    }
+  },
+  {
+    "id": "M02-04",
+    "category": "Końce linii",
+    "text": "Linia K24 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn.",
+    "control": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K24",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K24 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K24 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K24 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K24 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "a",
+          "evidence": {
+            "quote": "Linia K24 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "b",
+          "evidence": {
+            "quote": "Linia K24 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K24",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K24 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K24 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K24 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K24 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "a",
+          "evidence": {
+            "quote": "Linia K24 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "c",
+          "evidence": {
+            "quote": "Linia K24 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M02",
+      "path": "relationships[1]",
+      "field": "relationships[1].target",
+      "before": "b",
+      "after": "c"
+    }
+  },
+  {
+    "id": "M02-05",
+    "category": "Końce linii",
+    "text": "Między stacjami Nowy Las i Zielona Dolina pracuje linia K25. Osobno opisano stację Młyn.",
+    "control": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K25",
+          "attributes": {},
+          "evidence": {
+            "quote": "Między stacjami Nowy Las i Zielona Dolina pracuje linia K25. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Między stacjami Nowy Las i Zielona Dolina pracuje linia K25. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Między stacjami Nowy Las i Zielona Dolina pracuje linia K25. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Między stacjami Nowy Las i Zielona Dolina pracuje linia K25. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "a",
+          "evidence": {
+            "quote": "Między stacjami Nowy Las i Zielona Dolina pracuje linia K25. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "b",
+          "evidence": {
+            "quote": "Między stacjami Nowy Las i Zielona Dolina pracuje linia K25. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K25",
+          "attributes": {},
+          "evidence": {
+            "quote": "Między stacjami Nowy Las i Zielona Dolina pracuje linia K25. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Między stacjami Nowy Las i Zielona Dolina pracuje linia K25. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Między stacjami Nowy Las i Zielona Dolina pracuje linia K25. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Między stacjami Nowy Las i Zielona Dolina pracuje linia K25. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "c",
+          "evidence": {
+            "quote": "Między stacjami Nowy Las i Zielona Dolina pracuje linia K25. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "b",
+          "evidence": {
+            "quote": "Między stacjami Nowy Las i Zielona Dolina pracuje linia K25. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M02",
+      "path": "relationships[0]",
+      "field": "relationships[0].target",
+      "before": "a",
+      "after": "c"
+    }
+  },
+  {
+    "id": "M02-06",
+    "category": "Końce linii",
+    "text": "Linia K26 ma dwa końce. Są nimi stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn.",
+    "control": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K26",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K26 ma dwa końce. Są nimi stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K26 ma dwa końce. Są nimi stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K26 ma dwa końce. Są nimi stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K26 ma dwa końce. Są nimi stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "a",
+          "evidence": {
+            "quote": "Linia K26 ma dwa końce. Są nimi stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "b",
+          "evidence": {
+            "quote": "Linia K26 ma dwa końce. Są nimi stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K26",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K26 ma dwa końce. Są nimi stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K26 ma dwa końce. Są nimi stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K26 ma dwa końce. Są nimi stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K26 ma dwa końce. Są nimi stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "a",
+          "evidence": {
+            "quote": "Linia K26 ma dwa końce. Są nimi stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "c",
+          "evidence": {
+            "quote": "Linia K26 ma dwa końce. Są nimi stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M02",
+      "path": "relationships[1]",
+      "field": "relationships[1].target",
+      "before": "b",
+      "after": "c"
+    }
+  },
+  {
+    "id": "M02-07",
+    "category": "Końce linii",
+    "text": "Linia K27 łączy stacje Nowy Las oraz Zielona Dolina i pracuje od maja. Osobno opisano stację Młyn.",
+    "control": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K27",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K27 łączy stacje Nowy Las oraz Zielona Dolina i pracuje od maja. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K27 łączy stacje Nowy Las oraz Zielona Dolina i pracuje od maja. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K27 łączy stacje Nowy Las oraz Zielona Dolina i pracuje od maja. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K27 łączy stacje Nowy Las oraz Zielona Dolina i pracuje od maja. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "a",
+          "evidence": {
+            "quote": "Linia K27 łączy stacje Nowy Las oraz Zielona Dolina i pracuje od maja. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "b",
+          "evidence": {
+            "quote": "Linia K27 łączy stacje Nowy Las oraz Zielona Dolina i pracuje od maja. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K27",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K27 łączy stacje Nowy Las oraz Zielona Dolina i pracuje od maja. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K27 łączy stacje Nowy Las oraz Zielona Dolina i pracuje od maja. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K27 łączy stacje Nowy Las oraz Zielona Dolina i pracuje od maja. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K27 łączy stacje Nowy Las oraz Zielona Dolina i pracuje od maja. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "c",
+          "evidence": {
+            "quote": "Linia K27 łączy stacje Nowy Las oraz Zielona Dolina i pracuje od maja. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "b",
+          "evidence": {
+            "quote": "Linia K27 łączy stacje Nowy Las oraz Zielona Dolina i pracuje od maja. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M02",
+      "path": "relationships[0]",
+      "field": "relationships[0].target",
+      "before": "a",
+      "after": "c"
+    }
+  },
+  {
+    "id": "M02-08",
+    "category": "Końce linii",
+    "text": "Połączenie K28 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn.",
+    "control": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K28",
+          "attributes": {},
+          "evidence": {
+            "quote": "Połączenie K28 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Połączenie K28 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Połączenie K28 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Połączenie K28 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "a",
+          "evidence": {
+            "quote": "Połączenie K28 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "b",
+          "evidence": {
+            "quote": "Połączenie K28 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K28",
+          "attributes": {},
+          "evidence": {
+            "quote": "Połączenie K28 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Połączenie K28 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Połączenie K28 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Połączenie K28 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "a",
+          "evidence": {
+            "quote": "Połączenie K28 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "c",
+          "evidence": {
+            "quote": "Połączenie K28 łączy stacje Nowy Las i Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M02",
+      "path": "relationships[1]",
+      "field": "relationships[1].target",
+      "before": "b",
+      "after": "c"
+    }
+  },
+  {
+    "id": "M02-09",
+    "category": "Końce linii",
+    "text": "Linia K29 łączy stacje Nowy Las i Zielona Dolina, bez odgałęzień. Osobno opisano stację Młyn.",
+    "control": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K29",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K29 łączy stacje Nowy Las i Zielona Dolina, bez odgałęzień. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K29 łączy stacje Nowy Las i Zielona Dolina, bez odgałęzień. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K29 łączy stacje Nowy Las i Zielona Dolina, bez odgałęzień. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K29 łączy stacje Nowy Las i Zielona Dolina, bez odgałęzień. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "a",
+          "evidence": {
+            "quote": "Linia K29 łączy stacje Nowy Las i Zielona Dolina, bez odgałęzień. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "b",
+          "evidence": {
+            "quote": "Linia K29 łączy stacje Nowy Las i Zielona Dolina, bez odgałęzień. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K29",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K29 łączy stacje Nowy Las i Zielona Dolina, bez odgałęzień. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K29 łączy stacje Nowy Las i Zielona Dolina, bez odgałęzień. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K29 łączy stacje Nowy Las i Zielona Dolina, bez odgałęzień. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Linia K29 łączy stacje Nowy Las i Zielona Dolina, bez odgałęzień. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "c",
+          "evidence": {
+            "quote": "Linia K29 łączy stacje Nowy Las i Zielona Dolina, bez odgałęzień. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "b",
+          "evidence": {
+            "quote": "Linia K29 łączy stacje Nowy Las i Zielona Dolina, bez odgałęzień. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M02",
+      "path": "relationships[0]",
+      "field": "relationships[0].target",
+      "before": "a",
+      "after": "c"
+    }
+  },
+  {
+    "id": "M02-10",
+    "category": "Końce linii",
+    "text": "Na jednym końcu linii K30 znajduje się stacja Nowy Las, na drugim stacja Zielona Dolina. Osobno opisano stację Młyn.",
+    "control": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K30",
+          "attributes": {},
+          "evidence": {
+            "quote": "Na jednym końcu linii K30 znajduje się stacja Nowy Las, na drugim stacja Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Na jednym końcu linii K30 znajduje się stacja Nowy Las, na drugim stacja Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Na jednym końcu linii K30 znajduje się stacja Nowy Las, na drugim stacja Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Na jednym końcu linii K30 znajduje się stacja Nowy Las, na drugim stacja Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "a",
+          "evidence": {
+            "quote": "Na jednym końcu linii K30 znajduje się stacja Nowy Las, na drugim stacja Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "b",
+          "evidence": {
+            "quote": "Na jednym końcu linii K30 znajduje się stacja Nowy Las, na drugim stacja Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "l",
+          "type": "Line",
+          "name": "K30",
+          "attributes": {},
+          "evidence": {
+            "quote": "Na jednym końcu linii K30 znajduje się stacja Nowy Las, na drugim stacja Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Nowy Las",
+          "attributes": {},
+          "evidence": {
+            "quote": "Na jednym końcu linii K30 znajduje się stacja Nowy Las, na drugim stacja Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Zielona Dolina",
+          "attributes": {},
+          "evidence": {
+            "quote": "Na jednym końcu linii K30 znajduje się stacja Nowy Las, na drugim stacja Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "id": "c",
+          "type": "Station",
+          "name": "Młyn",
+          "attributes": {},
+          "evidence": {
+            "quote": "Na jednym końcu linii K30 znajduje się stacja Nowy Las, na drugim stacja Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "a",
+          "evidence": {
+            "quote": "Na jednym końcu linii K30 znajduje się stacja Nowy Las, na drugim stacja Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        },
+        {
+          "source": "l",
+          "type": "CONNECTS",
+          "target": "c",
+          "evidence": {
+            "quote": "Na jednym końcu linii K30 znajduje się stacja Nowy Las, na drugim stacja Zielona Dolina. Osobno opisano stację Młyn."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M02",
+      "path": "relationships[1]",
+      "field": "relationships[1].target",
+      "before": "b",
+      "after": "c"
+    }
+  },
+  {
+    "id": "M03-01",
+    "category": "Przynależność transformatora",
+    "text": "Stacja Stary Most posiada transformator TR40. Stacja Gaj pozostaje w eksploatacji.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most posiada transformator TR40. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most posiada transformator TR40. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR40",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most posiada transformator TR40. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "a",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "Stacja Stary Most posiada transformator TR40. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most posiada transformator TR40. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most posiada transformator TR40. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR40",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most posiada transformator TR40. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "b",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "Stacja Stary Most posiada transformator TR40. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M03",
+      "path": "relationships[0]",
+      "field": "relationships[0].source",
+      "before": "a",
+      "after": "b"
+    }
+  },
+  {
+    "id": "M03-02",
+    "category": "Przynależność transformatora",
+    "text": "W stacji Stary Most znajduje się transformator TR41. Stacja Gaj pozostaje w eksploatacji.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "W stacji Stary Most znajduje się transformator TR41. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "W stacji Stary Most znajduje się transformator TR41. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR41",
+          "attributes": {},
+          "evidence": {
+            "quote": "W stacji Stary Most znajduje się transformator TR41. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "a",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "W stacji Stary Most znajduje się transformator TR41. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "W stacji Stary Most znajduje się transformator TR41. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "W stacji Stary Most znajduje się transformator TR41. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR41",
+          "attributes": {},
+          "evidence": {
+            "quote": "W stacji Stary Most znajduje się transformator TR41. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "b",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "W stacji Stary Most znajduje się transformator TR41. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M03",
+      "path": "relationships[0]",
+      "field": "relationships[0].source",
+      "before": "a",
+      "after": "b"
+    }
+  },
+  {
+    "id": "M03-03",
+    "category": "Przynależność transformatora",
+    "text": "Transformator TR42 zainstalowano na terenie stacji Stary Most. Stacja Gaj pozostaje w eksploatacji.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "Transformator TR42 zainstalowano na terenie stacji Stary Most. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "Transformator TR42 zainstalowano na terenie stacji Stary Most. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR42",
+          "attributes": {},
+          "evidence": {
+            "quote": "Transformator TR42 zainstalowano na terenie stacji Stary Most. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "a",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "Transformator TR42 zainstalowano na terenie stacji Stary Most. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "Transformator TR42 zainstalowano na terenie stacji Stary Most. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "Transformator TR42 zainstalowano na terenie stacji Stary Most. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR42",
+          "attributes": {},
+          "evidence": {
+            "quote": "Transformator TR42 zainstalowano na terenie stacji Stary Most. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "b",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "Transformator TR42 zainstalowano na terenie stacji Stary Most. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M03",
+      "path": "relationships[0]",
+      "field": "relationships[0].source",
+      "before": "a",
+      "after": "b"
+    }
+  },
+  {
+    "id": "M03-04",
+    "category": "Przynależność transformatora",
+    "text": "SE Stary Most zawiera autotransformator TR43. Stacja Gaj pozostaje w eksploatacji.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "SE Stary Most zawiera autotransformator TR43. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "SE Stary Most zawiera autotransformator TR43. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR43",
+          "attributes": {},
+          "evidence": {
+            "quote": "SE Stary Most zawiera autotransformator TR43. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "a",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "SE Stary Most zawiera autotransformator TR43. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "SE Stary Most zawiera autotransformator TR43. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "SE Stary Most zawiera autotransformator TR43. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR43",
+          "attributes": {},
+          "evidence": {
+            "quote": "SE Stary Most zawiera autotransformator TR43. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "b",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "SE Stary Most zawiera autotransformator TR43. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M03",
+      "path": "relationships[0]",
+      "field": "relationships[0].source",
+      "before": "a",
+      "after": "b"
+    }
+  },
+  {
+    "id": "M03-05",
+    "category": "Przynależność transformatora",
+    "text": "Na wyposażeniu stacji Stary Most jest transformator TR44. Stacja Gaj pozostaje w eksploatacji.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "Na wyposażeniu stacji Stary Most jest transformator TR44. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "Na wyposażeniu stacji Stary Most jest transformator TR44. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR44",
+          "attributes": {},
+          "evidence": {
+            "quote": "Na wyposażeniu stacji Stary Most jest transformator TR44. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "a",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "Na wyposażeniu stacji Stary Most jest transformator TR44. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "Na wyposażeniu stacji Stary Most jest transformator TR44. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "Na wyposażeniu stacji Stary Most jest transformator TR44. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR44",
+          "attributes": {},
+          "evidence": {
+            "quote": "Na wyposażeniu stacji Stary Most jest transformator TR44. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "b",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "Na wyposażeniu stacji Stary Most jest transformator TR44. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M03",
+      "path": "relationships[0]",
+      "field": "relationships[0].source",
+      "before": "a",
+      "after": "b"
+    }
+  },
+  {
+    "id": "M03-06",
+    "category": "Przynależność transformatora",
+    "text": "Stacja Stary Most zawiera transformator TR45, który przeszedł przegląd. Stacja Gaj pozostaje w eksploatacji.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most zawiera transformator TR45, który przeszedł przegląd. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most zawiera transformator TR45, który przeszedł przegląd. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR45",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most zawiera transformator TR45, który przeszedł przegląd. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "a",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "Stacja Stary Most zawiera transformator TR45, który przeszedł przegląd. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most zawiera transformator TR45, który przeszedł przegląd. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most zawiera transformator TR45, który przeszedł przegląd. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR45",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most zawiera transformator TR45, który przeszedł przegląd. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "b",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "Stacja Stary Most zawiera transformator TR45, który przeszedł przegląd. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M03",
+      "path": "relationships[0]",
+      "field": "relationships[0].source",
+      "before": "a",
+      "after": "b"
+    }
+  },
+  {
+    "id": "M03-07",
+    "category": "Przynależność transformatora",
+    "text": "Transformator TR46 należy do wyposażenia stacji Stary Most. Stacja Gaj pozostaje w eksploatacji.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "Transformator TR46 należy do wyposażenia stacji Stary Most. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "Transformator TR46 należy do wyposażenia stacji Stary Most. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR46",
+          "attributes": {},
+          "evidence": {
+            "quote": "Transformator TR46 należy do wyposażenia stacji Stary Most. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "a",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "Transformator TR46 należy do wyposażenia stacji Stary Most. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "Transformator TR46 należy do wyposażenia stacji Stary Most. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "Transformator TR46 należy do wyposażenia stacji Stary Most. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR46",
+          "attributes": {},
+          "evidence": {
+            "quote": "Transformator TR46 należy do wyposażenia stacji Stary Most. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "b",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "Transformator TR46 należy do wyposażenia stacji Stary Most. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M03",
+      "path": "relationships[0]",
+      "field": "relationships[0].source",
+      "before": "a",
+      "after": "b"
+    }
+  },
+  {
+    "id": "M03-08",
+    "category": "Przynależność transformatora",
+    "text": "Stacja Stary Most ma na wyposażeniu transformator TR47. Stacja Gaj pozostaje w eksploatacji.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most ma na wyposażeniu transformator TR47. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most ma na wyposażeniu transformator TR47. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR47",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most ma na wyposażeniu transformator TR47. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "a",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "Stacja Stary Most ma na wyposażeniu transformator TR47. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most ma na wyposażeniu transformator TR47. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most ma na wyposażeniu transformator TR47. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR47",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most ma na wyposażeniu transformator TR47. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "b",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "Stacja Stary Most ma na wyposażeniu transformator TR47. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M03",
+      "path": "relationships[0]",
+      "field": "relationships[0].source",
+      "before": "a",
+      "after": "b"
+    }
+  },
+  {
+    "id": "M03-09",
+    "category": "Przynależność transformatora",
+    "text": "Stacja Stary Most została zmodernizowana. W jej obrębie pracuje transformator TR48. Stacja Gaj pozostaje w eksploatacji.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most została zmodernizowana. W jej obrębie pracuje transformator TR48. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most została zmodernizowana. W jej obrębie pracuje transformator TR48. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR48",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most została zmodernizowana. W jej obrębie pracuje transformator TR48. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "a",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "Stacja Stary Most została zmodernizowana. W jej obrębie pracuje transformator TR48. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most została zmodernizowana. W jej obrębie pracuje transformator TR48. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most została zmodernizowana. W jej obrębie pracuje transformator TR48. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR48",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most została zmodernizowana. W jej obrębie pracuje transformator TR48. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "b",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "Stacja Stary Most została zmodernizowana. W jej obrębie pracuje transformator TR48. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M03",
+      "path": "relationships[0]",
+      "field": "relationships[0].source",
+      "before": "a",
+      "after": "b"
+    }
+  },
+  {
+    "id": "M03-10",
+    "category": "Przynależność transformatora",
+    "text": "Stacja Stary Most mieści transformator TR49. Stacja Gaj pozostaje w eksploatacji.",
+    "control": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most mieści transformator TR49. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most mieści transformator TR49. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR49",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most mieści transformator TR49. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "a",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "Stacja Stary Most mieści transformator TR49. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "mutation": {
+      "entities": [
+        {
+          "id": "a",
+          "type": "Station",
+          "name": "Stary Most",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most mieści transformator TR49. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "b",
+          "type": "Station",
+          "name": "Gaj",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most mieści transformator TR49. Stacja Gaj pozostaje w eksploatacji."
+          }
+        },
+        {
+          "id": "t",
+          "type": "Transformer",
+          "name": "TR49",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja Stary Most mieści transformator TR49. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "b",
+          "type": "CONTAINS",
+          "target": "t",
+          "evidence": {
+            "quote": "Stacja Stary Most mieści transformator TR49. Stacja Gaj pozostaje w eksploatacji."
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": "M03",
+      "path": "relationships[0]",
+      "field": "relationships[0].source",
+      "before": "a",
+      "after": "b"
+    }
+  }
+]

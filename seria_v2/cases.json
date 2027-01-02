@@ -1,0 +1,411 @@
+{
+  "dev-pse-litpol-v2": {
+    "id": "dev-pse-litpol-v2",
+    "title": "LitPol Link",
+    "text": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV zostanie wykorzystana do synchronizacji systemów elektroenergetycznych Państw Bałtyckich z systemem Europy kontynentalnej.",
+    "source": "https://www.pse.pl/-/wzmocniona-ochrona-polaczenia-polska-litwa",
+    "gold": {
+      "entities": [
+        {
+          "id": "line",
+          "type": "Line",
+          "name": "LitPol Link",
+          "attributes": {
+            "voltage_kv": 400,
+            "circuits": 2
+          },
+          "evidence": {
+            "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV zostanie wykorzystana do synchronizacji systemów elektroenergetycznych Państw Bałtyckich z systemem Europy kontynentalnej."
+          }
+        },
+        {
+          "id": "elk",
+          "type": "Station",
+          "name": "Ełk Bis",
+          "evidence": {
+            "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie."
+          }
+        },
+        {
+          "id": "alytus",
+          "type": "Station",
+          "name": "Alytus",
+          "evidence": {
+            "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "line",
+          "type": "CONNECTS",
+          "target": "elk",
+          "evidence": {
+            "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie."
+          }
+        },
+        {
+          "source": "line",
+          "type": "CONNECTS",
+          "target": "alytus",
+          "evidence": {
+            "quote": "LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie."
+          }
+        }
+      ]
+    },
+    "note": "Dwa tory jednej linii. Alytus i Olita oznaczają tę samą stację."
+  },
+  "dev-pse-swepol-v2": {
+    "id": "dev-pse-swepol-v2",
+    "title": "SwePol Link",
+    "source": "https://www.pse.pl/-/wzmocniona-ochrona-polaczenia-polska-szwecja",
+    "text": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji. To kabel prądu stałego (HVDC) o łącznej długości ponad 250 km.",
+    "note": "600 MW to moc połączenia. 250 km jest dolną granicą, nie dokładną długością.",
+    "gold": {
+      "entities": [
+        {
+          "id": "line",
+          "type": "Line",
+          "name": "SwePol Link",
+          "attributes": {
+            "power_mw": 600,
+            "length_km": 250,
+            "length_qualifier": "gt"
+          },
+          "evidence": {
+            "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji. To kabel prądu stałego (HVDC) o łącznej długości ponad 250 km."
+          }
+        },
+        {
+          "id": "slupsk",
+          "type": "Station",
+          "name": "Słupsk",
+          "attributes": {},
+          "evidence": {
+            "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+          }
+        },
+        {
+          "id": "starno",
+          "type": "Station",
+          "name": "Stärno",
+          "attributes": {},
+          "evidence": {
+            "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "line",
+          "type": "CONNECTS",
+          "target": "slupsk",
+          "evidence": {
+            "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+          }
+        },
+        {
+          "source": "line",
+          "type": "CONNECTS",
+          "target": "starno",
+          "evidence": {
+            "quote": "Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji."
+          }
+        }
+      ]
+    }
+  },
+  "dev-pse-dobrzen-v2": {
+    "id": "dev-pse-dobrzen-v2",
+    "title": "Dobrzeń · planowane wpięcie koło Goszczu",
+    "text": "25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów). […] W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów. Łączna długość wyniesie około 40 km.",
+    "source": "https://inwestycje.pse.pl/linia-elektroenergetyczna-dobrzen-pasikurowice-z-decyzja-lokalizacyjna/",
+    "note": "Nowa linia → istniejąca linia. Brak pozostałych końców w opisie uzasadnia ostrzeżenia T02.",
+    "gold": {
+      "entities": [
+        {
+          "id": "new",
+          "type": "Line",
+          "name": "Dobrzeń – Pasikurowice (Ostrów)",
+          "attributes": {
+            "voltage_kv": 400,
+            "planned": true,
+            "length_km": 40,
+            "length_qualifier": "approx"
+          },
+          "evidence": {
+            "quote": "25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów). […] W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów. Łączna długość wyniesie około 40 km."
+          }
+        },
+        {
+          "id": "existing",
+          "type": "Line",
+          "name": "Pasikurowice – Ostrów",
+          "attributes": {
+            "voltage_kv": 400
+          },
+          "evidence": {
+            "quote": "W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "new",
+          "type": "CONNECTS",
+          "target": "existing",
+          "attributes": {
+            "planned": true
+          },
+          "evidence": {
+            "quote": "W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów."
+          }
+        }
+      ]
+    }
+  },
+  "dev-pse-lomza-v2": {
+    "id": "dev-pse-lomza-v2",
+    "title": "Łomża · dwie wprowadzone linie",
+    "text": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony […] Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe:\njednotorowa linia 400 kV ze stacji Narew,\ndwutorowa linia 400 kV ze stacji Ostrołęka,",
+    "source": "https://www.pse.pl/-/kolejne-zakonczone-inwestycje-w-strategicznym-projekcie-budowy-polaczenia-elektroenergetycznego-polska-8211-litwa",
+    "note": "Nazwy linii utworzono z końców. Ołtarzew to porównanie chronologiczne. Zakres obejmuje dwie wprowadzone linie, bez późniejszego planu Ełk-Bis.",
+    "gold": {
+      "entities": [
+        {
+          "id": "lomza",
+          "type": "Station",
+          "name": "Łomża",
+          "attributes": {
+            "voltage_kv": 400
+          },
+          "evidence": {
+            "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony"
+          }
+        },
+        {
+          "id": "oltarzew",
+          "type": "Station",
+          "name": "Ołtarzew",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony"
+          }
+        },
+        {
+          "id": "narew",
+          "type": "Station",
+          "name": "Narew",
+          "attributes": {},
+          "evidence": {
+            "quote": "jednotorowa linia 400 kV ze stacji Narew,"
+          }
+        },
+        {
+          "id": "line_narew",
+          "type": "Line",
+          "name": "Narew – Łomża",
+          "attributes": {
+            "voltage_kv": 400,
+            "circuits": 1
+          },
+          "evidence": {
+            "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony […] Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe:\njednotorowa linia 400 kV ze stacji Narew,\ndwutorowa linia 400 kV ze stacji Ostrołęka,"
+          }
+        },
+        {
+          "id": "ostroleka",
+          "type": "Station",
+          "name": "Ostrołęka",
+          "attributes": {},
+          "evidence": {
+            "quote": "dwutorowa linia 400 kV ze stacji Ostrołęka,"
+          }
+        },
+        {
+          "id": "line_ostroleka",
+          "type": "Line",
+          "name": "Ostrołęka – Łomża",
+          "attributes": {
+            "voltage_kv": 400,
+            "circuits": 2
+          },
+          "evidence": {
+            "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony […] Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe:\njednotorowa linia 400 kV ze stacji Narew,\ndwutorowa linia 400 kV ze stacji Ostrołęka,"
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "line_narew",
+          "type": "CONNECTS",
+          "target": "narew",
+          "attributes": {},
+          "evidence": {
+            "quote": "jednotorowa linia 400 kV ze stacji Narew,"
+          }
+        },
+        {
+          "source": "line_narew",
+          "type": "CONNECTS",
+          "target": "lomza",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony […] Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe:\njednotorowa linia 400 kV ze stacji Narew,\ndwutorowa linia 400 kV ze stacji Ostrołęka,"
+          }
+        },
+        {
+          "source": "line_ostroleka",
+          "type": "CONNECTS",
+          "target": "ostroleka",
+          "attributes": {},
+          "evidence": {
+            "quote": "dwutorowa linia 400 kV ze stacji Ostrołęka,"
+          }
+        },
+        {
+          "source": "line_ostroleka",
+          "type": "CONNECTS",
+          "target": "lomza",
+          "attributes": {},
+          "evidence": {
+            "quote": "Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony […] Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe:\njednotorowa linia 400 kV ze stacji Narew,\ndwutorowa linia 400 kV ze stacji Ostrołęka,"
+          }
+        }
+      ]
+    }
+  },
+  "dev-pse-polaniec-v2": {
+    "id": "dev-pse-polaniec-v2",
+    "title": "Połaniec · AT3, kabel i rozdzielnia",
+    "text": "modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA, […] wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV.",
+    "source": "https://inwestycje.pse.pl/modernizacja-stacji-elektroenergetycznej-polaniec-zakonczono-pierwszy-etap-prac/",
+    "note": "400/110 kV to strony AT3. Wielopoziomowe napięcia stacji pozostają w cytacie. Rozdzielnia jest osobnym obiektem. Nie zakładamy dodatkowych szyn.",
+    "gold": {
+      "entities": [
+        {
+          "id": "station",
+          "type": "Station",
+          "name": "Połaniec",
+          "attributes": {},
+          "evidence": {
+            "quote": "modernizacji stacji 400/220/110/15 kV Połaniec"
+          }
+        },
+        {
+          "id": "at3",
+          "type": "Transformer",
+          "name": "AT3",
+          "attributes": {
+            "hv_kv": 400,
+            "lv_kv": 110,
+            "rated_power_mva": 330
+          },
+          "evidence": {
+            "quote": "instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA,"
+          }
+        },
+        {
+          "id": "line",
+          "type": "Line",
+          "name": "linia kablowa 110 kV",
+          "attributes": {
+            "voltage_kv": 110
+          },
+          "evidence": {
+            "quote": "wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV."
+          }
+        },
+        {
+          "id": "switch",
+          "type": "Switchgear",
+          "name": "rozdzielnia 110 kV",
+          "attributes": {
+            "voltage_kv": 110
+          },
+          "evidence": {
+            "quote": "wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV."
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "station",
+          "type": "CONTAINS",
+          "target": "at3",
+          "attributes": {},
+          "evidence": {
+            "quote": "modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA, […] wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV."
+          }
+        },
+        {
+          "source": "line",
+          "type": "CONNECTS",
+          "target": "at3",
+          "attributes": {},
+          "evidence": {
+            "quote": "wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV."
+          }
+        },
+        {
+          "source": "line",
+          "type": "CONNECTS",
+          "target": "switch",
+          "attributes": {},
+          "evidence": {
+            "quote": "wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV."
+          }
+        }
+      ]
+    }
+  },
+  "dev-pse-jamki-v2": {
+    "id": "dev-pse-jamki-v2",
+    "title": "Jamki · planowany AT3",
+    "text": "Wymiana transformatora wraz z dostosowaniem infrastruktury w stacji 220/110 kV Jamki (w budowie)\nCelem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki",
+    "source": "https://inwestycje.pse.pl/",
+    "note": "220/110 kV dotyczy stacji. Instalacja AT3 jest celem inwestycji.",
+    "gold": {
+      "entities": [
+        {
+          "id": "jamki",
+          "type": "Station",
+          "name": "Jamki",
+          "attributes": {
+            "hv_kv": 220,
+            "lv_kv": 110
+          },
+          "evidence": {
+            "quote": "Wymiana transformatora wraz z dostosowaniem infrastruktury w stacji 220/110 kV Jamki (w budowie)"
+          }
+        },
+        {
+          "id": "at3",
+          "type": "Transformer",
+          "name": "AT3",
+          "attributes": {
+            "rated_power_mva": 275,
+            "planned": true
+          },
+          "evidence": {
+            "quote": "Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki"
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "jamki",
+          "type": "CONTAINS",
+          "target": "at3",
+          "attributes": {
+            "planned": true
+          },
+          "evidence": {
+            "quote": "Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki"
+          }
+        }
+      ]
+    }
+  }
+}

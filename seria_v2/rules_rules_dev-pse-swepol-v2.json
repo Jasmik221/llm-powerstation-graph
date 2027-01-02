@@ -1,0 +1,50 @@
+{
+  "model": "Regex · V2",
+  "case_id": "dev-pse-swepol-v2",
+  "digest": null,
+  "created": "2027-01-01T00:43:41.079500+00:00",
+  "variant": "rules",
+  "draft": "{\"entities\": [{\"type\": \"Line\", \"id\": \"Line_SwePol_Link\", \"name\": \"SwePol Link\", \"attributes\": {\"power_mw\": 600}, \"evidence\": {\"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji. To kabel prądu stałego (HVDC) o łącznej długości ponad 250 km.\"}}, {\"type\": \"Station\", \"id\": \"Station_Słupsk\", \"name\": \"Słupsk\", \"attributes\": {}, \"evidence\": {\"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji. To kabel prądu stałego (HVDC) o łącznej długości ponad 250 km.\"}}, {\"type\": \"Station\", \"id\": \"Station_Stärno\", \"name\": \"Stärno\", \"attributes\": {}, \"evidence\": {\"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji. To kabel prądu stałego (HVDC) o łącznej długości ponad 250 km.\"}}], \"relationships\": [{\"type\": \"CONNECTS\", \"source\": \"Line_SwePol_Link\", \"target\": \"Station_Słupsk\", \"evidence\": {\"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji. To kabel prądu stałego (HVDC) o łącznej długości ponad 250 km.\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_SwePol_Link\", \"target\": \"Station_Stärno\", \"evidence\": {\"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji. To kabel prądu stałego (HVDC) o łącznej długości ponad 250 km.\"}}]}",
+  "elapsed_ms": 0.28,
+  "metrics": {
+    "entities": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "extra": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "relationships": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "extra": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "attributes": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 2,
+      "extra": [],
+      "missed": [
+        "Line · swepol link · length_km · 250",
+        "Line · swepol link · length_qualifier · gt"
+      ],
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5
+    }
+  },
+  "report": {
+    "issues": [],
+    "status": "VALID"
+  },
+  "source_mismatches": 0,
+  "id": 19
+}

@@ -1,0 +1,67 @@
+{
+  "model": "llama3.2:3b · few",
+  "case_id": "dev-pse-jamki-v2",
+  "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "created": "2027-01-01T00:51:32.183209+00:00",
+  "variant": "few",
+  "done_reason": "stop",
+  "generated": 430,
+  "prompt_count": 1952,
+  "draft": "{\"entities\": [{\"id\": \"Station_Jamki\", \"type\": \"Station\", \"name\": \"Jamki\", \"evidence\": {\"quote\": \"Wymiana transformatora wraz z dostosowaniem infrastruktury w stacji 220/110 kV Jamki (w budowie) Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\"}}, {\"id\": \"Transformer_AT3\", \"type\": \"Transformer\", \"name\": \"AT3\", \"evidence\": {\"quote\": \"Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\"}}, {\"id\": \"Line_Jamki\", \"type\": \"Line\", \"name\": \"Jamki\", \"evidence\": {\"quote\": \"Wymiana transformatora wraz z dostosowaniem infrastruktury w stacji 220/110 kV Jamki (w budowie) Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\"}}], \"relationships\": [{\"type\": \"CONTAINS\", \"source\": \"Station_Jamki\", \"target\": \"Transformer_AT3\", \"evidence\": {\"quote\": \"Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_Jamki\", \"target\": \"Station_Jamki\", \"evidence\": {\"quote\": \"Wymiana transformatora wraz z dostosowaniem infrastruktury w stacji 220/110 kV Jamki (w budowie) Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\"}}]}",
+  "elapsed_ms": 6298.79,
+  "metrics": {
+    "entities": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 0,
+      "extra": [
+        "Line · jamki"
+      ],
+      "missed": [],
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    "relationships": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "extra": [
+        "Line · jamki · CONNECTS · Station · jamki"
+      ],
+      "missed": [],
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666
+    },
+    "attributes": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "extra": [],
+      "missed": [
+        "Station · jamki · hv_kv · 220",
+        "Station · jamki · lv_kv · 110",
+        "Transformer · at3 · rated_power_mva · 275",
+        "Transformer · at3 · planned · True",
+        "Station · jamki · CONTAINS · Transformer · at3 · planned · True"
+      ],
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "report": {
+    "issues": [
+      {
+        "code": "T02",
+        "severity": "warning",
+        "path": "entities[2]",
+        "message": "Linia Jamki ma mniej niż dwa znane końce."
+      }
+    ],
+    "status": "INCOMPLETE"
+  },
+  "source_mismatches": 0,
+  "id": 47
+}

@@ -1,0 +1,49 @@
+{
+  "model": "Regex · V2",
+  "case_id": "dev-pse-litpol-v2",
+  "digest": null,
+  "created": "2027-01-01T00:43:41.058971+00:00",
+  "variant": "rules",
+  "draft": "{\"entities\": [{\"type\": \"Line\", \"id\": \"Line_LitPol_Link\", \"name\": \"LitPol Link\", \"attributes\": {\"voltage_kv\": 400}, \"evidence\": {\"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV zostanie wykorzystana do synchronizacji systemów elektroenergetycznych Państw Bałtyckich z systemem Europy kontynentalnej.\"}}, {\"type\": \"Station\", \"id\": \"Station_Ełk_Bis\", \"name\": \"Ełk Bis\", \"attributes\": {}, \"evidence\": {\"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV zostanie wykorzystana do synchronizacji systemów elektroenergetycznych Państw Bałtyckich z systemem Europy kontynentalnej.\"}}, {\"type\": \"Station\", \"id\": \"Station_Alytus\", \"name\": \"Alytus\", \"attributes\": {}, \"evidence\": {\"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV zostanie wykorzystana do synchronizacji systemów elektroenergetycznych Państw Bałtyckich z systemem Europy kontynentalnej.\"}}], \"relationships\": [{\"type\": \"CONNECTS\", \"source\": \"Line_LitPol_Link\", \"target\": \"Station_Ełk_Bis\", \"evidence\": {\"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV zostanie wykorzystana do synchronizacji systemów elektroenergetycznych Państw Bałtyckich z systemem Europy kontynentalnej.\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_LitPol_Link\", \"target\": \"Station_Alytus\", \"evidence\": {\"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV zostanie wykorzystana do synchronizacji systemów elektroenergetycznych Państw Bałtyckich z systemem Europy kontynentalnej.\"}}]}",
+  "elapsed_ms": 0.27,
+  "metrics": {
+    "entities": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "extra": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "relationships": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "extra": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "attributes": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "extra": [],
+      "missed": [
+        "Line · litpol link · circuits · 2"
+      ],
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666
+    }
+  },
+  "report": {
+    "issues": [],
+    "status": "VALID"
+  },
+  "source_mismatches": 0,
+  "id": 18
+}

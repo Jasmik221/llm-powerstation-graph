@@ -1,0 +1,57 @@
+{
+  "model": "qwen3:8b · few",
+  "case_id": "dev-pse-litpol-v2",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "created": "2027-01-01T01:10:45.122167+00:00",
+  "variant": "few",
+  "options": {
+    "seed": 42,
+    "temperature": 0,
+    "num_predict": 2048,
+    "num_ctx": 8192,
+    "num_gpu": 0
+  },
+  "done_reason": "stop",
+  "generated": 666,
+  "prompt_count": 1952,
+  "draft": "{\"entities\": [{\"id\": \"Line_LitPol_Link\", \"type\": \"Line\", \"name\": \"LitPol Link\", \"evidence\": {\"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV zostanie wykorzystana do synchronizacji systemów elektroenergetycznych Państw Bałtyckich z systemem Europy kontynentalnej.\"}, \"attributes\": {\"voltage_kv\": 400, \"circuits\": 2}}, {\"id\": \"Station_Elk_Bis\", \"type\": \"Station\", \"name\": \"Ełk Bis\", \"evidence\": {\"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV zostanie wykorzystana do synchronizacji systemów elektroenergetycznych Państw Bałtyckich z systemem Europy kontynentalnej.\"}}, {\"id\": \"Station_Alytus_Olita\", \"type\": \"Station\", \"name\": \"Alytus (Olita)\", \"evidence\": {\"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV zostanie wykorzystana do synchronizacji systemów elektroenergetycznych Państw Bałtyckich z systemem Europy kontynentalnej.\"}}], \"relationships\": [{\"type\": \"CONNECTS\", \"source\": \"Line_LitPol_Link\", \"target\": \"Station_Elk_Bis\", \"evidence\": {\"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV zostanie wykorzystana do synchronizacji systemów elektroenergetycznych Państw Bałtyckich z systemem Europy kontynentalnej.\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_LitPol_Link\", \"target\": \"Station_Alytus_Olita\", \"evidence\": {\"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie. Ta dwutorowa linia o napięciu 400 kV zostanie wykorzystana do synchronizacji systemów elektroenergetycznych Państw Bałtyckich z systemem Europy kontynentalnej.\"}}]}",
+  "elapsed_ms": 163453.74,
+  "metrics": {
+    "entities": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "extra": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "relationships": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "extra": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "attributes": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "extra": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "report": {
+    "issues": [],
+    "status": "VALID"
+  },
+  "source_mismatches": 0,
+  "id": 54
+}

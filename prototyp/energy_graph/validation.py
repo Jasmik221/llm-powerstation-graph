@@ -9,6 +9,7 @@ from .extraction_models import (
 )
 from .models import Bus, Line, Load, NetworkGraph
 from .validation_models import ValidationReport
+from .semantic import check_semantics
 
 
 def schema_errors(report, exc, prefix=""):
@@ -52,7 +53,8 @@ def check_record(item, path, text, report):
         report.add("D04", path + ".attributes.hv_kv", "Napięcie górne musi przekraczać dolne.")
 
 
-def validate_document(draft, text, report, patterns=ALLOWED_PATTERNS):
+def validate_document(draft, text, report, patterns=ALLOWED_PATTERNS, semantic=True):
+    relations = []
     nodes = {}
     paths = {}
     edges = []
@@ -72,7 +74,10 @@ def validate_document(draft, text, report, patterns=ALLOWED_PATTERNS):
             check_record(item, path, text, report)
             if group == "entities":
                 if not item.id.strip() or not item.name.strip():
-                    report.add("S02", path, "Podaj identyfikator i nazwę.")
+                    if not item.id.strip():
+                        report.add("S02", path + ".id", "Podaj identyfikator.")
+                    if not item.name.strip():
+                        report.add("S02", path + ".name", "Podaj nazwę.")
                 elif item.id in nodes:
                     report.add("S01", path + ".id", f"Powtórzony identyfikator {item.id}.")
                 else:
@@ -96,7 +101,11 @@ def validate_document(draft, text, report, patterns=ALLOWED_PATTERNS):
             elif item.type == "CONNECTS":
                 ends[source].add(target)
             edges.append(item)
+            if pattern in patterns:
+                relations.append((path, item))
 
+    if semantic:
+        check_semantics(nodes, paths, relations, text, report)
     if draft.get("entities") == []:
         report.add("S03", "entities", "Graf jest pusty. Sprawdź opis.", warning=True)
     for node in nodes.values():
@@ -158,7 +167,7 @@ def validate_network(draft, report):
     return NetworkGraph(**records).as_property_graph()
 
 
-def validate_draft(draft, text, method, *, legacy=False):
+def validate_draft(draft, text, method, *, legacy=False, semantic=True):
     report = ValidationReport()
     if not text.strip():
         report.add("S02", "description", "Opis jest pusty.")
@@ -169,6 +178,6 @@ def validate_draft(draft, text, method, *, legacy=False):
     for field in draft.keys() - fields:
         report.add("S02", field, "Nieznane pole w schemacie.")
     preview = validate_network(draft, report) if method == "regex" else validate_document(
-        draft, text, report, V1_PATTERNS if legacy else ALLOWED_PATTERNS
+        draft, text, report, V1_PATTERNS if legacy else ALLOWED_PATTERNS, semantic and not legacy
     )
     return report, preview

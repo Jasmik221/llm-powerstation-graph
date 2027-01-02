@@ -1,0 +1,65 @@
+{
+  "model": "qwen3:4b · base",
+  "case_id": "dev-pse-polaniec-v2",
+  "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "created": "2027-01-01T00:44:36.071804+00:00",
+  "variant": "base",
+  "done_reason": "stop",
+  "generated": 849,
+  "prompt_count": 1382,
+  "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"transformer_at3\",\n      \"type\": \"Transformer\",\n      \"name\": \"AT3\",\n      \"evidence\": {\n        \"quote\": \"modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA\",\n        \"source_id\": \"transformer_at3\",\n        \"status\": \"EXPLICIT\"\n      },\n      \"attributes\": {\n        \"voltage_kv\": 400.0,\n        \"rated_power_mva\": 330.0,\n        \"lv_kv\": 110.0\n      }\n    },\n    {\n      \"id\": \"substation_polanec\",\n      \"type\": \"Station\",\n      \"name\": \"Połaniec\",\n      \"evidence\": {\n        \"quote\": \"modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA\",\n        \"source_id\": \"substation_polanec\",\n        \"status\": \"EXPLICIT\"\n      },\n      \"attributes\": {\n        \"voltage_kv\": 400.0\n      }\n    },\n    {\n      \"id\": \"switchgear_110kV\",\n      \"type\": \"Switchgear\",\n      \"name\": \"rozdzielnia 110 kV\",\n      \"evidence\": {\n        \"quote\": \"modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA\",\n        \"source_id\": \"switchgear_110kV\",\n        \"status\": \"EXPLICIT\"\n      },\n      \"attributes\": {\n        \"voltage_kv\": 110.0\n      }\n    },\n    {\n      \"id\": \"cable_line_110kV\",\n      \"type\": \"Line\",\n      \"name\": \"linia kablowa 110 kV\",\n      \"evidence\": {\n        \"quote\": \"wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV\",\n        \"source_id\": \"cable_line_110kV\",\n        \"status\": \"EXPLICIT\"\n      },\n      \"attributes\": {\n        \"length_km\": 0.0,\n        \"voltage_kv\": 110.0\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"cable_line_110kV\",\n      \"target\": \"transformer_at3\",\n      \"evidence\": {\n        \"quote\": \"wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV\",\n        \"source_id\": \"cable_line_110kV\",\n        \"status\": \"EXPLICIT\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"cable_line_110kV\",\n      \"target\": \"switchgear_110kV\",\n      \"evidence\": {\n        \"quote\": \"wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV\",\n        \"source_id\": \"cable_line_110kV\",\n        \"status\": \"EXPLICIT\"\n      }\n    }\n  ]\n}",
+  "elapsed_ms": 15973.59,
+  "metrics": {
+    "entities": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "extra": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "relationships": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "extra": [],
+      "missed": [
+        "Station · połaniec · CONTAINS · Transformer · at3"
+      ],
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8
+    },
+    "attributes": {
+      "tp": 4,
+      "fp": 3,
+      "fn": 1,
+      "extra": [
+        "Transformer · at3 · voltage_kv · 400.0",
+        "Station · połaniec · voltage_kv · 400.0",
+        "Line · linia kablowa 110 kv · length_km · 0.0"
+      ],
+      "missed": [
+        "Transformer · at3 · hv_kv · 400"
+      ],
+      "precision": 0.5714285714285714,
+      "recall": 0.8,
+      "f1": 0.6666666666666666
+    }
+  },
+  "report": {
+    "issues": [
+      {
+        "code": "D01",
+        "severity": "error",
+        "path": "entities[3].attributes.length_km",
+        "message": "Wartość musi być dodatnia."
+      }
+    ],
+    "status": "INVALID"
+  },
+  "source_mismatches": 6,
+  "id": 28
+}

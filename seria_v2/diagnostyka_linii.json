@@ -1,0 +1,103 @@
+{
+  "summary": [
+    [
+      "Parser regułowy",
+      5,
+      5,
+      0,
+      8,
+      "55,6%",
+      "55,6%"
+    ],
+    [
+      "Qwen3 4B · baza",
+      2,
+      2,
+      4,
+      11,
+      "21,1%",
+      "21,1%"
+    ],
+    [
+      "Qwen3 4B · few-shot",
+      6,
+      6,
+      6,
+      7,
+      "48,0%",
+      "48,0%"
+    ],
+    [
+      "Qwen3 8B · baza",
+      5,
+      5,
+      3,
+      8,
+      "47,6%",
+      "47,6%"
+    ],
+    [
+      "Qwen3 8B · few-shot",
+      8,
+      12,
+      10,
+      1,
+      "45,7%",
+      "68,6%"
+    ],
+    [
+      "Llama 3.2 3B · baza",
+      2,
+      2,
+      7,
+      11,
+      "18,2%",
+      "18,2%"
+    ],
+    [
+      "Llama 3.2 3B · few-shot",
+      1,
+      1,
+      1,
+      12,
+      "13,3%",
+      "13,3%"
+    ]
+  ],
+  "changes": [
+    {
+      "model": "qwen3:8b · few",
+      "case": "dev-pse-lomza-v2",
+      "matches": [
+        {
+          "from": "jednotorowa linia 400 kV",
+          "to": "Narew – Łomża",
+          "ends": [
+            [
+              "Station",
+              "narew"
+            ],
+            [
+              "Station",
+              "łomża"
+            ]
+          ]
+        },
+        {
+          "from": "dwutorowa linia 400 kV",
+          "to": "Ostrołęka – Łomża",
+          "ends": [
+            [
+              "Station",
+              "ostrołęka"
+            ],
+            [
+              "Station",
+              "łomża"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

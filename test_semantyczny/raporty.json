@@ -1,0 +1,702 @@
+[
+  {
+    "id": "M01-01",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [
+          {
+            "code": "M01",
+            "severity": "error",
+            "path": "entities[0].attributes.voltage_kv",
+            "message": "Topola: w tekście 110 kV, w grafie 220 kV."
+          }
+        ],
+        "status": "INVALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M01-02",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [
+          {
+            "code": "M01",
+            "severity": "error",
+            "path": "entities[0].attributes.rated_power_mva",
+            "message": "AT7: w tekście 160 MVA, w grafie 16 MVA."
+          }
+        ],
+        "status": "INVALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M01-03",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M01-04",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M01-05",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [
+          {
+            "code": "M01",
+            "severity": "error",
+            "path": "entities[0].attributes.rated_power_mva",
+            "message": "TR5: w tekście 31.5 MVA, w grafie 315 MVA."
+          }
+        ],
+        "status": "INVALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M01-06",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M01-07",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [
+          {
+            "code": "M01",
+            "severity": "error",
+            "path": "entities[0].attributes.voltage_kv",
+            "message": "Biała Wieś: w tekście 400 kV, w grafie 40 kV."
+          }
+        ],
+        "status": "INVALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M01-08",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M01-09",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M01-10",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M02-01",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [
+          {
+            "code": "M02",
+            "severity": "error",
+            "path": "relationships[0]",
+            "message": "Stacja Młyn nie należy do pary wskazanej dla linii K21."
+          }
+        ],
+        "status": "INVALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M02-02",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M02-03",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M02-04",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [
+          {
+            "code": "M02",
+            "severity": "error",
+            "path": "relationships[1]",
+            "message": "Stacja Młyn nie należy do pary wskazanej dla linii K24."
+          }
+        ],
+        "status": "INVALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M02-05",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M02-06",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M02-07",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M02-08",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [
+          {
+            "code": "M02",
+            "severity": "error",
+            "path": "relationships[1]",
+            "message": "Stacja Młyn nie należy do pary wskazanej dla linii K28."
+          }
+        ],
+        "status": "INVALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M02-09",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M02-10",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M03-01",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [
+          {
+            "code": "M03",
+            "severity": "error",
+            "path": "relationships[0]",
+            "message": "W opisie transformator TR40 przypisano do stacji stary most."
+          }
+        ],
+        "status": "INVALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M03-02",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M03-03",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M03-04",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [
+          {
+            "code": "M03",
+            "severity": "error",
+            "path": "relationships[0]",
+            "message": "W opisie transformator TR43 przypisano do stacji stary most."
+          }
+        ],
+        "status": "INVALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M03-05",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M03-06",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [
+          {
+            "code": "M03",
+            "severity": "error",
+            "path": "relationships[0]",
+            "message": "W opisie transformator TR45 przypisano do stacji stary most."
+          }
+        ],
+        "status": "INVALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M03-07",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M03-08",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M03-09",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  },
+  {
+    "id": "M03-10",
+    "reports": {
+      "mutation0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control0": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "mutation1": {
+        "issues": [],
+        "status": "VALID"
+      },
+      "control1": {
+        "issues": [],
+        "status": "VALID"
+      }
+    }
+  }
+]

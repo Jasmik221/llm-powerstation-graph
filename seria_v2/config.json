@@ -1,0 +1,225 @@
+{
+  "prompt": "\nJesteś ekstraktorem informacji o infrastrukturze elektroenergetycznej.\n\nTworzysz graf dokumentacyjny, który ma przedstawiać wyłącznie informacje\nobecne w przekazanym tekście.\n\nDozwolone typy encji:\n- Station\n- Switchgear\n- PowerSource\n- Bus\n- Line\n- Transformer\n- Generator\n- Load\n\nDozwolone relacje i ich kierunki:\n- Station -[CONTAINS]-> Bus\n- Station -[CONTAINS]-> Transformer\n- Station -[CONTAINS]-> Load\n- Station -[CONTAINS]-> Generator\n- PowerSource -[SUPPLIES]-> Station\n- PowerSource -[SUPPLIES]-> Bus\n- Generator -[SUPPLIES]-> Station\n- Generator -[SUPPLIES]-> Bus\n- Line -[CONNECTS]-> Station\n- Line -[CONNECTS]-> Bus\n- Line -[CONNECTS]-> Line\n- Line -[CONNECTS]-> Transformer\n- Line -[CONNECTS]-> Switchgear\n- Station -[CONTAINS]-> Switchgear\n- Load -[CONNECTED_TO]-> Bus\n- Load -[CONNECTED_TO]-> Station\n- Transformer -[CONNECTED_TO]-> Bus\n\nZasady:\n1. Nie twórz encji ani relacji, których nie ma w tekście.\n2. Nie uzupełniaj brakujących parametrów wiedzą ogólną.\n3. Każda encja i relacja musi zawierać dokładny cytat z tekstu.\n4. Cytat nie może być parafrazą.\n5. Informacje podane bezpośrednio oznacz jako EXPLICIT.\n6. Nie używaj statusu INFERRED, jeśli nie jest to konieczne.\n7. Jeśli tekst zawiera oznaczenie, na przykład B1, L1 albo T1,\n   wykorzystaj je jako id.\n8. Jeśli element nie ma oznaczenia, utwórz czytelny identyfikator,\n   na przykład station_alfa albo source_z1.\n9. Linia jest encją. Dla każdego jej końca utwórz osobną relację\n   Line -[CONNECTS]-> Station, Bus, Line, Transformer albo Switchgear.\n10. Parametry liczbowe zapisuj w attributes z jednostką w nazwie pola,\n    na przykład voltage_kv, length_km albo power_mw.\n11. Zwróć wyłącznie dane zgodne z przekazanym schematem JSON.\n12. Źródło zasilania nigdy nie jest elementem zawartym w stacji.\n13. Nie twórz relacji Station -[CONTAINS]-> PowerSource.\n14. Zdanie „stacja X jest zasilana ze źródła Y” zawsze oznacza\n    PowerSource Y -[SUPPLIES]-> Station X.\n15. Kierunek relacji SUPPLIES prowadzi od źródła zasilania\n    do zasilanej stacji albo szyny.\n    16. Pole evidence.quote musi zawierać całe zdanie źródłowe,\n    skopiowane znak po znaku.\n17. Nie skracaj zdania i nie usuwaj z niego żadnych wyrazów.\n18. Nie wstawiaj kropki w miejscu, w którym zdanie źródłowe\n    jeszcze się nie kończy.\n19. Jeżeli jedno zdanie jest dowodem dla kilku encji lub relacji,\n    użyj tego samego pełnego zdania jako cytatu dla każdego elementu.\n20. Przykład: jeśli tekst brzmi\n    „W stacji Alfa znajduje się szyna B1 oraz transformator T1.”,\n    to zarówno dla B1, jak i T1 evidence.quote musi mieć dokładnie\n    wartość:\n    „W stacji Alfa znajduje się szyna B1 oraz transformator T1.”\n21. Wartości voltage_kv, length_km, power_mw,\n    reactive_power_mvar i rated_power_mva zapisuj jako liczby JSON,\n    bez cudzysłowów.\n22. Poprawny zapis to \"voltage_kv\": 110.0.\n23. Niepoprawny zapis to \"voltage_kv\": \"110\".   \n\n24. Wpięcie prowadzi od przyłączanej linii do istniejącej. Nie twórz stacji z nazwy trasy.\n25. Rozdzielnia to Switchgear. Dla linii bez nazwy użyj nazwy „stacja źródłowa – stacja docelowa”\n    albo dosłownego opisu typu „linia kablowa 110 kV”. Zachowaj nazwy własne bez prefiksu SE.\n26. Dwa poziomy napięcia obiektu zapisuj jako hv_kv i lv_kv. Nie przenoś napięć na inne obiekty.\n    Liczba torów to circuits. Moc MW to power_mw, moc znamionowa MVA to rated_power_mva.\n27. Dla „około” i „ponad” podaj length_km oraz length_qualifier odpowiednio \"approx\" lub \"gt\".\n28. Przy planowanej instalacji oznacz nowe obiekty i planowane relacje przez attributes.planned=true.\n    Nie oznaczaj tak obiektu istniejącego. Nie łącz stacji na podstawie kolejności uruchomienia.\n29. Znak […] oznacza przerwę między fragmentami. Przy opisie w kilku zdaniach cytuj cały\n    niezmieniony fragment obejmujący dowody. Nie odtwarzaj pominiętych słów.\n",
+  "shots": [
+    {
+      "role": "user",
+      "content": "Delta Link ma moc 80 MW i łączy stacje Brzeg i Most."
+    },
+    {
+      "role": "assistant",
+      "content": "{\"entities\": [{\"type\": \"Line\", \"id\": \"Line_Delta_Link\", \"name\": \"Delta Link\", \"attributes\": {\"power_mw\": 80}, \"evidence\": {\"quote\": \"Delta Link ma moc 80 MW i łączy stacje Brzeg i Most.\"}}, {\"type\": \"Station\", \"id\": \"Station_Brzeg\", \"name\": \"Brzeg\", \"attributes\": {}, \"evidence\": {\"quote\": \"Delta Link ma moc 80 MW i łączy stacje Brzeg i Most.\"}}, {\"type\": \"Station\", \"id\": \"Station_Most\", \"name\": \"Most\", \"attributes\": {}, \"evidence\": {\"quote\": \"Delta Link ma moc 80 MW i łączy stacje Brzeg i Most.\"}}], \"relationships\": [{\"type\": \"CONNECTS\", \"source\": \"Line_Delta_Link\", \"target\": \"Station_Brzeg\", \"evidence\": {\"quote\": \"Delta Link ma moc 80 MW i łączy stacje Brzeg i Most.\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_Delta_Link\", \"target\": \"Station_Most\", \"evidence\": {\"quote\": \"Delta Link ma moc 80 MW i łączy stacje Brzeg i Most.\"}}]}"
+    },
+    {
+      "role": "user",
+      "content": "Zaplanowano instalację autotransformatora T9 o mocy 25 MVA w SE Las."
+    },
+    {
+      "role": "assistant",
+      "content": "{\"entities\": [{\"type\": \"Station\", \"id\": \"Station_Las\", \"name\": \"Las\", \"attributes\": {}, \"evidence\": {\"quote\": \"Zaplanowano instalację autotransformatora T9 o mocy 25 MVA w SE Las.\"}}, {\"type\": \"Transformer\", \"id\": \"Transformer_T9\", \"name\": \"T9\", \"attributes\": {\"rated_power_mva\": 25, \"planned\": true}, \"evidence\": {\"quote\": \"Zaplanowano instalację autotransformatora T9 o mocy 25 MVA w SE Las.\"}}], \"relationships\": [{\"type\": \"CONTAINS\", \"source\": \"Station_Las\", \"target\": \"Transformer_T9\", \"evidence\": {\"quote\": \"Zaplanowano instalację autotransformatora T9 o mocy 25 MVA w SE Las.\"}, \"attributes\": {\"planned\": true}}]}"
+    }
+  ],
+  "options": {
+    "seed": 42,
+    "temperature": 0,
+    "num_predict": 2048,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "timeout": 300,
+  "schema": {
+    "$defs": {
+      "EntityType": {
+        "enum": [
+          "Switchgear",
+          "Station",
+          "PowerSource",
+          "Bus",
+          "Line",
+          "Transformer",
+          "Generator",
+          "Load"
+        ],
+        "title": "EntityType",
+        "type": "string"
+      },
+      "Evidence": {
+        "properties": {
+          "source_id": {
+            "default": "input",
+            "minLength": 1,
+            "title": "Source Id",
+            "type": "string"
+          },
+          "quote": {
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/$defs/EvidenceStatus",
+            "default": "EXPLICIT"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "quote"
+        ],
+        "title": "Evidence",
+        "type": "object"
+      },
+      "EvidenceStatus": {
+        "enum": [
+          "EXPLICIT",
+          "INFERRED"
+        ],
+        "title": "EvidenceStatus",
+        "type": "string"
+      },
+      "ExtractedEntity": {
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/$defs/EntityType"
+          },
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "attributes": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Attributes",
+            "type": "object"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "name",
+          "evidence"
+        ],
+        "title": "ExtractedEntity",
+        "type": "object"
+      },
+      "ExtractedRelationship": {
+        "properties": {
+          "type": {
+            "$ref": "#/$defs/RelationshipType"
+          },
+          "source": {
+            "minLength": 1,
+            "title": "Source",
+            "type": "string"
+          },
+          "target": {
+            "minLength": 1,
+            "title": "Target",
+            "type": "string"
+          },
+          "attributes": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Attributes",
+            "type": "object"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence"
+          }
+        },
+        "required": [
+          "type",
+          "source",
+          "target",
+          "evidence"
+        ],
+        "title": "ExtractedRelationship",
+        "type": "object"
+      },
+      "RelationshipType": {
+        "enum": [
+          "CONTAINS",
+          "SUPPLIES",
+          "CONNECTS",
+          "CONNECTED_TO"
+        ],
+        "title": "RelationshipType",
+        "type": "string"
+      }
+    },
+    "properties": {
+      "entities": {
+        "items": {
+          "$ref": "#/$defs/ExtractedEntity"
+        },
+        "title": "Entities",
+        "type": "array"
+      },
+      "relationships": {
+        "items": {
+          "$ref": "#/$defs/ExtractedRelationship"
+        },
+        "title": "Relationships",
+        "type": "array"
+      }
+    },
+    "required": [
+      "entities",
+      "relationships"
+    ],
+    "title": "DocumentaryGraph",
+    "type": "object"
+  }
+}

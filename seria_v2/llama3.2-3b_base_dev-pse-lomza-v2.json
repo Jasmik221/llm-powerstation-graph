@@ -1,0 +1,73 @@
+{
+  "model": "llama3.2:3b · base",
+  "case_id": "dev-pse-lomza-v2",
+  "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "created": "2027-01-01T00:48:59.680569+00:00",
+  "variant": "base",
+  "done_reason": "stop",
+  "generated": 706,
+  "prompt_count": 1430,
+  "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"stacja_łomża\",\n      \"type\": \"Station\",\n      \"name\": \"Stacja elektroenergetyczna Łomża\",\n      \"evidence\": {\n        \"quote\": \"Stacja elektroenergetyczna 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony [...]\"\n      }\n    },\n    {\n      \"id\": \"stacja_narew\",\n      \"type\": \"Station\",\n      \"name\": \"Stacja Narew\",\n      \"evidence\": {\n        \"quote\": \"ze stacji Narew\"\n      }\n    },\n    {\n      \"id\": \"stacja_ostrołęka\",\n      \"type\": \"Station\",\n      \"name\": \"Stacja Ostrołęka\",\n      \"evidence\": {\n        \"quote\": \"ze stacji Ostrołęka\"\n      }\n    },\n    {\n      \"id\": \"linia_400kv_narew\",\n      \"type\": \"Line\",\n      \"name\": \"Linia 400 kV Narew\",\n      \"evidence\": {\n        \"quote\": \"1. jednotorowa linia 400 kV ze stacji Narew\"\n      },\n      \"attributes\": {\n        \"length_km\": \"approx\",\n        \"voltage_kv\": 400\n      }\n    },\n    {\n      \"id\": \"linia_400kv_ostrołęka\",\n      \"type\": \"Line\",\n      \"name\": \"Linia 400 kV Ostrołęka\",\n      \"evidence\": {\n        \"quote\": \"2. dwutorowa linia 400 kV ze stacji Ostrołęka\"\n      },\n      \"attributes\": {\n        \"length_km\": \"gt\",\n        \"voltage_kv\": 400\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"stacja_łomża\",\n      \"target\": \"linia_400kv_narew\",\n      \"evidence\": {\n        \"quote\": \"2 napowietrzne linie przesyłowe\"\n      }\n    },\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"stacja_łomża\",\n      \"target\": \"linia_400kv_ostrołęka\",\n      \"evidence\": {\n        \"quote\": \"2 napowietrzne linie przesyłowe\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"linia_400kv_narew\",\n      \"target\": \"stacja_łomża\",\n      \"evidence\": {\n        \"quote\": \"W stacji Alfa znajduje się szyna B1 oraz transformator T1.\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"linia_400kv_ostrołęka\",\n      \"target\": \"stacja_łomża\",\n      \"evidence\": {\n        \"quote\": \"W stacji Alfa znajduje się szyna B1 oraz transformator T1.\"\n      }\n    }\n  ]\n}",
+  "elapsed_ms": 9966.22,
+  "metrics": null,
+  "report": {
+    "issues": [
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "entities[0].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Stacja elektroenergetyczna 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony [...]'"
+      },
+      {
+        "code": "S02",
+        "severity": "error",
+        "path": "entities[3].attributes",
+        "message": "Atrybut length_km musi być liczbą, a otrzymano 'approx'."
+      },
+      {
+        "code": "S02",
+        "severity": "error",
+        "path": "entities[4].attributes",
+        "message": "Atrybut length_km musi być liczbą, a otrzymano 'gt'."
+      },
+      {
+        "code": "T01",
+        "severity": "error",
+        "path": "relationships[0]",
+        "message": "Brak poprawnego węzła: linia_400kv_narew"
+      },
+      {
+        "code": "T01",
+        "severity": "error",
+        "path": "relationships[1]",
+        "message": "Brak poprawnego węzła: linia_400kv_ostrołęka"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "relationships[2].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'W stacji Alfa znajduje się szyna B1 oraz transformator T1.'"
+      },
+      {
+        "code": "T01",
+        "severity": "error",
+        "path": "relationships[2]",
+        "message": "Brak poprawnego węzła: linia_400kv_narew"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "relationships[3].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'W stacji Alfa znajduje się szyna B1 oraz transformator T1.'"
+      },
+      {
+        "code": "T01",
+        "severity": "error",
+        "path": "relationships[3]",
+        "message": "Brak poprawnego węzła: linia_400kv_ostrołęka"
+      }
+    ],
+    "status": "INVALID"
+  },
+  "id": 39
+}

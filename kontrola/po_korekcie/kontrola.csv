@@ -1,0 +1,31 @@
+﻿nr;kategoria;blad;miejsce;regula;wykryty;alarm_na_kontroli;zgloszenia
+1;Struktura;Brak nazwy;entities[1].name;S02;1;0;S02 entities[1].name | T01 relationships[0] | T02 entities[0]
+2;Struktura;Pusta nazwa;entities[2].name;S02;1;0;S02 entities[2].name | T01 relationships[1] | T02 entities[0]
+3;Struktura;Powtórzony identyfikator;entities[2].id;S01;1;0;S01 entities[2].id | T01 relationships[1] | T02 entities[0]
+4;Struktura;Nieznany typ obiektu;entities[3].type;S02;1;0;S02 entities[3].type | T01 relationships[2]
+5;Struktura;Brak identyfikatora;entities[4].id;S02;1;0;S02 entities[4].id | T01 relationships[2]
+6;Struktura;Brak celu;relationships[0].target;S02;1;0;S02 relationships[0].target | T02 entities[0]
+7;Struktura;Nieznana relacja;relationships[1].type;S02;1;0;S02 relationships[1].type | T02 entities[0]
+8;Struktura;Dodatkowe pole;entities[1].other;S02;1;0;S02 entities[1].other | T01 relationships[0] | T02 entities[0]
+9;Struktura;Napięcie jako tekst;entities[0].attributes;S02;1;0;S02 entities[0].attributes | T01 relationships[0] | T01 relationships[1]
+10;Struktura;Atrybuty jako lista;entities[1].attributes;S02;1;0;S02 entities[1].attributes | T01 relationships[0] | T02 entities[0]
+11;Topologia;Nieistniejący cel;relationships[0];T01;1;0;T01 relationships[0] | T02 entities[0]
+12;Topologia;Nieistniejące źródło;relationships[1];T01;1;0;T01 relationships[1] | T02 entities[0]
+13;Topologia;Pętla własna;relationships[0];T04;1;0;T04 relationships[0] | T02 entities[0]
+14;Topologia;Powtórzone połączenie;relationships[1];T04;1;0;T04 relationships[1] | T02 entities[0]
+15;Topologia;Stacja łączy stację;relationships[0];T03;1;0;T03 relationships[0] | T02 entities[0]
+16;Topologia;Linia zawiera stację;relationships[1];T03;1;0;T03 relationships[1] | T02 entities[0]
+17;Topologia;Stacja zawiera linię;relationships[2];T03;1;0;T03 relationships[2]
+18;Topologia;Niewłaściwa stacja początkowa;relationships[0];TREŚĆ;0;0;
+19;Topologia;Niewłaściwa stacja końcowa;relationships[1];TREŚĆ;0;0;
+20;Topologia;Transformator w innej stacji;relationships[2];TREŚĆ;0;0;
+21;Parametry;Zerowa długość;entities[0].attributes.length_km;D01;1;0;D01 entities[0].attributes.length_km
+22;Parametry;Ujemna długość;entities[0].attributes.length_km;D01;1;0;D01 entities[0].attributes.length_km
+23;Parametry;Ujemne napięcie;entities[0].attributes.voltage_kv;D01;1;0;D01 entities[0].attributes.voltage_kv
+24;Parametry;Zerowe napięcie;entities[0].attributes.voltage_kv;D01;1;0;D01 entities[0].attributes.voltage_kv
+25;Parametry;Zerowa moc znamionowa;entities[4].attributes.rated_power_mva;D01;1;0;D01 entities[4].attributes.rated_power_mva
+26;Parametry;Ujemna moc znamionowa;entities[4].attributes.rated_power_mva;D01;1;0;D01 entities[4].attributes.rated_power_mva
+27;Parametry;Górne napięcie poniżej dolnego;entities[4].attributes.hv_kv;D04;1;0;D04 entities[4].attributes.hv_kv
+28;Parametry;Moc MW niezgodna z opisem;entities[0].attributes.power_mw;TREŚĆ;0;0;
+29;Parametry;Długość niezgodna z opisem;entities[0].attributes.length_km;TREŚĆ;0;0;
+30;Parametry;Moc MVA niezgodna z opisem;entities[4].attributes.rated_power_mva;TREŚĆ;0;0;

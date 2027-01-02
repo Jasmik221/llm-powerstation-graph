@@ -1,0 +1,99 @@
+{
+  "model": "qwen3:8b · few",
+  "case_id": "dev-pse-dobrzen-v2",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "created": "2027-01-01T01:20:53.721106+00:00",
+  "variant": "few",
+  "options": {
+    "seed": 42,
+    "temperature": 0,
+    "num_predict": 2048,
+    "num_ctx": 8192,
+    "num_gpu": 0
+  },
+  "timeout": 650,
+  "retried": true,
+  "done_reason": "stop",
+  "generated": 2027,
+  "prompt_count": 1979,
+  "draft": "{\"entities\": [{\"id\": \"Line_Dobreń_Pasikurowice\", \"type\": \"Line\", \"name\": \"linia 400 kV Dobrzeń – Pasikurowice (Ostrów)\", \"evidence\": {\"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów). […] W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów. Łączna długość wyniesie około 40 km.\"}, \"attributes\": {\"length_km\": 40, \"length_qualifier\": \"approx\", \"voltage_kv\": 400}}, {\"id\": \"Line_Pasikurowice_Ostrów\", \"type\": \"Line\", \"name\": \"linia 400 kV relacji Pasikurowice – Ostrów\", \"evidence\": {\"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów). […] W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów. Łączna długość wyniesie około 40 km.\"}, \"attributes\": {\"voltage_kv\": 400}}, {\"id\": \"Line_Dobreń_Pasikurowice_Goszcz\", \"type\": \"Line\", \"name\": \"linia 400 kV Dobrzeń – Pasikurowice (Ostrów) – Goszcz\", \"evidence\": {\"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów). […] W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów. Łączna długość wyniesie około 40 km.\"}, \"attributes\": {\"length_km\": 40, \"length_qualifier\": \"approx\", \"voltage_kv\": 400, \"planned\": true}}, {\"id\": \"Location_Goszcz\", \"type\": \"Switchgear\", \"name\": \"Goszcz\", \"evidence\": {\"quote\": \"W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów.\"}, \"attributes\": {\"planned\": true}}, {\"id\": \"Location_Pasikurowice\", \"type\": \"Switchgear\", \"name\": \"Pasikurowice\", \"evidence\": {\"quote\": \"W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów.\"}}, {\"id\": \"Location_Ostrów\", \"type\": \"Switchgear\", \"name\": \"Ostrów\", \"evidence\": {\"quote\": \"W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów.\"}}, {\"id\": \"Location_Dobreń\", \"type\": \"Switchgear\", \"name\": \"Dobreń\", \"evidence\": {\"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów). […] W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów. Łączna długość wyniesie około 40 km.\"}}, {\"id\": \"Location_Twardogóra\", \"type\": \"Switchgear\", \"name\": \"Twardogóra\", \"evidence\": {\"quote\": \"W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów.\"}}], \"relationships\": [{\"type\": \"CONNECTS\", \"source\": \"Line_Dobreń_Pasikurowice\", \"target\": \"Location_Dobreń\", \"evidence\": {\"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów). […] W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów. Łączna długość wyniesie około 40 km.\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_Dobreń_Pasikurowice\", \"target\": \"Location_Pasikurowice\", \"evidence\": {\"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów). […] W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów. Łączna długość wyniesie około 40 km.\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_Dobreń_Pasikurowice_Goszcz\", \"target\": \"Location_Goszcz\", \"evidence\": {\"quote\": \"W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów.\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_Dobreń_Pasikurowice_Goszcz\", \"target\": \"Line_Pasikurowice_Ostrów\", \"evidence\": {\"quote\": \"W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów.\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_Pasikurowice_Ostrów\", \"target\": \"Location_Pasikurowice\", \"evidence\": {\"quote\": \"W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów.\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_Pasikurowice_Ostrów\", \"target\": \"Location_Ostrów\", \"evidence\": {\"quote\": \"W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów.\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_Dobreń_Pasikurowice_Goszcz\", \"target\": \"Location_Dobreń\", \"evidence\": {\"quote\": \"25 kwietnia 2025 r. wojewoda dolnośląski wydał decyzję lokalizacyjną dla budowy linii 400 kV Dobrzeń – Pasikurowice (Ostrów). […] W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów. Łączna długość wyniesie około 40 km.\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_Dobreń_Pasikurowice_Goszcz\", \"target\": \"Location_Twardogóra\", \"evidence\": {\"quote\": \"W okolicy miejscowości Goszcz (gm. Twardogóra) linia zostanie podłączona do istniejącej już linii 400 kV relacji Pasikurowice – Ostrów.\"}}]}",
+  "elapsed_ms": 455932.27,
+  "metrics": {
+    "entities": {
+      "tp": 0,
+      "fp": 8,
+      "fn": 2,
+      "extra": [
+        "Line · linia 400 kv dobrzeń – pasikurowice (ostrów)",
+        "Line · linia 400 kv relacji pasikurowice – ostrów",
+        "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) – goszcz",
+        "Switchgear · goszcz",
+        "Switchgear · pasikurowice",
+        "Switchgear · ostrów",
+        "Switchgear · dobreń",
+        "Switchgear · twardogóra"
+      ],
+      "missed": [
+        "Line · dobrzeń – pasikurowice (ostrów)",
+        "Line · pasikurowice – ostrów"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "relationships": {
+      "tp": 0,
+      "fp": 8,
+      "fn": 1,
+      "extra": [
+        "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) · CONNECTS · Switchgear · dobreń",
+        "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) · CONNECTS · Switchgear · pasikurowice",
+        "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) – goszcz · CONNECTS · Switchgear · goszcz",
+        "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) – goszcz · CONNECTS · Line · linia 400 kv relacji pasikurowice – ostrów",
+        "Line · linia 400 kv relacji pasikurowice – ostrów · CONNECTS · Switchgear · pasikurowice",
+        "Line · linia 400 kv relacji pasikurowice – ostrów · CONNECTS · Switchgear · ostrów",
+        "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) – goszcz · CONNECTS · Switchgear · dobreń",
+        "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) – goszcz · CONNECTS · Switchgear · twardogóra"
+      ],
+      "missed": [
+        "Line · dobrzeń – pasikurowice (ostrów) · CONNECTS · Line · pasikurowice – ostrów"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "attributes": {
+      "tp": 0,
+      "fp": 9,
+      "fn": 6,
+      "extra": [
+        "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) · voltage_kv · 400",
+        "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) · length_km · 40",
+        "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) · length_qualifier · approx",
+        "Line · linia 400 kv relacji pasikurowice – ostrów · voltage_kv · 400",
+        "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) – goszcz · voltage_kv · 400",
+        "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) – goszcz · length_km · 40",
+        "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) – goszcz · length_qualifier · approx",
+        "Line · linia 400 kv dobrzeń – pasikurowice (ostrów) – goszcz · planned · True",
+        "Switchgear · goszcz · planned · True"
+      ],
+      "missed": [
+        "Line · dobrzeń – pasikurowice (ostrów) · voltage_kv · 400",
+        "Line · dobrzeń – pasikurowice (ostrów) · length_km · 40",
+        "Line · dobrzeń – pasikurowice (ostrów) · length_qualifier · approx",
+        "Line · dobrzeń – pasikurowice (ostrów) · planned · True",
+        "Line · pasikurowice – ostrów · voltage_kv · 400",
+        "Line · dobrzeń – pasikurowice (ostrów) · CONNECTS · Line · pasikurowice – ostrów · planned · True"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "report": {
+    "issues": [],
+    "status": "VALID"
+  },
+  "source_mismatches": 0,
+  "id": 56
+}

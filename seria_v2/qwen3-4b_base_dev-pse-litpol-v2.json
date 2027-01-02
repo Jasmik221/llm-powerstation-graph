@@ -1,0 +1,37 @@
+{
+  "model": "qwen3:4b · base",
+  "case_id": "dev-pse-litpol-v2",
+  "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "created": "2027-01-01T00:43:41.139483+00:00",
+  "variant": "base",
+  "done_reason": "stop",
+  "generated": 535,
+  "prompt_count": 1380,
+  "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"line_1\",\n      \"type\": \"Line\",\n      \"name\": \"LitPol Link\",\n      \"evidence\": {\n        \"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.\",\n        \"source_id\": \"line_1\"\n      },\n      \"attributes\": {\n        \"voltage_kv\": 400.0,\n        \"length_km\": 120.0,\n        \"circuits\": 2,\n        \"length_qualifier\": \"exact\"\n      }\n    },\n    {\n      \"id\": \"station_1\",\n      \"type\": \"Station\",\n      \"name\": \"Ełk Bis\",\n      \"evidence\": {\n        \"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.\",\n        \"source_id\": \"station_1\"\n      },\n      \"attributes\": {}\n    },\n    {\n      \"id\": \"station_2\",\n      \"type\": \"Station\",\n      \"name\": \"Alytus (Olita)\",\n      \"evidence\": {\n        \"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.\",\n        \"source_id\": \"station_2\"\n      },\n      \"attributes\": {}\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_1\",\n      \"target\": \"station_1\",\n      \"evidence\": {\n        \"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.\",\n        \"source_id\": \"line_1_station_1\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_1\",\n      \"target\": \"station_2\",\n      \"evidence\": {\n        \"quote\": \"LitPol Link działa od 2015 r. i łączy stacje Ełk Bis w Polsce oraz Alytus (Olita) na Litwie.\",\n        \"source_id\": \"line_1_station_2\"\n      }\n    }\n  ]\n}",
+  "elapsed_ms": 22207.16,
+  "metrics": null,
+  "report": {
+    "issues": [
+      {
+        "code": "S02",
+        "severity": "error",
+        "path": "entities[0].attributes",
+        "message": "Podaj length_km oraz kwalifikator approx lub gt."
+      },
+      {
+        "code": "T01",
+        "severity": "error",
+        "path": "relationships[0]",
+        "message": "Brak poprawnego węzła: line_1"
+      },
+      {
+        "code": "T01",
+        "severity": "error",
+        "path": "relationships[1]",
+        "message": "Brak poprawnego węzła: line_1"
+      }
+    ],
+    "status": "INVALID"
+  },
+  "id": 24
+}

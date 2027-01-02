@@ -1,0 +1,66 @@
+{
+  "model": "Regex · V2",
+  "case_id": "dev-pse-dobrzen-v2",
+  "digest": null,
+  "created": "2027-01-01T00:43:41.098448+00:00",
+  "variant": "rules",
+  "draft": "{\"entities\": [], \"relationships\": []}",
+  "elapsed_ms": 0.22,
+  "metrics": {
+    "entities": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "extra": [],
+      "missed": [
+        "Line · dobrzeń – pasikurowice (ostrów)",
+        "Line · pasikurowice – ostrów"
+      ],
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "relationships": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "extra": [],
+      "missed": [
+        "Line · dobrzeń – pasikurowice (ostrów) · CONNECTS · Line · pasikurowice – ostrów"
+      ],
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "attributes": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 6,
+      "extra": [],
+      "missed": [
+        "Line · dobrzeń – pasikurowice (ostrów) · voltage_kv · 400",
+        "Line · dobrzeń – pasikurowice (ostrów) · length_km · 40",
+        "Line · dobrzeń – pasikurowice (ostrów) · length_qualifier · approx",
+        "Line · dobrzeń – pasikurowice (ostrów) · planned · True",
+        "Line · pasikurowice – ostrów · voltage_kv · 400",
+        "Line · dobrzeń – pasikurowice (ostrów) · CONNECTS · Line · pasikurowice – ostrów · planned · True"
+      ],
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "report": {
+    "issues": [
+      {
+        "code": "S03",
+        "severity": "warning",
+        "path": "entities",
+        "message": "Graf jest pusty. Sprawdź opis."
+      }
+    ],
+    "status": "INCOMPLETE"
+  },
+  "source_mismatches": 0,
+  "id": 20
+}

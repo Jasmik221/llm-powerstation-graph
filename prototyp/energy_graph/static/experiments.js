@@ -25,9 +25,18 @@ const loadExperiment = (() => {
       for (const v of m.missed) add(box,'p','Pominięto · ' + v);
       for (const v of m.extra) add(box,'p','Nadmiarowe · ' + v);
     }
+    if (result.endpoint_score) {
+      const m = result.endpoint_score;
+      add(box,'p','F1 relacji po dopasowaniu nienazwanych linii według obu końców: '+percent(m.f1));
+      for (const change of result.line_matches) add(box,'p',change.from+' → '+change.to);
+    }
     if (result.report) {
       add(box,'strong','Walidacja grafu · ' + result.report.status);
       for (const issue of result.report.issues) add(box,'p',issue.code + ' · ' + issue.path + ' · ' + issue.message);
+    }
+    if (result.semantic_issues?.length) {
+      add(box,'strong','Dodatkowa kontrola treści po eksperymencie');
+      for (const issue of result.semantic_issues) add(box,'p',issue.code+' · '+issue.path+' · '+issue.message);
     }
     if (result.source_mismatches) {
       add(box,'p','Kontrola pochodzenia · błędne identyfikatory źródła: ' + result.source_mismatches +
@@ -66,8 +75,10 @@ const loadExperiment = (() => {
     table.replaceChildren();
     for (const name of new Set(results.map(r=>r.model))) {
       const latest = new Map(results.filter(r=>r.model === name).map(r=>[r.case_id,r]));
-      for (const [k,title] of Object.entries(categories)) {
-        const metrics = [...latest.values()].filter(r=>r.metrics).map(r=>r.metrics[k]);
+      const rows = Object.entries(categories);
+      if (fixture.version==='v2') rows.push(['endpoint','Relacje · diagnostyka po końcach']);
+      for (const [k,title] of rows) {
+        const metrics = [...latest.values()].map(r=>k==='endpoint'?r.endpoint_score:r.metrics?.[k]).filter(Boolean);
         const sum = field => metrics.reduce((s,m)=>s+m[field],0);
         const tp=sum('tp'), fp=sum('fp'), fn=sum('fn');
         const ratio=(n,d)=>d?percent(n/d):'—';

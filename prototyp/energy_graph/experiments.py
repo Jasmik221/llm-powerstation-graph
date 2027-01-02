@@ -15,6 +15,7 @@ from .documentary_extractor import extract_documentary_json
 from .pilot import ALIASES, CASE_ID
 from .cases import CASES
 from .cases_v2 import CASES_V2
+from .line_matching import diagnostic_copy
 
 from .validation import validate_draft
 
@@ -72,8 +73,11 @@ def evaluate(run):
         case = ALL_CASES[run.get("case_id", CASE_ID)]
         legacy = case["id"] in CASES
         params = PARAMETERS if legacy else V2_PARAMETERS
-        report, _ = validate_draft(draft, case["text"], "qwen", legacy=legacy)
+        report, _ = validate_draft(draft, case["text"], "qwen", legacy=legacy, semantic=False)
         result["report"] = report.model_dump()
+        if not legacy:
+            current, _ = validate_draft(draft, case["text"], "qwen")
+            result["semantic_issues"] = [i.model_dump() for i in current.issues if i.code.startswith("M")]
         if any(i.code in ("S01", "S02") for i in report.issues):
             return result
         predicted = facts(draft, params)
@@ -82,6 +86,13 @@ def evaluate(run):
             for item in draft["entities"] + draft["relationships"]
         )
         result["metrics"] = {k: score(v, predicted[k]) for k, v in facts(case["gold"], params).items()}
+        if not legacy:
+            copy, changes = diagnostic_copy(case, draft)
+            result["line_matches"] = changes
+            result["endpoint_score"] = score(
+                facts(case["gold"], params)["relationships"],
+                facts(copy, params)["relationships"],
+            )
     except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
         result["error"] = "Nie można jednoznacznie odczytać grafu. Wynik bez oceny."
     return result

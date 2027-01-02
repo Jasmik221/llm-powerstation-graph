@@ -1,3 +1,4 @@
 pilot/raw/*.txt -text
 pilot/*.txt -text
 audyt.csv -text
+test_semantyczny/pary.json -text

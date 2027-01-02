@@ -1,0 +1,91 @@
+{
+  "model": "llama3.2:3b · few",
+  "case_id": "dev-pse-dobrzen-v2",
+  "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "created": "2027-01-01T00:50:28.511975+00:00",
+  "variant": "few",
+  "done_reason": "stop",
+  "generated": 1323,
+  "prompt_count": 2007,
+  "draft": "{\"entities\": [{\"id\": \"Line_400_kV_Dobrzeń_Pasikurowice\", \"type\": \"Line\", \"name\": \"400 kV Dobrzeń – Pasikurowice\", \"evidence\": {\"quote\": \"25 kwietnia 2025 r. wojewoda dolno\\u015bl\\u0105ski wyda\\u0144 \\u015bleznicy lokalizacyjnej dla budowy linii 400 kV Dobrze\\u0144\\u0105 – Pasikurowice (Ostr\\u015bl). […] W okolicy miejscowo\\u015blu\\u015bcy Goszcz (gm. Twardog\\u015bl\\u0105ra) linia zostanie pod\\u0144\\u015blczona do istnie\\u0144\\u0105cej \\u015bl\\u0105\\u017cnej \\u015bl\\u0105\\u017e\\u0144 linii 400 kV relacji Pasikurowice – Ostr\\u015bl. Ł\\u0105\\u015blna d\\u0144ugo\\u015blo\\u015blo wyniesie oko\\u0144o 40 km.\"}}, {\"id\": \"Line_400_kV_Pasikurowice_Ostr\\u015bl\", \"type\": \"Line\", \"name\": \"400 kV Pasikurowice – Ostrów\", \"evidence\": {\"quote\": \"W okolicy miejscowo\\u015blu\\u015bcy Goszcz (gm. Twardog\\u015bl\\u0105ra) linia zostanie pod\\u0144\\u015blczona do istnie\\u0144\\u0105cej \\u015bl\\u0105\\u017e\\u0144 linii 400 kV relacji Pasikurowice – Ostr\\u015bl.\"}}, {\"id\": \"Line_400_kV_Pasikurowice_Ostr\\u015bl\", \"type\": \"Line\", \"name\": \"400 kV Pasikurowice – Ostrów\", \"evidence\": {\"quote\": \"Ł\\u0105\\u015blna d\\u0144ugo\\u015blo\\u015blo wyniesie oko\\u0144o 40 km.\"}}, {\"id\": \"Station_Goszcz\", \"type\": \"Station\", \"name\": \"Goszcz\", \"evidence\": {\"quote\": \"W okolicy miejscowo\\u015blu\\u015bcy Goszcz (gm. Twardog\\u015bl\\u0105ra) linia zostanie pod\\u0144\\u015blczona do istnie\\u0144\\u0105cej \\u015bl\\u0105\\u017e\\u0144 linii 400 kV relacji Pasikurowice – Ostr\\u015bl.\"}}, {\"id\": \"Station_Pasikurowice\", \"type\": \"Station\", \"name\": \"Pasikurowice\", \"evidence\": {\"quote\": \"W okolicy miejscowo\\u015blu\\u015bcy Goszcz (gm. Twardog\\u015bl\\u0105ra) linia zostanie pod\\u0144\\u015blczona do istnie\\u0144\\u0105cej \\u015bl\\u0105\\u017e\\u0144 linii 400 kV relacji Pasikurowice – Ostr\\u015bl.\"}}, {\"id\": \"Station_Ostr\\u015bl\", \"type\": \"Station\", \"name\": \"Ostrów\", \"evidence\": {\"quote\": \"W okolicy miejscowo\\u015blu\\u015bcy Goszcz (gm. Twardog\\u015bl\\u0105ra) linia zostanie pod\\u0144\\u015blczona do istnie\\u0144\\u0105cej \\u015bl\\u0105\\u017e\\u0144 linii 400 kV relacji Pasikurowice – Ostr\\u015bl.\"}}], \"relationships\": [{\"type\": \"CONNECTS\", \"source\": \"Line_400_kV_Dobrzeń_Pasikurowice\", \"target\": \"Line_400_kV_Pasikurowice_Ostr\\u015bl\", \"evidence\": {\"quote\": \"Ł\\u0105\\u015blna d\\u0144ugo\\u015blo\\u015blo wyniesie oko\\u0144o 40 km.\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_400_kV_Pasikurowice_Ostr\\u015bl\", \"target\": \"Station_Goszcz\", \"evidence\": {\"quote\": \"W okolicy miejscowo\\u015blu\\u015bcy Goszcz (gm. Twardog\\u015bl\\u0105ra) linia zostanie pod\\u0144\\u015blczona do istnie\\u0144\\u0105cej \\u015bl\\u0105\\u017e\\u0144 linii 400 kV relacji Pasikurowice – Ostr\\u015bl.\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_400_kV_Pasikurowice_Ostr\\u015bl\", \"target\": \"Station_Pasikurowice\", \"evidence\": {\"quote\": \"W okolicy miejscowo\\u015blu\\u015bcy Goszcz (gm. Twardog\\u015bl\\u0105ra) linia zostanie pod\\u0144\\u015blczona do istnie\\u0144\\u0105cej \\u015bl\\u0105\\u017e\\u0144 linii 400 kV relacji Pasikurowice – Ostr\\u015bl.\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_400_kV_Pasikurowice_Ostr\\u015bl\", \"target\": \"Station_Ostr\\u015bl\", \"evidence\": {\"quote\": \"W okolicy miejscowo\\u015blu\\u015bcy Goszcz (gm. Twardog\\u015bl\\u0105ra) linia zostanie pod\\u0144\\u015blczona do istnie\\u0144\\u0105cej \\u015bl\\u0105\\u017e\\u0144 linii 400 kV relacji Pasikurowice – Ostr\\u015bl.\"}}]}",
+  "elapsed_ms": 19704.0,
+  "metrics": null,
+  "report": {
+    "issues": [
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "entities[0].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: '25 kwietnia 2025 r. wojewoda dolnośląski wydań śleznicy lokalizacyjnej dla budowy linii 400 kV Dobrzeńą – Pasikurowice (Ostrśl). […] W okolicy miejscowośluścy Goszcz (gm. Twardogśląra) linia zostanie podńślczona do istnieńącej ślążnej śląžń linii 400 kV relacji Pasikurowice – Ostrśl. Łąślna dńugośloślo wyniesie okońo 40 km.'"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "entities[1].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'W okolicy miejscowośluścy Goszcz (gm. Twardogśląra) linia zostanie podńślczona do istnieńącej śląžń linii 400 kV relacji Pasikurowice – Ostrśl.'"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "entities[2].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Łąślna dńugośloślo wyniesie okońo 40 km.'"
+      },
+      {
+        "code": "S01",
+        "severity": "error",
+        "path": "entities[2].id",
+        "message": "Powtórzony identyfikator Line_400_kV_Pasikurowice_Ostrśl."
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "entities[3].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'W okolicy miejscowośluścy Goszcz (gm. Twardogśląra) linia zostanie podńślczona do istnieńącej śląžń linii 400 kV relacji Pasikurowice – Ostrśl.'"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "entities[4].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'W okolicy miejscowośluścy Goszcz (gm. Twardogśląra) linia zostanie podńślczona do istnieńącej śląžń linii 400 kV relacji Pasikurowice – Ostrśl.'"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "entities[5].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'W okolicy miejscowośluścy Goszcz (gm. Twardogśląra) linia zostanie podńślczona do istnieńącej śląžń linii 400 kV relacji Pasikurowice – Ostrśl.'"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "relationships[0].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Łąślna dńugośloślo wyniesie okońo 40 km.'"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "relationships[1].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'W okolicy miejscowośluścy Goszcz (gm. Twardogśląra) linia zostanie podńślczona do istnieńącej śląžń linii 400 kV relacji Pasikurowice – Ostrśl.'"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "relationships[2].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'W okolicy miejscowośluścy Goszcz (gm. Twardogśląra) linia zostanie podńślczona do istnieńącej śląžń linii 400 kV relacji Pasikurowice – Ostrśl.'"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "relationships[3].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'W okolicy miejscowośluścy Goszcz (gm. Twardogśląra) linia zostanie podńślczona do istnieńącej śląžń linii 400 kV relacji Pasikurowice – Ostrśl.'"
+      },
+      {
+        "code": "T02",
+        "severity": "warning",
+        "path": "entities[0]",
+        "message": "Linia 400 kV Dobrzeń – Pasikurowice ma mniej niż dwa znane końce."
+      }
+    ],
+    "status": "INVALID"
+  },
+  "id": 44
+}

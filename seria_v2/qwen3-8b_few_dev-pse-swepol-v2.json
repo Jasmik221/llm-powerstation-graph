@@ -1,0 +1,57 @@
+{
+  "model": "qwen3:8b · few",
+  "case_id": "dev-pse-swepol-v2",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "created": "2027-01-01T01:13:28.595907+00:00",
+  "variant": "few",
+  "options": {
+    "seed": 42,
+    "temperature": 0,
+    "num_predict": 2048,
+    "num_ctx": 8192,
+    "num_gpu": 0
+  },
+  "done_reason": "stop",
+  "generated": 586,
+  "prompt_count": 1936,
+  "draft": "{\"entities\": [{\"id\": \"Line_SwePol_Link\", \"type\": \"Line\", \"name\": \"SwePol Link\", \"evidence\": {\"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji. To kabel prądu stałego (HVDC) o łącznej długości ponad 250 km.\"}, \"attributes\": {\"power_mw\": 600, \"length_km\": 250, \"length_qualifier\": \"gt\"}}, {\"id\": \"Station_Slupsk\", \"type\": \"Station\", \"name\": \"Słupsk\", \"evidence\": {\"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji. To kabel prądu stałego (HVDC) o łącznej długości ponad 250 km.\"}}, {\"id\": \"Station_Starno\", \"type\": \"Station\", \"name\": \"Stärno\", \"evidence\": {\"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji. To kabel prądu stałego (HVDC) o łącznej długości ponad 250 km.\"}}], \"relationships\": [{\"type\": \"CONNECTS\", \"source\": \"Line_SwePol_Link\", \"target\": \"Station_Slupsk\", \"evidence\": {\"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji. To kabel prądu stałego (HVDC) o łącznej długości ponad 250 km.\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_SwePol_Link\", \"target\": \"Station_Starno\", \"evidence\": {\"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji. To kabel prądu stałego (HVDC) o łącznej długości ponad 250 km.\"}}]}",
+  "elapsed_ms": 122676.8,
+  "metrics": {
+    "entities": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "extra": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "relationships": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "extra": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "attributes": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "extra": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "report": {
+    "issues": [],
+    "status": "VALID"
+  },
+  "source_mismatches": 0,
+  "id": 55
+}

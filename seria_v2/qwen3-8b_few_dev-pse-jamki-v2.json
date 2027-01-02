@@ -1,0 +1,62 @@
+{
+  "model": "qwen3:8b · few",
+  "case_id": "dev-pse-jamki-v2",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "created": "2027-01-01T01:37:40.801341+00:00",
+  "variant": "few",
+  "options": {
+    "seed": 42,
+    "temperature": 0,
+    "num_predict": 2048,
+    "num_ctx": 8192,
+    "num_gpu": 0
+  },
+  "timeout": 650,
+  "retried": false,
+  "done_reason": "stop",
+  "generated": 238,
+  "prompt_count": 1932,
+  "draft": "{\"entities\": [{\"id\": \"Station_Jamki\", \"type\": \"Station\", \"name\": \"Jamki\", \"evidence\": {\"quote\": \"Wymiana transformatora wraz z dostosowaniem infrastruktury w stacji 220/110 kV Jamki (w budowie)\"}}, {\"id\": \"Transformer_AT3\", \"type\": \"Transformer\", \"name\": \"AT3\", \"evidence\": {\"quote\": \"Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\"}, \"attributes\": {\"rated_power_mva\": 275, \"planned\": true}}], \"relationships\": [{\"type\": \"CONTAINS\", \"source\": \"Station_Jamki\", \"target\": \"Transformer_AT3\", \"evidence\": {\"quote\": \"Celem inwestycji jest instalacja nowej jednostki autotransformatora AT3 mocy 275 MVA w SE Jamki\"}, \"attributes\": {\"planned\": true}}]}",
+  "elapsed_ms": 49699.15,
+  "metrics": {
+    "entities": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "extra": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "relationships": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "extra": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "attributes": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "extra": [],
+      "missed": [
+        "Station · jamki · hv_kv · 220",
+        "Station · jamki · lv_kv · 110"
+      ],
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75
+    }
+  },
+  "report": {
+    "issues": [],
+    "status": "VALID"
+  },
+  "source_mismatches": 0,
+  "id": 59
+}

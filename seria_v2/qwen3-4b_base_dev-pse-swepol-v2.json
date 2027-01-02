@@ -1,0 +1,37 @@
+{
+  "model": "qwen3:4b · base",
+  "case_id": "dev-pse-swepol-v2",
+  "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "created": "2027-01-01T00:44:03.360975+00:00",
+  "variant": "base",
+  "done_reason": "stop",
+  "generated": 588,
+  "prompt_count": 1364,
+  "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"line_1\",\n      \"type\": \"Line\",\n      \"name\": \"SwePol Link\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\",\n        \"source_id\": \"line_1\"\n      },\n      \"attributes\": {\n        \"power_mw\": 600.0,\n        \"length_km\": \"250.0\",\n        \"length_qualifier\": \"gt\"\n      }\n    },\n    {\n      \"id\": \"station_słupsk\",\n      \"type\": \"Station\",\n      \"name\": \"Słupsk\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\",\n        \"source_id\": \"station_słupsk\"\n      }\n    },\n    {\n      \"id\": \"station_stärno\",\n      \"type\": \"Station\",\n      \"name\": \"Stärno\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\",\n        \"source_id\": \"station_stärno\"\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_1\",\n      \"target\": \"station_słupsk\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\",\n        \"source_id\": \"line_1_station_słupsk\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_1\",\n      \"target\": \"station_stärno\",\n      \"evidence\": {\n        \"quote\": \"Połaczenie SwePol Link ma moc 600 MW i łączy stacje Słupsk i Stärno w pobliżu Karlshamm na południowym wybrzeżu Szwecji.\",\n        \"source_id\": \"line_1_station_stärno\"\n      }\n    }\n  ]\n}",
+  "elapsed_ms": 10902.02,
+  "metrics": null,
+  "report": {
+    "issues": [
+      {
+        "code": "S02",
+        "severity": "error",
+        "path": "entities[0].attributes",
+        "message": "Atrybut length_km musi być liczbą, a otrzymano '250.0'."
+      },
+      {
+        "code": "T01",
+        "severity": "error",
+        "path": "relationships[0]",
+        "message": "Brak poprawnego węzła: line_1"
+      },
+      {
+        "code": "T01",
+        "severity": "error",
+        "path": "relationships[1]",
+        "message": "Brak poprawnego węzła: line_1"
+      }
+    ],
+    "status": "INVALID"
+  },
+  "id": 25
+}

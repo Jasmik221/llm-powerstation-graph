@@ -1,0 +1,88 @@
+{
+  "model": "qwen3:8b · few",
+  "case_id": "dev-pse-lomza-v2",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "created": "2027-01-01T01:28:29.679036+00:00",
+  "variant": "few",
+  "options": {
+    "seed": 42,
+    "temperature": 0,
+    "num_predict": 2048,
+    "num_ctx": 8192,
+    "num_gpu": 0
+  },
+  "timeout": 650,
+  "retried": false,
+  "done_reason": "stop",
+  "generated": 1106,
+  "prompt_count": 1966,
+  "draft": "{\"entities\": [{\"id\": \"Station_Lomza_400kV\", \"type\": \"Station\", \"name\": \"Łomża\", \"evidence\": {\"quote\": \"Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony […] Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe:\"}, \"attributes\": {\"voltage_kv\": 400}}, {\"id\": \"Station_Narew\", \"type\": \"Station\", \"name\": \"Narew\", \"evidence\": {\"quote\": \"Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe: jednotorowa linia 400 kV ze stacji Narew, dwutorowa linia 400 kV ze stacji Ostrołęka,\"}, \"attributes\": {\"voltage_kv\": 400}}, {\"id\": \"Station_Ostrolek\", \"type\": \"Station\", \"name\": \"Ostrołęka\", \"evidence\": {\"quote\": \"Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe: jednotorowa linia 400 kV ze stacji Narew, dwutorowa linia 400 kV ze stacji Ostrołęka,\"}, \"attributes\": {\"voltage_kv\": 400}}, {\"id\": \"Line_Narew_Lomza\", \"type\": \"Line\", \"name\": \"jednotorowa linia 400 kV\", \"evidence\": {\"quote\": \"Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe: jednotorowa linia 400 kV ze stacji Narew, dwutorowa linia 400 kV ze stacji Ostrołęka,\"}, \"attributes\": {\"voltage_kv\": 400, \"circuits\": 1}}, {\"id\": \"Line_Ostrolek_Lomza\", \"type\": \"Line\", \"name\": \"dwutorowa linia 400 kV\", \"evidence\": {\"quote\": \"Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe: jednotorowa linia 400 kV ze stacji Narew, dwutorowa linia 400 kV ze stacji Ostrołęka,\"}, \"attributes\": {\"voltage_kv\": 400, \"circuits\": 2}}, {\"id\": \"Station_Oltarzew\", \"type\": \"Station\", \"name\": \"Ołtarzew\", \"evidence\": {\"quote\": \"Stacja elektroenergetyczna (SE) 400 kV Łomża to kolejny po stacji Ołtarzew obiekt, który został uruchomiony […] Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe:\"}, \"attributes\": {\"voltage_kv\": 400}}], \"relationships\": [{\"type\": \"CONNECTS\", \"source\": \"Line_Narew_Lomza\", \"target\": \"Station_Narew\", \"evidence\": {\"quote\": \"Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe: jednotorowa linia 400 kV ze stacji Narew, dwutorowa linia 400 kV ze stacji Ostrołęka,\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_Narew_Lomza\", \"target\": \"Station_Lomza_400kV\", \"evidence\": {\"quote\": \"Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe: jednotorowa linia 400 kV ze stacji Narew, dwutorowa linia 400 kV ze stacji Ostrołęka,\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_Ostrolek_Lomza\", \"target\": \"Station_Ostrolek\", \"evidence\": {\"quote\": \"Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe: jednotorowa linia 400 kV ze stacji Narew, dwutorowa linia 400 kV ze stacji Ostrołęka,\"}}, {\"type\": \"CONNECTS\", \"source\": \"Line_Ostrolek_Lomza\", \"target\": \"Station_Lomza_400kV\", \"evidence\": {\"quote\": \"Zostały do niego wprowadzone 2 napowietrzne linie przesyłowe: jednotorowa linia 400 kV ze stacji Narew, dwutorowa linia 400 kV ze stacji Ostrołęka,\"}}]}",
+  "elapsed_ms": 239559.75,
+  "metrics": {
+    "entities": {
+      "tp": 4,
+      "fp": 2,
+      "fn": 2,
+      "extra": [
+        "Line · jednotorowa linia 400 kv",
+        "Line · dwutorowa linia 400 kv"
+      ],
+      "missed": [
+        "Line · narew – łomża",
+        "Line · ostrołęka – łomża"
+      ],
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666
+    },
+    "relationships": {
+      "tp": 0,
+      "fp": 4,
+      "fn": 4,
+      "extra": [
+        "Line · jednotorowa linia 400 kv · CONNECTS · Station · narew",
+        "Line · jednotorowa linia 400 kv · CONNECTS · Station · łomża",
+        "Line · dwutorowa linia 400 kv · CONNECTS · Station · ostrołęka",
+        "Line · dwutorowa linia 400 kv · CONNECTS · Station · łomża"
+      ],
+      "missed": [
+        "Line · narew – łomża · CONNECTS · Station · narew",
+        "Line · narew – łomża · CONNECTS · Station · łomża",
+        "Line · ostrołęka – łomża · CONNECTS · Station · ostrołęka",
+        "Line · ostrołęka – łomża · CONNECTS · Station · łomża"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "attributes": {
+      "tp": 1,
+      "fp": 7,
+      "fn": 4,
+      "extra": [
+        "Station · narew · voltage_kv · 400",
+        "Station · ostrołęka · voltage_kv · 400",
+        "Line · jednotorowa linia 400 kv · voltage_kv · 400",
+        "Line · jednotorowa linia 400 kv · circuits · 1",
+        "Line · dwutorowa linia 400 kv · voltage_kv · 400",
+        "Line · dwutorowa linia 400 kv · circuits · 2",
+        "Station · ołtarzew · voltage_kv · 400"
+      ],
+      "missed": [
+        "Line · narew – łomża · voltage_kv · 400",
+        "Line · narew – łomża · circuits · 1",
+        "Line · ostrołęka – łomża · voltage_kv · 400",
+        "Line · ostrołęka – łomża · circuits · 2"
+      ],
+      "precision": 0.125,
+      "recall": 0.2,
+      "f1": 0.15384615384615385
+    }
+  },
+  "report": {
+    "issues": [],
+    "status": "VALID"
+  },
+  "source_mismatches": 0,
+  "id": 57
+}

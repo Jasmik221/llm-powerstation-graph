@@ -1,0 +1,14 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><title>EnergyGraph · postępy</title>
+<style>body{margin:5vw auto;max-width:780px;padding:20px;font:17px/1.5 system-ui;color:#18324b}a{color:#006961}h2{font-size:21px}</style>
+<h1>EnergyGraph · stan prac na 2 stycznia 2027</h1>
+<p>Jakub Smętek · Implementacja modeli LLM wspierających infrastrukturę energetyczną z wykorzystaniem baz grafowych</p>
+<h2>1. Kod i materiały źródłowe</h2>
+<p><a href="README.md">Instrukcja uruchomienia</a> · <a href="pilot/archive.json">Archiwum V1 z 18 odpowiedziami</a> · <a href="pilot/system.txt">Prompt V1</a>. Po rozpakowaniu można uruchomić prototyp z tej paczki. W katalogach pilot oraz pilot_v2 zachowano osobne wersje wzorców.</p>
+<h2>2. Plan badań</h2>
+<p><a href="raport.html">Raport V1</a> zawiera pytania badawcze, proponowane daty, kryteria ukończenia i ryzyka. Opisane w nim rozszerzenia schematu i próby few-shot są już dostępne w V2. Harmonogram pozostaje propozycją.</p>
+<h2>3. Wzorce i schemat V2</h2>
+<p><a href="pilot_v2/README.md">Zasady anotacji</a> · <a href="pilot_v2/index.json">Sześć rozszerzonych przypadków</a> · <a href="pilot_v2/schema.json">Schemat JSON</a> · <a href="pilot_v2/patterns.json">Relacje</a>. Liczba relacji wzrosła z 5 do 13. Wzorce są robocze.</p>
+<h2>4. Walidacja</h2>
+<p><a href="audyt.csv">Wstępny audyt AI do weryfikacji przez autora</a> wykazał 16 wykrytych i 38 pominiętych błędów treści w 17 czytelnych odpowiedziach V1. Jeden niedokończony JSON rozliczono osobno. Po dopracowaniu reguł wynik na znanych parach wyniósł 30/30. Na <a href="test_semantyczny/raport.html">30 nowych parach syntetycznych</a> wykryto 10 sprzeczności bez alarmów na poprawnych kontrolach. Zestawy mają różny zakres.</p>
+<h2>5. Eksperymenty</h2>
+<p><a href="PSE_V2_wyniki.html">Raport V2</a> · <a href="seria_v2/config.json">Konfiguracja i przykłady few-shot</a>. Zakończono 42 próby na zbiorze rozwojowym. Obejmują parser i trzy modele w dwóch wariantach. Do wykonania pozostaje 12 prób Qwena 14B. Właściwy test na 60 odłożonych tekstach jest w planie.</p></html>

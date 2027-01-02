@@ -1,0 +1,75 @@
+{
+  "model": "qwen3:8b · few",
+  "case_id": "dev-pse-polaniec-v2",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "created": "2027-01-01T01:32:29.260480+00:00",
+  "variant": "few",
+  "options": {
+    "seed": 42,
+    "temperature": 0,
+    "num_predict": 2048,
+    "num_ctx": 8192,
+    "num_gpu": 0
+  },
+  "timeout": 650,
+  "retried": false,
+  "done_reason": "stop",
+  "generated": 1411,
+  "prompt_count": 1954,
+  "draft": "{\"entities\": [{\"id\": \"Station_Polanec\", \"type\": \"Station\", \"name\": \"Połaniec\", \"evidence\": {\"quote\": \"modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA, […] wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV.\"}}, {\"id\": \"Transformer_AT3\", \"type\": \"Transformer\", \"name\": \"AT3\", \"evidence\": {\"quote\": \"modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA, […] wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV.\"}, \"attributes\": {\"hv_kv\": 400, \"lv_kv\": 110, \"rated_power_mva\": 330, \"planned\": true}}, {\"id\": \"Switchgear_110kV\", \"type\": \"Switchgear\", \"name\": \"rozdzielnia 110 kV\", \"evidence\": {\"quote\": \"modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA, […] wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV.\"}}, {\"id\": \"Line_Cable_110kV\", \"type\": \"Line\", \"name\": \"linia kablowa 110 kV\", \"evidence\": {\"quote\": \"modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA, […] wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV.\"}, \"attributes\": {\"planned\": true}}, {\"id\": \"Bus_110kV\", \"type\": \"Bus\", \"name\": \"bus 110 kV\", \"evidence\": {\"quote\": \"modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA, […] wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV.\"}}], \"relationships\": [{\"type\": \"CONTAINS\", \"source\": \"Station_Polanec\", \"target\": \"Transformer_AT3\", \"evidence\": {\"quote\": \"modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA, […] wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV.\"}, \"attributes\": {\"planned\": true}}, {\"type\": \"CONTAINS\", \"source\": \"Station_Polanec\", \"target\": \"Switchgear_110kV\", \"evidence\": {\"quote\": \"modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA, […] wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV.\"}, \"attributes\": {\"planned\": true}}, {\"type\": \"CONTAINS\", \"source\": \"Station_Polanec\", \"target\": \"Bus_110kV\", \"evidence\": {\"quote\": \"modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA, […] wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV.\"}, \"attributes\": {\"planned\": true}}, {\"type\": \"CONNECTS\", \"source\": \"Line_Cable_110kV\", \"target\": \"Transformer_AT3\", \"evidence\": {\"quote\": \"modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA, […] wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV.\"}, \"attributes\": {\"planned\": true}}, {\"type\": \"CONNECTS\", \"source\": \"Line_Cable_110kV\", \"target\": \"Switchgear_110kV\", \"evidence\": {\"quote\": \"modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA, […] wykonanie linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV.\"}, \"attributes\": {\"planned\": true}}]}",
+  "elapsed_ms": 311517.33,
+  "metrics": {
+    "entities": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 0,
+      "extra": [
+        "Bus · bus 110 kv"
+      ],
+      "missed": [],
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8888888888888888
+    },
+    "relationships": {
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "extra": [
+        "Station · połaniec · CONTAINS · Switchgear · rozdzielnia 110 kv",
+        "Station · połaniec · CONTAINS · Bus · bus 110 kv"
+      ],
+      "missed": [],
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75
+    },
+    "attributes": {
+      "tp": 3,
+      "fp": 7,
+      "fn": 2,
+      "extra": [
+        "Transformer · at3 · planned · True",
+        "Line · linia kablowa 110 kv · planned · True",
+        "Station · połaniec · CONTAINS · Transformer · at3 · planned · True",
+        "Station · połaniec · CONTAINS · Switchgear · rozdzielnia 110 kv · planned · True",
+        "Station · połaniec · CONTAINS · Bus · bus 110 kv · planned · True",
+        "Line · linia kablowa 110 kv · CONNECTS · Transformer · at3 · planned · True",
+        "Line · linia kablowa 110 kv · CONNECTS · Switchgear · rozdzielnia 110 kv · planned · True"
+      ],
+      "missed": [
+        "Line · linia kablowa 110 kv · voltage_kv · 110",
+        "Switchgear · rozdzielnia 110 kv · voltage_kv · 110"
+      ],
+      "precision": 0.3,
+      "recall": 0.6,
+      "f1": 0.4
+    }
+  },
+  "report": {
+    "issues": [],
+    "status": "VALID"
+  },
+  "source_mismatches": 0,
+  "id": 58
+}

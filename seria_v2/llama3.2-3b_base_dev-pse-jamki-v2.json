@@ -1,0 +1,163 @@
+{
+  "model": "llama3.2:3b · base",
+  "case_id": "dev-pse-jamki-v2",
+  "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "created": "2027-01-01T00:49:18.196241+00:00",
+  "variant": "base",
+  "done_reason": "stop",
+  "generated": 665,
+  "prompt_count": 1394,
+  "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"transformator_Jamki\",\n      \"type\": \"Transformer\",\n      \"name\": \"transformator Jamki\",\n      \"evidence\": {\n        \"quote\": \"W stacji Jamki instaluje się nowy transformator AT3 mocy 275 MVA.\"\n      }\n    },\n    {\n      \"id\": \"AT3_Jamki\",\n      \"type\": \"Generator\",\n      \"name\": \"AT3 Jamki\",\n      \"evidence\": {\n        \"quote\": \"Instaluje się nowa jednostka autotransformatora AT3 mocy 275 MVA w SE Jamki.\"\n      }\n    },\n    {\n      \"id\": \"stacja_Jamki\",\n      \"type\": \"Station\",\n      \"name\": \"stacja Jamki\",\n      \"evidence\": {\n        \"quote\": \"W stacji Jamki znajduje się nowa jednostka autotransformatora AT3 mocy 275 MVA.\"\n      }\n    },\n    {\n      \"id\": \"line_Jamki\",\n      \"type\": \"Line\",\n      \"name\": \"linia Jamki\",\n      \"evidence\": {\n        \"quote\": \"W stacji Jamki instaluje się nowa linia kablowa 220 kV.\"\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"transformator_Jamki\",\n      \"target\": \"line_Jamki\",\n      \"evidence\": {\n        \"quote\": \"W stacji Jamki instaluje się nowy transformator AT3 mocy 275 MVA.\"\n      }\n    },\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"transformator_Jamki\",\n      \"target\": \"AT3_Jamki\",\n      \"evidence\": {\n        \"quote\": \"Instaluje się nowa jednostka autotransformatora AT3 mocy 275 MVA w SE Jamki.\"\n      }\n    },\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"AT3_Jamki\",\n      \"target\": \"stacja_Jamki\",\n      \"evidence\": {\n        \"quote\": \"Instaluje się nowa jednostka autotransformatora AT3 mocy 275 MVA w SE Jamki.\"\n      }\n    },\n    {\n      \"type\": \"SUPPLIES\",\n      \"source\": \"stacja_Jamki\",\n      \"target\": \"AT3_Jamki\",\n      \"evidence\": {\n        \"quote\": \"W stacji Jamki znajduje się nowa jednostka autotransformatora AT3 mocy 275 MVA.\"\n      }\n    },\n    {\n      \"type\": \"SUPPLIES\",\n      \"source\": \"AT3_Jamki\",\n      \"target\": \"line_Jamki\",\n      \"evidence\": {\n        \"quote\": \"Instaluje się nowa jednostka autotransformatora AT3 mocy 275 MVA w SE Jamki.\"\n      }\n    }\n  ]\n}",
+  "elapsed_ms": 9332.09,
+  "metrics": {
+    "entities": {
+      "tp": 0,
+      "fp": 4,
+      "fn": 2,
+      "extra": [
+        "Transformer · transformator jamki",
+        "Generator · at3 jamki",
+        "Station · stacja jamki",
+        "Line · linia jamki"
+      ],
+      "missed": [
+        "Station · jamki",
+        "Transformer · at3"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "relationships": {
+      "tp": 0,
+      "fp": 5,
+      "fn": 1,
+      "extra": [
+        "Transformer · transformator jamki · CONTAINS · Line · linia jamki",
+        "Transformer · transformator jamki · CONTAINS · Generator · at3 jamki",
+        "Generator · at3 jamki · CONTAINS · Station · stacja jamki",
+        "Station · stacja jamki · SUPPLIES · Generator · at3 jamki",
+        "Generator · at3 jamki · SUPPLIES · Line · linia jamki"
+      ],
+      "missed": [
+        "Station · jamki · CONTAINS · Transformer · at3"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "attributes": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "extra": [],
+      "missed": [
+        "Station · jamki · hv_kv · 220",
+        "Station · jamki · lv_kv · 110",
+        "Transformer · at3 · rated_power_mva · 275",
+        "Transformer · at3 · planned · True",
+        "Station · jamki · CONTAINS · Transformer · at3 · planned · True"
+      ],
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "report": {
+    "issues": [
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "entities[0].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'W stacji Jamki instaluje się nowy transformator AT3 mocy 275 MVA.'"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "entities[1].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instaluje się nowa jednostka autotransformatora AT3 mocy 275 MVA w SE Jamki.'"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "entities[2].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'W stacji Jamki znajduje się nowa jednostka autotransformatora AT3 mocy 275 MVA.'"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "entities[3].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'W stacji Jamki instaluje się nowa linia kablowa 220 kV.'"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "relationships[0].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'W stacji Jamki instaluje się nowy transformator AT3 mocy 275 MVA.'"
+      },
+      {
+        "code": "T03",
+        "severity": "error",
+        "path": "relationships[0]",
+        "message": "Niedozwolony wzorzec relacji: Transformer / CONTAINS / Line"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "relationships[1].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instaluje się nowa jednostka autotransformatora AT3 mocy 275 MVA w SE Jamki.'"
+      },
+      {
+        "code": "T03",
+        "severity": "error",
+        "path": "relationships[1]",
+        "message": "Niedozwolony wzorzec relacji: Transformer / CONTAINS / Generator"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "relationships[2].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instaluje się nowa jednostka autotransformatora AT3 mocy 275 MVA w SE Jamki.'"
+      },
+      {
+        "code": "T03",
+        "severity": "error",
+        "path": "relationships[2]",
+        "message": "Niedozwolony wzorzec relacji: Generator / CONTAINS / Station"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "relationships[3].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'W stacji Jamki znajduje się nowa jednostka autotransformatora AT3 mocy 275 MVA.'"
+      },
+      {
+        "code": "T03",
+        "severity": "error",
+        "path": "relationships[3]",
+        "message": "Niedozwolony wzorzec relacji: Station / SUPPLIES / Generator"
+      },
+      {
+        "code": "E01",
+        "severity": "error",
+        "path": "relationships[4].evidence.quote",
+        "message": "Cytat dowodowy nie występuje w tekście źródłowym: 'Instaluje się nowa jednostka autotransformatora AT3 mocy 275 MVA w SE Jamki.'"
+      },
+      {
+        "code": "T03",
+        "severity": "error",
+        "path": "relationships[4]",
+        "message": "Niedozwolony wzorzec relacji: Generator / SUPPLIES / Line"
+      },
+      {
+        "code": "T02",
+        "severity": "warning",
+        "path": "entities[3]",
+        "message": "Linia linia Jamki ma mniej niż dwa znane końce."
+      }
+    ],
+    "status": "INVALID"
+  },
+  "source_mismatches": 0,
+  "id": 41
+}

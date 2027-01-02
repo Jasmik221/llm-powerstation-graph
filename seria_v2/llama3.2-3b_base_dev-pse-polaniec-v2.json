@@ -1,0 +1,43 @@
+{
+  "model": "llama3.2:3b · base",
+  "case_id": "dev-pse-polaniec-v2",
+  "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "created": "2027-01-01T00:49:09.660119+00:00",
+  "variant": "base",
+  "done_reason": "stop",
+  "generated": 606,
+  "prompt_count": 1409,
+  "draft": "{\n  \"entities\": [\n    {\n      \"id\": \"station_alfa\",\n      \"type\": \"Station\",\n      \"name\": \"Połaniec\",\n      \"evidence\": {\n        \"quote\": \"modernizacji stacji 400/220/110/15 kV Połaniec […] instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA, […]\"\n      }\n    },\n    {\n      \"id\": \"line_1\",\n      \"type\": \"Line\",\n      \"name\": \"linia kablowa 110 kV\",\n      \"evidence\": {\n        \"quote\": \"linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV.\"\n      },\n      \"attributes\": {\n        \"length_km\": \"approx\",\n        \"voltage_kv\": 110\n      }\n    },\n    {\n      \"id\": \"transformer_1\",\n      \"type\": \"Transformer\",\n      \"name\": \"AT3 400/110 kV\",\n      \"evidence\": {\n        \"quote\": \"instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA,\"\n      },\n      \"attributes\": {\n        \"rated_power_mva\": 330,\n        \"voltage_kv\": 110\n      }\n    }\n  ],\n  \"relationships\": [\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"station_alfa\",\n      \"target\": \"line_1\",\n      \"evidence\": {\n        \"quote\": \"linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV.\"\n      }\n    },\n    {\n      \"type\": \"CONTAINS\",\n      \"source\": \"station_alfa\",\n      \"target\": \"transformer_1\",\n      \"evidence\": {\n        \"quote\": \"instalację nowego autotransformatora AT3 400/110 kV o mocy 330 MVA,\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_1\",\n      \"target\": \"station_alfa\",\n      \"evidence\": {\n        \"quote\": \"linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV.\"\n      }\n    },\n    {\n      \"type\": \"CONNECTS\",\n      \"source\": \"line_1\",\n      \"target\": \"transformer_1\",\n      \"evidence\": {\n        \"quote\": \"linii kablowej 110 kV między autotransformatorem AT3 a rozdzielnią 110 kV.\"\n      }\n    }\n  ]\n}",
+  "elapsed_ms": 8519.46,
+  "metrics": null,
+  "report": {
+    "issues": [
+      {
+        "code": "S02",
+        "severity": "error",
+        "path": "entities[1].attributes",
+        "message": "Atrybut length_km musi być liczbą, a otrzymano 'approx'."
+      },
+      {
+        "code": "T01",
+        "severity": "error",
+        "path": "relationships[0]",
+        "message": "Brak poprawnego węzła: line_1"
+      },
+      {
+        "code": "T01",
+        "severity": "error",
+        "path": "relationships[2]",
+        "message": "Brak poprawnego węzła: line_1"
+      },
+      {
+        "code": "T01",
+        "severity": "error",
+        "path": "relationships[3]",
+        "message": "Brak poprawnego węzła: line_1"
+      }
+    ],
+    "status": "INVALID"
+  },
+  "id": 40
+}
