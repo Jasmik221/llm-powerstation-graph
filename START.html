@@ -1,7 +1,53 @@
 <!doctype html><html lang="pl"><meta charset="utf-8"><title>EnergyGraph · postępy</title>
-<style>body{margin:5vw auto;max-width:780px;padding:20px;font:17px/1.5 system-ui;color:#18324b}a{color:#006961}h2{font-size:21px}</style>
-<h1>EnergyGraph · stan prac na 2 stycznia 2027</h1>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{max-width:880px;margin:36px auto;padding:0 22px 60px;font:17px/1.6 system-ui;color:#18324b}
+h1,h2,h3{line-height:1.25}h1{font-size:32px}h2{font-size:22px;margin-top:34px}
+a{color:#006961;text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:12px}
+nav a{background:#096960;color:white;padding:9px 16px;border-radius:7px;text-decoration:none}
+section{margin-top:24px;padding:4px 24px 12px;background:#eff6f7;border-radius:12px}
+section h2{margin-top:18px}li{margin:8px 0}pre{background:#16324a;color:white;padding:14px;overflow:auto;border-radius:6px}
+code{font-size:0.93em}hr{border:0;border-top:1px solid #c3d6df;margin-top:40px}
+</style>
+<h1>EnergyGraph · przewodnik po projekcie</h1>
 <p>Jakub Smętek · Implementacja modeli LLM wspierających infrastrukturę energetyczną z wykorzystaniem baz grafowych</p>
+<nav><a href="#wyniki">Wyniki badań</a><a href="#start">Instalacja na Windowsie</a><a href="#demo">Pierwszy graf</a></nav>
+<section id="wyniki"><h2>Przeglądanie wyników bez instalacji</h2>
+<p><a href="https://github.com/Jasmik221/llm-powerstation-graph/archive/refs/heads/main.zip">Pobierz ZIP z GitHuba</a>, wybierz „Wyodrębnij wszystkie” i otwórz START.html w rozpakowanym folderze. Zachowaj strukturę katalogów, żeby działały odnośniki. Do raportów wystarczy przeglądarka.</p>
+<p><a href="PSE_V2_wyniki.html"><b>Porównanie 42 prób V2</b></a> · <a href="test_semantyczny/raport.html">Test walidacji</a> · <a href="raport.html">Historyczny raport V1</a></p></section>
+<h2 id="start">Instalacja aplikacji na Windowsie</h2>
+<ol><li>Zainstaluj <a href="https://www.python.org/downloads/">Python 3.11 lub nowszy</a>. Włącz dodanie do PATH, jeśli instalator daje taką możliwość. W nowym PowerShellu sprawdź wersję przez <code>python --version</code> lub <code>py -3 --version</code>.</li>
+<li>W rozpakowanym folderze obok START.html otwórz <b>instalacja.bat</b>. Skrypt tworzy środowisko w prototyp/.venv i pobiera zależności przez internet. Poczekaj na komunikat „Gotowe”.</li>
+<li>Otwórz <b>uruchom.bat</b>. Zostaw okno konsoli otwarte. Jeśli przeglądarka otworzy się za wcześnie, po uruchomieniu serwera odśwież <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a>. Serwer zatrzymasz przez Ctrl+C. Przy następnym uruchomieniu wystarczy uruchom.bat.</li></ol>
+<p>Przy zajętym porcie uruchom PowerShell w folderze START.html i wykonaj poniższe polecenia. Otwórz potem http://127.0.0.1:8001/.</p>
+<pre>cd prototyp
+.\.venv\Scripts\python.exe -m energy_graph.web --port 8001</pre>
+<h2 id="demo">Pierwszy graf bez Ollamy i Neo4j</h2>
+<p>W zakładce <b>Ekstrakcja</b> wybierz „Regex · parser regułowy”, kliknij „Wstaw przykład”, a potem „Przetwórz opis”. Sprawdź szyny, linię i odbiór. Parser rozpoznaje ustalone wzorce zdań. Brak połączenia z bazą nie przeszkadza w tej próbie.</p>
+<h3>Swobodny opis z modelem językowym</h3>
+<p>Zainstaluj i uruchom <a href="https://ollama.com/download/windows">Ollamę</a>. W nowym oknie PowerShell pobierz model używany w zakładce Ekstrakcja.</p>
+<pre>ollama pull qwen3:8b
+ollama list</pre>
+<p>Wybierz „Qwen3 8B · lokalna Ollama”, wstaw przykład i przetwórz opis. Porównaj obiekty, relacje i cytaty z tekstem. VALID oznacza przejście reguł, ale model mógł pominąć informacje. Przy INCOMPLETE sprawdź ostrzeżenia. Przy INVALID popraw JSON i kliknij „Sprawdź ponownie”.</p>
+<h3>Zapis i zapytania w Neo4j</h3>
+<p>Zainstaluj <a href="https://neo4j.com/download/">Neo4j Desktop</a>, utwórz lokalną instancję, ustaw własne hasło i uruchom instancję. Utwórz plik <code>prototyp/.env</code> bez rozszerzenia .txt. Dopasuj adres i dane logowania do swojej instancji.</p>
+<pre>NEO4J_URI=neo4j://127.0.0.1:7687
+NEO4J_USERNAME=neo4j
+NEO4J_PASSWORD=WPISZ_WLASNE_HASLO
+NEO4J_DATABASE=neo4j</pre>
+<p>Nie udostępniaj pliku .env. Uruchom ponownie aplikację. Po ekstrakcji podaj nazwę dokumentu, sprawdź ostrzeżenia i zatwierdź je tylko wtedy, gdy są uzasadnione. Kliknij „Zatwierdź i zapisz do Neo4j”. Sprawdź zapis w zakładce „Baza grafów”. W „Analizie grafu” wybierz graf i zapytanie, a następnie „Wykonaj zapytanie”.</p>
+<h3>Powtórzenie eksperymentów</h3>
+<p>Po instalacji otwórz PowerShell w katalogu START.html. Poniższe polecenia sprawdzają archiwa i uruchamiają parser regułowy bez modeli.</p>
+<pre>cd prototyp
+.\.venv\Scripts\python.exe badanie.py verify
+.\.venv\Scripts\python.exe verify_v2.py
+.\.venv\Scripts\python.exe badanie.py rules</pre>
+<p>Do nowych prób w zakładce „Eksperymenty” wybierz V2, dostępny model i fragment. Kliknij „Przetwórz wybrany fragment”. Aby porównać wariant bazowy i few-shot dla sześciu opisów, wykonaj w tym samym oknie poniższe polecenia z uruchomioną Ollamą. Zachowaj kopię wcześniejszych wyników roboczych z prototyp/, bo ponowne wykonanie nadpisuje plik danego wariantu.</p>
+<pre>ollama pull qwen3:4b
+.\.venv\Scripts\python.exe badanie.py base --model qwen3:4b
+.\.venv\Scripts\python.exe badanie.py few --model qwen3:4b</pre>
+<p>Pozostałe modele to qwen3:8b i llama3.2:3b. Zmień nazwę w trzech poleceniach. Nowe odpowiedzi mogą się różnić od archiwalnych.</p>
+<hr><h2>Materiały do przeglądu</h2>
 <h2>1. Kod i materiały źródłowe</h2>
 <p><a href="README.md">Instrukcja uruchomienia</a> · <a href="pilot/archive.json">Archiwum V1 z 18 odpowiedziami</a> · <a href="pilot/system.txt">Prompt V1</a>. Po rozpakowaniu można uruchomić prototyp z tej paczki. W katalogach pilot oraz pilot_v2 zachowano osobne wersje wzorców.</p>
 <h2>2. Plan badań</h2>
@@ -11,4 +57,4 @@
 <h2>4. Walidacja</h2>
 <p><a href="audyt.csv">Wstępny audyt AI do weryfikacji przez autora</a> wykazał 16 wykrytych i 38 pominiętych błędów treści w 17 czytelnych odpowiedziach V1. Jeden niedokończony JSON rozliczono osobno. Po dopracowaniu reguł wynik na znanych parach wyniósł 30/30. Na <a href="test_semantyczny/raport.html">30 nowych parach syntetycznych</a> wykryto 10 sprzeczności bez alarmów na poprawnych kontrolach. Zestawy mają różny zakres.</p>
 <h2>5. Eksperymenty</h2>
-<p><a href="PSE_V2_wyniki.html">Raport V2</a> · <a href="seria_v2/config.json">Konfiguracja i przykłady few-shot</a>. Zakończono 42 próby na zbiorze rozwojowym. Obejmują parser i trzy modele w dwóch wariantach. Do wykonania pozostaje 12 prób Qwena 14B. Właściwy test na 60 odłożonych tekstach jest w planie.</p></html>
+<p><a href="PSE_V2_wyniki.html">Raport V2</a> · <a href="seria_v2/config.json">Konfiguracja i przykłady few-shot</a>. Zakończono 42 próby na zbiorze rozwojowym. Obejmują parser i trzy modele w dwóch wariantach. Próbę lokalnego uruchomienia Qwen3 14B przerwano ze względu na ograniczenia sprzętowe. Model nie wchodzi do 42 prób. Dalsze testy większych modeli można przeprowadzić przez zewnętrzne API wyłącznie na danych publicznych lub syntetycznych. Dane niepubliczne pozostają lokalnie. Właściwy test na 60 odłożonych tekstach jest w planie.</p></html>
